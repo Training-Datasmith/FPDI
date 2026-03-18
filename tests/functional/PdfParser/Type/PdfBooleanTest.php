@@ -1,10 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
 use setasign\Fpdi\PdfParser\Type\PdfBoolean;
-use setasign\Fpdi\PdfParser\Type\PdfNumeric;
 
 class PdfBooleanTest extends TestCase
 {

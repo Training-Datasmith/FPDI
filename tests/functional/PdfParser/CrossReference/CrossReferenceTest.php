@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser;
 
 use PHPUnit\Framework\TestCase;
@@ -25,7 +27,7 @@ class CrossReferenceTest extends TestCase
         $data = [];
 
         $data[] = [
-            " " . // we do not support xrefs at the position 0
+            ' ' . // we do not support xrefs at the position 0
             "xref\n" .
             "0 5\r\n" .
             "0000000000 65535 f\r\n" .
@@ -37,21 +39,21 @@ class CrossReferenceTest extends TestCase
             "<</Size 5 /Root 1 0 R>>\n" .
             "startxref\n" .
             "1\n" .
-            "%%EOF",
+            '%%EOF',
             PdfDictionary::create([
                 'Size' => PdfNumeric::create(5),
-                'Root' => PdfIndirectObjectReference::create(1, 0)
+                'Root' => PdfIndirectObjectReference::create(1, 0),
             ]),
             [
                 1 => 1000,
                 2 => 2000,
                 3 => 3000,
-                4 => 4000
-            ]
+                4 => 4000,
+            ],
         ];
 
         $data[] = [
-            " " .
+            ' ' .
             "xref\n" .
             "0 5\r\n" .
             "0000000000 65535 f\r\n" .
@@ -63,21 +65,21 @@ class CrossReferenceTest extends TestCase
             "<</Size 5 /Root 1 0 R>>\n" .
             "startref\n" . // <-------- without "x"
             "1\n" .
-            "%%EOF",
+            '%%EOF',
             PdfDictionary::create([
                 'Size' => PdfNumeric::create(5),
-                'Root' => PdfIndirectObjectReference::create(1, 0)
+                'Root' => PdfIndirectObjectReference::create(1, 0),
             ]),
             [
                 1 => 1000,
                 2 => 2000,
                 3 => 3000,
-                4 => 4000
-            ]
+                4 => 4000,
+            ],
         ];
 
         $data[] = [
-            " " .
+            ' ' .
             "xref\n" .
             "1 5\r\n" . // <--- faulty subsection header
             "0000000000 65535 f\r\n" .
@@ -89,21 +91,21 @@ class CrossReferenceTest extends TestCase
             "<</Size 5 /Root 1 0 R>>\n" .
             "startxref\n" .
             "1\n" .
-            "%%EOF",
+            '%%EOF',
             PdfDictionary::create([
                 'Size' => PdfNumeric::create(5),
-                'Root' => PdfIndirectObjectReference::create(1, 0)
+                'Root' => PdfIndirectObjectReference::create(1, 0),
             ]),
             [
                 1 => 1000,
                 2 => 2000,
                 3 => 3000,
-                4 => 4000
-            ]
+                4 => 4000,
+            ],
         ];
 
         $data[] = [
-            " " .
+            ' ' .
             "xref\n" .
             "0 3\r\n" .
             "0000000000 65535 f\r\n" .
@@ -126,18 +128,18 @@ class CrossReferenceTest extends TestCase
             PdfDictionary::create([
                 'Size' => PdfNumeric::create(5),
                 'Prev' => PdfNumeric::create(1),
-                'Root' => PdfIndirectObjectReference::create(1, 0)
+                'Root' => PdfIndirectObjectReference::create(1, 0),
             ]),
             [
                 1 => 1000,
                 2 => 2000,
                 3 => 3000,
-                4 => 4000
-            ]
+                4 => 4000,
+            ],
         ];
 
         $data[] = [
-            " " .
+            ' ' .
             "xref\n" .
             "0 3\r\n" .
             "0000000000 65535 f\r\n" .
@@ -160,16 +162,16 @@ class CrossReferenceTest extends TestCase
             PdfDictionary::create([
                 'Size' => PdfNumeric::create(3),
                 'Prev' => PdfNumeric::create(1),
-                'Root' => PdfIndirectObjectReference::create(1, 0)
+                'Root' => PdfIndirectObjectReference::create(1, 0),
             ]),
             [
                 1 => 1100,
-                2 => 2100
-            ]
+                2 => 2100,
+            ],
         ];
 
         $data[] = [
-            " " .
+            ' ' .
             "xref\n" .
             "1 3\r\n" . // faulty subsection header but handled as it is, because there are more tables.
             "0000000000 65535 f\r\n" .
@@ -192,13 +194,13 @@ class CrossReferenceTest extends TestCase
             PdfDictionary::create([
                 'Size' => PdfNumeric::create(3),
                 'Prev' => PdfNumeric::create(1),
-                'Root' => PdfIndirectObjectReference::create(1, 0)
+                'Root' => PdfIndirectObjectReference::create(1, 0),
             ]),
             [
                 1 => 1000,
                 2 => 1100,
-                3 => 2100
-            ]
+                3 => 2100,
+            ],
         ];
 
         $data[] = [
@@ -234,7 +236,7 @@ class CrossReferenceTest extends TestCase
             "<</Size 18/Root 1 0 R/Info 7 0 R/ID[<4D4F0C8F2B4F3F498F00EB925AE7B9D0><4D4F0C8F2B4F3F498F00EB925AE7B9D0>] /Prev 7/XRefStm 81568>>\n" .
             "startxref\n" .
             "512\n" .
-            "%%EOF",
+            '%%EOF',
             PdfDictionary::create([
                 'Size' => PdfNumeric::create(18),
                 'Root' => PdfIndirectObjectReference::create(1, 0),
@@ -244,20 +246,20 @@ class CrossReferenceTest extends TestCase
                     PdfHexString::create('4D4F0C8F2B4F3F498F00EB925AE7B9D0'),
                 ]),
                 'Prev' => PdfNumeric::create(7),
-                'XRefStm' => PdfNumeric::create(81568)
+                'XRefStm' => PdfNumeric::create(81568),
             ]),
             [
                 1 => 17,
                 2 => 124,
                 6 => 800,
                 9 => false,
-                10 => false
-            ]
+                10 => false,
+            ],
         ];
 
         // test additional token after %%EOF
         $data[] = [
-            " " .
+            ' ' .
             "xref\n" .
             "0 5\r\n" .
             "0000000000 65535 f\r\n" .
@@ -273,19 +275,18 @@ class CrossReferenceTest extends TestCase
             "<let's confuse",
             PdfDictionary::create([
                 'Size' => PdfNumeric::create(5),
-                'Root' => PdfIndirectObjectReference::create(1, 0)
+                'Root' => PdfIndirectObjectReference::create(1, 0),
             ]),
             [
                 1 => 1000,
                 2 => 2000,
                 3 => 3000,
-                4 => 4000
-            ]
+                4 => 4000,
+            ],
         ];
 
-
         $data[] = [
-            " " .
+            ' ' .
             "xref\n" .
             "0 2\r\n" .
             "0000000000 65535 f\r\n" .
@@ -294,15 +295,15 @@ class CrossReferenceTest extends TestCase
             "<</Size 2 /Root 1 0 R /Prev 0>>\n" . // this /Prev entry is ignored silently
             "startxref\n" .
             "1\n" .
-            "%%EOF",
+            '%%EOF',
             PdfDictionary::create([
                 'Size' => PdfNumeric::create(2),
                 'Root' => PdfIndirectObjectReference::create(1, 0),
-                'Prev' => PdfNumeric::create(0)
+                'Prev' => PdfNumeric::create(0),
             ]),
             [
                 1 => 1000,
-            ]
+            ],
         ];
 
         return $data;
@@ -368,7 +369,6 @@ class CrossReferenceTest extends TestCase
         new CrossReference($parser);
     }
 
-
     public function getIndirectObjectProvider()
     {
         $data = [];
@@ -387,8 +387,8 @@ class CrossReferenceTest extends TestCase
                         'Lang' => PdfString::create('de-DE'),
                         'StructTreeRoot' => PdfIndirectObjectReference::create(8, 0),
                         'MarkInfo' => PdfDictionary::create([
-                            'Marked' => PdfBoolean::create(true)
-                        ])
+                            'Marked' => PdfBoolean::create(true),
+                        ]),
                     ])
                 ),
                 2 => PdfIndirectObject::create(
@@ -398,8 +398,8 @@ class CrossReferenceTest extends TestCase
                         'Type' => PdfName::create('Pages'),
                         'Count' => PdfNumeric::create(1),
                         'Kids' => PdfArray::create([
-                            PdfIndirectObjectReference::create(3, 0)
-                        ])
+                            PdfIndirectObjectReference::create(3, 0),
+                        ]),
                     ])
                 ),
                 17 => PdfIndirectObject::create(
@@ -412,21 +412,21 @@ class CrossReferenceTest extends TestCase
                             'W' => PdfArray::create([
                                 PdfNumeric::create(1),
                                 PdfNumeric::create(4),
-                                PdfNumeric::create(2)
+                                PdfNumeric::create(2),
                             ]),
                             'Root' => PdfIndirectObjectReference::create(1, 0),
                             'Info' => PdfIndirectObjectReference::create(7, 0),
                             'ID' => PdfArray::create([
                                 PdfHexString::create('4D4F0C8F2B4F3F498F00EB925AE7B9D0'),
-                                PdfHexString::create('4D4F0C8F2B4F3F498F00EB925AE7B9D0')
+                                PdfHexString::create('4D4F0C8F2B4F3F498F00EB925AE7B9D0'),
                             ]),
                             'Filter' => PdfName::create('FlateDecode'),
-                            'Length' => PdfNumeric::create(71)
+                            'Length' => PdfNumeric::create(71),
                         ]),
                         'anything for testing'
                     )
-                )
-            ]
+                ),
+            ],
         ];
 
         $data[] = [
@@ -438,8 +438,8 @@ class CrossReferenceTest extends TestCase
                     PdfDictionary::create([
                         'Nums' => PdfArray::create([
                             PdfNumeric::create(0),
-                            PdfIndirectObjectReference::create(2, 0)
-                        ])
+                            PdfIndirectObjectReference::create(2, 0),
+                        ]),
                     ])
                 ),
 
@@ -448,7 +448,7 @@ class CrossReferenceTest extends TestCase
                     0,
                     PdfDictionary::create([
                         'S' => PdfName::create('D'),
-                        'St' => PdfNumeric::create(9)
+                        'St' => PdfNumeric::create(9),
                     ])
                 ),
                 11 => PdfIndirectObject::create(
@@ -457,7 +457,7 @@ class CrossReferenceTest extends TestCase
                     PdfStream::create(
                         PdfDictionary::create([
                             'Filter' => PdfName::create('FlateDecode'),
-                            'Length' => PdfNumeric::create(1430)
+                            'Length' => PdfNumeric::create(1430),
                         ]),
                         'anything for testing'
                     )
@@ -469,12 +469,12 @@ class CrossReferenceTest extends TestCase
                         PdfDictionary::create([
                             'Length' => PdfNumeric::create(4932),
                             'Subtype' => PdfName::create('XML'),
-                            'Type' => PdfName::create('Metadata')
+                            'Type' => PdfName::create('Metadata'),
                         ]),
                         'anything for testing'
                     )
-                )
-            ]
+                ),
+            ],
         ];
 
         $data[] = [
@@ -486,12 +486,12 @@ class CrossReferenceTest extends TestCase
                     PdfStream::create(
                         PdfDictionary::create([
                             'Filter' => PdfName::create('LZWDecode'),
-                            'Length' => PdfIndirectObjectReference::create(3, 0)
+                            'Length' => PdfIndirectObjectReference::create(3, 0),
                         ]),
                         'anything for testing'
                     )
-                )
-            ]
+                ),
+            ],
         ];
 
         return $data;
@@ -508,7 +508,7 @@ class CrossReferenceTest extends TestCase
         $parser = new PdfParser($stream);
         $xref = new CrossReference($parser);
 
-        foreach ($expectedResults AS $objectId => $expectedResult) {
+        foreach ($expectedResults as $objectId => $expectedResult) {
             $object = $xref->getIndirectObject($objectId);
 
             $this->assertEquals($expectedResult->objectNumber, $object->objectNumber);
@@ -547,7 +547,7 @@ class CrossReferenceTest extends TestCase
         $pdf = "%PDF-1.7\n" .
             "%\xE2\xE3\xCF\xD3\n" .
             "1 0 obj\n" .
-            "<<>>" .
+            '<<>>' .
             "xref\n" .
             "0 2\r\n" .
             "0000000000 65535 f\r\n" .
@@ -556,7 +556,7 @@ class CrossReferenceTest extends TestCase
             "<</Size 2 /Root 1 0 R>>\n" .
             "startxref\n" .
             "0\n" . // this offset is ignored because it is faulty
-            "%%EOF";
+            '%%EOF';
 
         $stream = StreamReader::createByString($pdf);
         $parser = new PdfParser($stream);
@@ -571,7 +571,7 @@ class CrossReferenceTest extends TestCase
             "%PDF-1.7\n" . // 9
             "%\xE2\xE3\xCF\xD3\n" . // 6
             "1 0 obj\n" . // 8
-            "<<>>" . // 4
+            '<<>>' . // 4
             "xref\n" . // 5
             "0 2\r\n" .
             "0000000000 65535 f\r\n" .
@@ -580,7 +580,7 @@ class CrossReferenceTest extends TestCase
             "<</Size 2 /Root 1 0 R>>\n" .
             "startxref\n" .
             "32\n" .
-            "%%EOF";
+            '%%EOF';
 
         $stream = StreamReader::createByString($pdf);
         $parser = new PdfParser($stream);
@@ -595,7 +595,7 @@ class CrossReferenceTest extends TestCase
         $pdf = "%PDF-1.7\n" .
             "%\xE2\xE3\xCF\xD3\n" .
             "1 0 obj\n" .
-            "<<>>" .
+            '<<>>' .
             "xref\n" .
             "0 2\r\n" .
             "0000000000 65535 f\r\n" .
@@ -603,8 +603,8 @@ class CrossReferenceTest extends TestCase
             "trailer\n" .
             "<</Size 2 /Root 1 0 R>>\n" .
             "startxref\n" .
-            "15\n" . //
-            "%%EOF";
+            "15\n" .
+            '%%EOF';
 
         $stream = StreamReader::createByString($pdf);
         $parser = new PdfParser($stream);

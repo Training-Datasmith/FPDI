@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfReader;
 
 use PHPUnit\Framework\TestCase;
@@ -16,7 +18,7 @@ class PageBoundariesTest extends TestCase
             ['TrimBox', true],
             ['BleedBox', true],
             ['FontBox', false],
-            ['', false]
+            ['', false],
         ];
     }
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfReader;
 
 use PHPUnit\Framework\TestCase;
@@ -17,7 +19,6 @@ use setasign\Fpdi\PdfReader\PageBoundaries;
 
 class PageTest extends TestCase
 {
-
     public function testGetAttribute()
     {
         $page = $this->getMockBuilder(Page::class)
@@ -26,7 +27,7 @@ class PageTest extends TestCase
             ->getMock();
 
         $dict = PdfDictionary::create([
-            'Type' => PdfName::create('Page')
+            'Type' => PdfName::create('Page'),
         ]);
 
         $page->expects($this->any())
@@ -61,12 +62,12 @@ class PageTest extends TestCase
         $pages2 = PdfDictionary::create([
             'Type' => PdfName::create('Pages'),
             'Rotate' => PdfNumeric::create(180),
-            'Parent' => PdfIndirectObjectReference::create(3, 0)
+            'Parent' => PdfIndirectObjectReference::create(3, 0),
         ]);
 
         $dict = PdfDictionary::create([
             'Type' => PdfName::create('Page'),
-            'Parent' => PdfIndirectObjectReference::create(2, 0)
+            'Parent' => PdfIndirectObjectReference::create(2, 0),
         ]);
 
         $parser = $this->getMockBuilder(PdfParser::class)
@@ -130,7 +131,7 @@ class PageTest extends TestCase
     public function testGetRotation()
     {
         $dict = PdfDictionary::create([
-            'Rotate' => PdfNumeric::create(90)
+            'Rotate' => PdfNumeric::create(90),
         ]);
         $page = $this->getPageMock($dict);
 
@@ -141,7 +142,7 @@ class PageTest extends TestCase
     {
         $value = PdfNumeric::create(-90);
         $dict = PdfDictionary::create([
-            'Rotate' => PdfIndirectObjectReference::create(2, 0)
+            'Rotate' => PdfIndirectObjectReference::create(2, 0),
         ]);
         $page = $this->getPageMock($dict, $parser);
         $parser->expects($this->once())
@@ -190,13 +191,13 @@ class PageTest extends TestCase
         // object number 1
         $content = 'A simple stream';
         $stream = PdfStream::create(PdfDictionary::create([
-            'Length' => PdfNumeric::create(strlen($content))
+            'Length' => PdfNumeric::create(strlen($content)),
         ]), $content);
         $object = PdfIndirectObject::create(1, 0, $stream);
 
         $dict = PdfDictionary::create([
             'Type' => PdfName::create('Page'),
-            'Contents' => PdfIndirectObjectReference::create(1, 0)
+            'Contents' => PdfIndirectObjectReference::create(1, 0),
         ]);
 
         $page = $this->getPageMock($dict, $parser);
@@ -213,13 +214,13 @@ class PageTest extends TestCase
         // object number 1
         $content1 = 'First stream';
         $stream1 = PdfStream::create(PdfDictionary::create([
-            'Length' => PdfNumeric::create(strlen($content1))
+            'Length' => PdfNumeric::create(strlen($content1)),
         ]), $content1);
         $object1 = PdfIndirectObject::create(1, 0, $stream1);
 
         $content2 = 'Second stream';
-        $stream2= PdfStream::create(PdfDictionary::create([
-            'Length' => PdfNumeric::create(strlen($content2))
+        $stream2 = PdfStream::create(PdfDictionary::create([
+            'Length' => PdfNumeric::create(strlen($content2)),
         ]), $content2);
         $object2 = PdfIndirectObject::create(1, 0, $stream2);
 
@@ -227,8 +228,8 @@ class PageTest extends TestCase
             'Type' => PdfName::create('Page'),
             'Contents' => PdfArray::create([
                 PdfIndirectObjectReference::create(1, 0),
-                PdfIndirectObjectReference::create(2, 0)
-            ])
+                PdfIndirectObjectReference::create(2, 0),
+            ]),
         ]);
 
         $page = $this->getPageMock($dict, $parser);

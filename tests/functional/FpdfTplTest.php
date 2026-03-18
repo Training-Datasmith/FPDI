@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional;
 
 use PHPUnit\Framework\TestCase;
@@ -32,7 +34,7 @@ class FpdfTplTest extends TestCase
             'height' => 200,
             0 => 100,
             1 => 200,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
     }
 
@@ -47,7 +49,7 @@ class FpdfTplTest extends TestCase
             'height' => 400,
             0 => 200,
             1 => 400,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
     }
 
@@ -62,7 +64,7 @@ class FpdfTplTest extends TestCase
             'height' => 100,
             0 => 50,
             1 => 100,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
     }
 
@@ -117,15 +119,15 @@ class FpdfTplTest extends TestCase
         $pdf = new FpdfTpl();
         // create 2 templates
         $id = $pdf->beginTemplate();
-            $pdf->SetFillColor(255, 100, 100);
-            $pdf->SetDrawColor(0, 255, 100);
-            $pdf->Rect(10, 10, 90, 90, 'FD');
+        $pdf->SetFillColor(255, 100, 100);
+        $pdf->SetDrawColor(0, 255, 100);
+        $pdf->Rect(10, 10, 90, 90, 'FD');
         $pdf->endTemplate();
         $pdf->AddPage();
         $pdf->useTemplate($id);
         $pdfString = $pdf->Output('S');
 
-//        file_put_contents('out.pdf', $pdfString);
+        //        file_put_contents('out.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $object = $parser->getIndirectObject(2);
@@ -172,7 +174,7 @@ class FpdfTplTest extends TestCase
 
         $pdfString = $pdf->Output('S');
 
-//        file_put_contents('out.pdf', $pdfString);
+        //        file_put_contents('out.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $object = $parser->getIndirectObject(2);
@@ -215,7 +217,7 @@ class FpdfTplTest extends TestCase
 
         $pdfString = $pdf->Output('S');
 
-//        file_put_contents('out.pdf', $pdfString);
+        //        file_put_contents('out.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $object = $parser->getIndirectObject(2);
@@ -264,7 +266,7 @@ class FpdfTplTest extends TestCase
         $pdf->Rect(0, 0, 100, 100);
 
         $pdfString = $pdf->Output('S');
-//        file_put_contents('out.pdf', $pdfString);
+        //        file_put_contents('out.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $pageObject = $parser->getIndirectObject(3);
@@ -311,7 +313,7 @@ class FpdfTplTest extends TestCase
         $pdf->Rect(0, 0, $size['width'], $size['height']);
 
         $pdfString = $pdf->Output('S');
-//        file_put_contents('out.pdf', $pdfString);
+        //        file_put_contents('out.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $pageObject = $parser->getIndirectObject(3);
@@ -355,7 +357,7 @@ class FpdfTplTest extends TestCase
         $pdf->useTemplate($tplIdx, 10, 10, 400);
 
         $pdfString = $pdf->Output('S');
-//        file_put_contents('out.pdf', $pdfString);
+        //        file_put_contents('out.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $pageObject = $parser->getIndirectObject(3);
@@ -381,7 +383,6 @@ class FpdfTplTest extends TestCase
         $this->assertEquals($expectedStream, $tplObject->getUnfilteredStream());
     }
 
-
     public function testGroupXObjectParameter()
     {
         $pdf = new FpdfTpl();
@@ -400,7 +401,7 @@ class FpdfTplTest extends TestCase
         $pdf->useTemplate($tplIdB, 10, 60);
 
         $pdfString = $pdf->Output('S');
-//        file_put_contents('out.pdf', $pdfString);
+        //        file_put_contents('out.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
 
@@ -411,7 +412,7 @@ class FpdfTplTest extends TestCase
         $this->assertTrue(isset($tplObject->value->value->value['Group']));
         $this->assertEquals(PdfDictionary::create([
             'Type' => PdfName::create('Group'),
-            'S' => PdfName::create('Transparency')
+            'S' => PdfName::create('Transparency'),
         ]), $tplObject->value->value->value['Group']);
 
         // $tplIdB -> TPL1 -> 6 0 R
@@ -425,19 +426,19 @@ class FpdfTplTest extends TestCase
      */
     public function testCurrentFontByReferenceIssue()
     {
-        $myPdf = new class() extends FpdfTpl {
+        $myPdf = new class () extends FpdfTpl {
             public function Header()
             {
                 $this->SetFont('Arial', 'B', 16);
                 $this->Cell(0, 5, 'Test Header');
             }
 
-            function Footer()
+            public function Footer()
             {
                 $this->SetY(-15);
-                $this->SetFont('Arial','I',8);
+                $this->SetFont('Arial', 'I', 8);
                 $this->SetTextColor(128);
-                $this->Cell(0,10,'Page '.$this->PageNo(),0,0,'C');
+                $this->Cell(0, 10, 'Page '.$this->PageNo(), 0, 0, 'C');
             }
         };
 

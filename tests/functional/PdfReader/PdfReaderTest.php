@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfReader;
 
 use PHPUnit\Framework\TestCase;
@@ -24,32 +26,32 @@ class PdfReaderTest extends TestCase
 
         $data[] = [
             $path . '/Boombastic-Box.pdf',
-            1
+            1,
         ];
 
         $data[] = [
             $path . '/filters/lzw/999998.pdf',
-            10
+            10,
         ];
 
         $data[] = [
             $path . '/Word2010.pdf',
-            1
+            1,
         ];
 
         $data[] = [
             $path . '/specials/page-trees/PageTree.pdf',
-            10
+            10,
         ];
 
         $data[] = [
             $path . '/specials/page-trees/PageTree2.pdf',
-            13
+            13,
         ];
 
         $data[] = [
             $path . '/specials/page-trees/PageTreeWithInvalidTypeAndMisslLeadingCount.pdf',
-            1
+            1,
         ];
 
         return $data;
@@ -87,26 +89,26 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(660),
-                            PdfNumeric::create(907)
+                            PdfNumeric::create(907),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(48, 0),
                         'Resources' => PdfDictionary::create([
                             'XObject' => PdfDictionary::create([
-                                'Im1' => PdfIndirectObjectReference::create(57, 0)
+                                'Im1' => PdfIndirectObjectReference::create(57, 0),
                             ]),
                             'ProcSet' => PdfArray::create([
                                 PdfName::create('PDF'),
-                                PdfName::create('ImageB')
-                            ])
+                                PdfName::create('ImageB'),
+                            ]),
                         ]),
                         'Contents' => PdfIndirectObjectReference::create(54, 0),
                         'CropBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(660),
-                            PdfNumeric::create(907)
+                            PdfNumeric::create(907),
                         ]),
-                        'Rotate' => PdfNumeric::create(0)
+                        'Rotate' => PdfNumeric::create(0),
                     ])
                 ),
                 5 => PdfIndirectObject::create(
@@ -118,26 +120,26 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(660),
-                            PdfNumeric::create(907)
+                            PdfNumeric::create(907),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(48, 0),
                         'Resources' => PdfDictionary::create([
                             'XObject' => PdfDictionary::create([
-                                'Im1' => PdfIndirectObjectReference::create(20, 0)
+                                'Im1' => PdfIndirectObjectReference::create(20, 0),
                             ]),
                             'ProcSet' => PdfArray::create([
                                 PdfName::create('PDF'),
-                                PdfName::create('ImageB')
-                            ])
+                                PdfName::create('ImageB'),
+                            ]),
                         ]),
                         'Contents' => PdfIndirectObjectReference::create(17, 0),
                         'CropBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(660),
-                            PdfNumeric::create(907)
+                            PdfNumeric::create(907),
                         ]),
-                        'Rotate' => PdfNumeric::create(0)
+                        'Rotate' => PdfNumeric::create(0),
                     ])
                 ),
                 7 => PdfIndirectObject::create(
@@ -149,26 +151,26 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(660),
-                            PdfNumeric::create(907)
+                            PdfNumeric::create(907),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(50, 0),
                         'Resources' => PdfDictionary::create([
                             'XObject' => PdfDictionary::create([
-                                'Im1' => PdfIndirectObjectReference::create(30, 0)
+                                'Im1' => PdfIndirectObjectReference::create(30, 0),
                             ]),
                             'ProcSet' => PdfArray::create([
                                 PdfName::create('PDF'),
-                                PdfName::create('ImageB')
-                            ])
+                                PdfName::create('ImageB'),
+                            ]),
                         ]),
                         'Contents' => PdfIndirectObjectReference::create(27, 0),
                         'CropBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(660),
-                            PdfNumeric::create(907)
+                            PdfNumeric::create(907),
                         ]),
-                        'Rotate' => PdfNumeric::create(0)
+                        'Rotate' => PdfNumeric::create(0),
                     ])
                 ),
                 10 => PdfIndirectObject::create(
@@ -180,29 +182,29 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(660),
-                            PdfNumeric::create(907)
+                            PdfNumeric::create(907),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(50, 0),
                         'Resources' => PdfDictionary::create([
                             'XObject' => PdfDictionary::create([
-                                'Im1' => PdfIndirectObjectReference::create(45, 0)
+                                'Im1' => PdfIndirectObjectReference::create(45, 0),
                             ]),
                             'ProcSet' => PdfArray::create([
                                 PdfName::create('PDF'),
-                                PdfName::create('ImageB')
-                            ])
+                                PdfName::create('ImageB'),
+                            ]),
                         ]),
                         'Contents' => PdfIndirectObjectReference::create(42, 0),
                         'CropBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(660),
-                            PdfNumeric::create(907)
+                            PdfNumeric::create(907),
                         ]),
-                        'Rotate' => PdfNumeric::create(0)
+                        'Rotate' => PdfNumeric::create(0),
                     ])
-                )
-            ]
+                ),
+            ],
         ];
 
         $data[] = [
@@ -217,17 +219,17 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(841.89),
-                            PdfNumeric::create(595.28)
+                            PdfNumeric::create(595.28),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(3, 0)
+                                'F1' => PdfIndirectObjectReference::create(3, 0),
                             ]),
                         ]),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(5, 0)
+                            PdfIndirectObjectReference::create(5, 0),
                         ]),
-                        'Parent' => PdfIndirectObjectReference::create(2, 0)
+                        'Parent' => PdfIndirectObjectReference::create(2, 0),
                     ])
                 ),
                 2 => PdfIndirectObject::create(
@@ -239,17 +241,17 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.28),
-                            PdfNumeric::create(841.89)
+                            PdfNumeric::create(841.89),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(3, 0)
+                                'F1' => PdfIndirectObjectReference::create(3, 0),
                             ]),
                         ]),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(7, 0)
+                            PdfIndirectObjectReference::create(7, 0),
                         ]),
-                        'Parent' => PdfIndirectObjectReference::create(8, 0)
+                        'Parent' => PdfIndirectObjectReference::create(8, 0),
                     ])
                 ),
                 3 => PdfIndirectObject::create(
@@ -261,17 +263,17 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(841.89),
-                            PdfNumeric::create(595.28)
+                            PdfNumeric::create(595.28),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(3, 0)
+                                'F1' => PdfIndirectObjectReference::create(3, 0),
                             ]),
                         ]),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(11, 0)
+                            PdfIndirectObjectReference::create(11, 0),
                         ]),
-                        'Parent' => PdfIndirectObjectReference::create(12, 0)
+                        'Parent' => PdfIndirectObjectReference::create(12, 0),
                     ])
                 ),
                 4 => PdfIndirectObject::create(
@@ -283,17 +285,17 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.28),
-                            PdfNumeric::create(841.89)
+                            PdfNumeric::create(841.89),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(3, 0)
+                                'F1' => PdfIndirectObjectReference::create(3, 0),
                             ]),
                         ]),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(15, 0)
+                            PdfIndirectObjectReference::create(15, 0),
                         ]),
-                        'Parent' => PdfIndirectObjectReference::create(2, 0)
+                        'Parent' => PdfIndirectObjectReference::create(2, 0),
                     ])
                 ),
                 9 => PdfIndirectObject::create(
@@ -305,17 +307,17 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(841.89),
-                            PdfNumeric::create(595.28)
+                            PdfNumeric::create(595.28),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(3, 0)
+                                'F1' => PdfIndirectObjectReference::create(3, 0),
                             ]),
                         ]),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(31, 0)
+                            PdfIndirectObjectReference::create(31, 0),
                         ]),
-                        'Parent' => PdfIndirectObjectReference::create(32, 0)
+                        'Parent' => PdfIndirectObjectReference::create(32, 0),
                     ])
                 ),
                 10 => PdfIndirectObject::create(
@@ -327,20 +329,20 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.28),
-                            PdfNumeric::create(841.89)
+                            PdfNumeric::create(841.89),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(3, 0)
+                                'F1' => PdfIndirectObjectReference::create(3, 0),
                             ]),
                         ]),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(35, 0)
+                            PdfIndirectObjectReference::create(35, 0),
                         ]),
-                        'Parent' => PdfIndirectObjectReference::create(2, 0)
+                        'Parent' => PdfIndirectObjectReference::create(2, 0),
                     ])
-                )
-            ]
+                ),
+            ],
         ];
 
         $data[] = [
@@ -353,7 +355,7 @@ class PdfReaderTest extends TestCase
                         'Group' => PdfDictionary::create([
                             'S' => PdfName::create('Transparency'),
                             'CS' => PdfName::create('DeviceRGB'),
-                            'I' => PdfBoolean::create(true)
+                            'I' => PdfBoolean::create(true),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(35, 0),
                         'Type' => PdfName::create('Page'),
@@ -363,7 +365,7 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                     ])
                 ),
@@ -374,7 +376,7 @@ class PdfReaderTest extends TestCase
                         'Group' => PdfDictionary::create([
                             'S' => PdfName::create('Transparency'),
                             'CS' => PdfName::create('DeviceRGB'),
-                            'I' => PdfBoolean::create(true)
+                            'I' => PdfBoolean::create(true),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(56, 0),
                         'Type' => PdfName::create('Page'),
@@ -384,11 +386,11 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                     ])
-                )
-            ]
+                ),
+            ],
         ];
 
         $data[] = [
@@ -403,20 +405,20 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.28),
-                            PdfNumeric::create(841.89)
+                            PdfNumeric::create(841.89),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(1, 0)
-                            ])
+                                'F1' => PdfIndirectObjectReference::create(1, 0),
+                            ]),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(4, 0),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(5, 0)
+                            PdfIndirectObjectReference::create(5, 0),
                         ]),
 
                     ])
-                )
+                ),
             ],
             10000 => PdfIndirectObject::create(
                 20000,
@@ -427,20 +429,20 @@ class PdfReaderTest extends TestCase
                         PdfNumeric::create(0),
                         PdfNumeric::create(0),
                         PdfNumeric::create(595.28),
-                        PdfNumeric::create(841.89)
+                        PdfNumeric::create(841.89),
                     ]),
                     'Resources' => PdfDictionary::create([
                         'Font' => PdfDictionary::create([
-                            'F1' => PdfIndirectObjectReference::create(1, 0)
-                        ])
+                            'F1' => PdfIndirectObjectReference::create(1, 0),
+                        ]),
                     ]),
                     'Parent' => PdfIndirectObjectReference::create(4, 0),
                     'Contents' => PdfArray::create([
-                        PdfIndirectObjectReference::create(20001, 0)
+                        PdfIndirectObjectReference::create(20001, 0),
                     ]),
 
                 ])
-            )
+            ),
         ];
 
         $data[] = [
@@ -455,16 +457,16 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.28),
-                            PdfNumeric::create(841.89)
+                            PdfNumeric::create(841.89),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(1, 0)
-                            ])
+                                'F1' => PdfIndirectObjectReference::create(1, 0),
+                            ]),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(4, 0),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(5, 0)
+                            PdfIndirectObjectReference::create(5, 0),
                         ]),
 
                     ])
@@ -478,16 +480,16 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.28),
-                            PdfNumeric::create(841.89)
+                            PdfNumeric::create(841.89),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(1, 0)
-                            ])
+                                'F1' => PdfIndirectObjectReference::create(1, 0),
+                            ]),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(4, 0),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(203, 0)
+                            PdfIndirectObjectReference::create(203, 0),
                         ]),
 
                     ])
@@ -501,21 +503,21 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.28),
-                            PdfNumeric::create(841.89)
+                            PdfNumeric::create(841.89),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(1, 0)
-                            ])
+                                'F1' => PdfIndirectObjectReference::create(1, 0),
+                            ]),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(4, 0),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(2003, 0)
+                            PdfIndirectObjectReference::create(2003, 0),
                         ]),
 
                     ])
-                )
-            ]
+                ),
+            ],
         ];
 
         $data[] = [
@@ -529,26 +531,26 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.169),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.691)
+                            PdfNumeric::create(841.691),
                         ]),
                         'BleedBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.309),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.831)
+                            PdfNumeric::create(841.831),
                         ]),
                         'Contents' => PdfIndirectObjectReference::create(31121, 0),
                         'CropBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.22),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                         'MediaBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.22),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(30003, 0),
                         'Resources' => PdfIndirectObjectReference::create(31116, 0),
@@ -557,9 +559,9 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.309),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.831)
+                            PdfNumeric::create(841.831),
                         ]),
-                        'Type' => PdfName::create('Page')
+                        'Type' => PdfName::create('Page'),
                     ])
                 ),
                 10000 => PdfIndirectObject::create(
@@ -570,26 +572,26 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.169),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.691)
+                            PdfNumeric::create(841.691),
                         ]),
                         'BleedBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.309),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.831)
+                            PdfNumeric::create(841.831),
                         ]),
                         'Contents' => PdfIndirectObjectReference::create(29997, 0),
                         'CropBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.22),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                         'MediaBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.22),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(31110, 0),
                         'Resources' => PdfIndirectObjectReference::create(29996, 0),
@@ -598,9 +600,9 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.309),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.831)
+                            PdfNumeric::create(841.831),
                         ]),
-                        'Type' => PdfName::create('Page')
+                        'Type' => PdfName::create('Page'),
                     ])
                 ),
                 9999 => PdfIndirectObject::create(
@@ -611,26 +613,26 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.169),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.691)
+                            PdfNumeric::create(841.691),
                         ]),
                         'BleedBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.309),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.831)
+                            PdfNumeric::create(841.831),
                         ]),
                         'Contents' => PdfIndirectObjectReference::create(29994, 0),
                         'CropBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.22),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                         'MediaBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.22),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(31110, 0),
                         'Resources' => PdfIndirectObjectReference::create(29993, 0),
@@ -639,9 +641,9 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.309),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.831)
+                            PdfNumeric::create(841.831),
                         ]),
-                        'Type' => PdfName::create('Page')
+                        'Type' => PdfName::create('Page'),
                     ])
                 ),
                 9991 => PdfIndirectObject::create(
@@ -652,26 +654,26 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.169),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.691)
+                            PdfNumeric::create(841.691),
                         ]),
                         'BleedBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.309),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.831)
+                            PdfNumeric::create(841.831),
                         ]),
                         'Contents' => PdfIndirectObjectReference::create(29970, 0),
                         'CropBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.22),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                         'MediaBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.22),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(31110, 0),
                         'Resources' => PdfIndirectObjectReference::create(29969, 0),
@@ -680,9 +682,9 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.309),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.831)
+                            PdfNumeric::create(841.831),
                         ]),
-                        'Type' => PdfName::create('Page')
+                        'Type' => PdfName::create('Page'),
                     ])
                 ),
                 9990 => PdfIndirectObject::create(
@@ -693,26 +695,26 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.169),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.691)
+                            PdfNumeric::create(841.691),
                         ]),
                         'BleedBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.309),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.831)
+                            PdfNumeric::create(841.831),
                         ]),
                         'Contents' => PdfIndirectObjectReference::create(29967, 0),
                         'CropBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.22),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                         'MediaBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.22),
-                            PdfNumeric::create(842)
+                            PdfNumeric::create(842),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(31109, 0),
                         'Resources' => PdfIndirectObjectReference::create(29966, 0),
@@ -721,12 +723,12 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0.309),
                             PdfNumeric::create(595.02),
-                            PdfNumeric::create(841.831)
+                            PdfNumeric::create(841.831),
                         ]),
-                        'Type' => PdfName::create('Page')
+                        'Type' => PdfName::create('Page'),
                     ])
-                )
-            ]
+                ),
+            ],
         ];
 
         $data[] = [
@@ -741,20 +743,20 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(841.89),
-                            PdfNumeric::create(595.28)
+                            PdfNumeric::create(595.28),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(3, 0)
-                            ])
+                                'F1' => PdfIndirectObjectReference::create(3, 0),
+                            ]),
                         ]),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(5, 0)
+                            PdfIndirectObjectReference::create(5, 0),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(2, 0),
                     ])
-                )
-            ]
+                ),
+            ],
         ];
 
         /* /Pages <<
@@ -783,20 +785,20 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(841.89),
-                            PdfNumeric::create(595.28)
+                            PdfNumeric::create(595.28),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(3, 0)
-                            ])
+                                'F1' => PdfIndirectObjectReference::create(3, 0),
+                            ]),
                         ]),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(5, 0)
+                            PdfIndirectObjectReference::create(5, 0),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(15, 0),
                     ])
-                )
-            ]
+                ),
+            ],
         ];
 
         /* /Pages <<
@@ -822,20 +824,20 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(841.89),
-                            PdfNumeric::create(595.28)
+                            PdfNumeric::create(595.28),
                         ]),
                         'Resources' => PdfDictionary::create([
                             'Font' => PdfDictionary::create([
-                                'F1' => PdfIndirectObjectReference::create(3, 0)
-                            ])
+                                'F1' => PdfIndirectObjectReference::create(3, 0),
+                            ]),
                         ]),
                         'Contents' => PdfArray::create([
-                            PdfIndirectObjectReference::create(5, 0)
+                            PdfIndirectObjectReference::create(5, 0),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(9, 0),
                     ])
-                )
-            ]
+                ),
+            ],
         ];
 
         $data[] = [
@@ -850,13 +852,13 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.28),
-                            PdfNumeric::create(841.89)
+                            PdfNumeric::create(841.89),
                         ]),
                         'Resources' => PdfDictionary::create(),
                         'Parent' => PdfIndirectObjectReference::create(3, 0),
                     ])
-                )
-            ]
+                ),
+            ],
         ];
 
         $data[] = [
@@ -877,13 +879,13 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
-                            PdfNumeric::create(0)
+                            PdfNumeric::create(0),
                         ]),
                         'MediaBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.2),
-                            PdfNumeric::create(841.92)
+                            PdfNumeric::create(841.92),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(2, 0),
                         'Resources' => PdfDictionary::create([
@@ -903,7 +905,7 @@ class PdfReaderTest extends TestCase
                             ]),
                             'XObject' => PdfDictionary::create([
                                 'FXX1' => PDfIndirectObjectReference::create(2089, 0),
-                            ])
+                            ]),
                         ]),
                         'StructParents' => PdfNumeric::create(0),
                         'Tabs' => PdfName::create('S'),
@@ -919,20 +921,20 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.2),
-                            PdfNumeric::create(841.68)
+                            PdfNumeric::create(841.68),
                         ]),
                         'ICNValidStructure' => PdfNumeric::create(0),
                         'Margins' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
-                            PdfNumeric::create(0)
+                            PdfNumeric::create(0),
                         ]),
                         'MediaBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.2),
-                            PdfNumeric::create(841.68)
+                            PdfNumeric::create(841.68),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(25, 0),
                         'Resources' => PdfDictionary::create([
@@ -951,7 +953,7 @@ class PdfReaderTest extends TestCase
                             ]),
                             'XObject' => PdfDictionary::create([
                                 'XObject3' => PDfIndirectObjectReference::create(47, 0),
-                            ])
+                            ]),
                         ]),
                         'Rotate' => PdfNumeric::create(0),
                         'Type' => PdfName::create('Page'),
@@ -966,19 +968,19 @@ class PdfReaderTest extends TestCase
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.2),
-                            PdfNumeric::create(841.68)
+                            PdfNumeric::create(841.68),
                         ]),
                         'Margins' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
-                            PdfNumeric::create(0)
+                            PdfNumeric::create(0),
                         ]),
                         'MediaBox' => PdfArray::create([
                             PdfNumeric::create(0),
                             PdfNumeric::create(0),
                             PdfNumeric::create(595.2),
-                            PdfNumeric::create(841.68)
+                            PdfNumeric::create(841.68),
                         ]),
                         'Parent' => PdfIndirectObjectReference::create(123, 0),
                         'Resources' => PdfDictionary::create([
@@ -1000,8 +1002,8 @@ class PdfReaderTest extends TestCase
                         'Rotate' => PdfNumeric::create(0),
                         'Type' => PdfName::create('Page'),
                     ])
-                )
-            ]
+                ),
+            ],
         ];
 
         return $data;

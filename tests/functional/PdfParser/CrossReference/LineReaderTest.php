@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser\CrossReference;
 
 use PHPUnit\Framework\TestCase;
-use setasign\Fpdi\PdfParser\CrossReference\LineReader;
 use setasign\Fpdi\PdfParser\CrossReference\CrossReferenceException;
+use setasign\Fpdi\PdfParser\CrossReference\LineReader;
 use setasign\Fpdi\PdfParser\PdfParser;
 use setasign\Fpdi\PdfParser\StreamReader;
 
@@ -21,13 +23,13 @@ class LineReaderTest extends TestCase
             "0000002000 00000 n\n" .
             "0000003000 00000 n\n" .
             "0000004000 00000 n\n" .
-            "trailer<</Size 5>>",
+            'trailer<</Size 5>>',
             [
                 1 => [1000, 0],
                 2 => [2000, 0],
                 3 => [3000, 0],
-                4 => [4000, 0]
-            ]
+                4 => [4000, 0],
+            ],
         ];
 
         $data[] = [
@@ -38,12 +40,12 @@ class LineReaderTest extends TestCase
             "2 2 \r\n" .
             "0000002000 00000 n\n" .
             "0000003000 00000 n\n" .
-            "trailer<</Size 4>>",
+            'trailer<</Size 4>>',
             [
                 1 => [1000, 0],
                 2 => [2000, 0],
                 3 => [3000, 0],
-            ]
+            ],
         ];
 
         $data[] = [
@@ -56,13 +58,13 @@ class LineReaderTest extends TestCase
             "0000005000 00000 n\n" .
             "0000006000 00000 n\n" .
             "0000007000 00000 n\n" .
-            "trailer<</Size 1111>>",
+            'trailer<</Size 1111>>',
             [
                 1 => [1000, 0],
                 5 => [5000, 0],
                 6 => [6000, 0],
-                7 => [7000, 0]
-            ]
+                7 => [7000, 0],
+            ],
         ];
 
         $data[] = [
@@ -76,8 +78,8 @@ class LineReaderTest extends TestCase
             [
                 2 => [1000, 0],
                 3 => [2000, 1],
-                5 => [4000, 0]
-            ]
+                5 => [4000, 0],
+            ],
         ];
 
         $data[] = [
@@ -105,13 +107,13 @@ class LineReaderTest extends TestCase
                 9 => [8000, 0],
                 10 => [9000, 0],
             ],
-            10
+            10,
         ];
 
         $data[] = [
             "0 0\n" .
             "trailer\n<</Size 1>>",
-            []
+            [],
         ];
 
         $data[] = [
@@ -121,26 +123,26 @@ class LineReaderTest extends TestCase
             "0000000002 00001 f \n" .
             "0000000003 00001 f \n" .
             "trailer\n<</Size 4>>",
-            []
+            [],
         ];
 
         $data[] = [
             "\ntrailer<<>>",
-            []
+            [],
         ];
 
         $data[] = [
             "10 12\n" .
             "34 12\n" .
-            "trailer<<>>",
-            []
+            'trailer<<>>',
+            [],
         ];
 
         $data[] = [
             "10 12\n" .
             "0000004000 00000\tn\n" .
-            "trailer<<>>",
-            []
+            'trailer<<>>',
+            [],
         ];
 
         return $data;
@@ -176,20 +178,20 @@ class LineReaderTest extends TestCase
 
         $data[] = [
             'trailer',
-            CrossReferenceException::INVALID_DATA
+            CrossReferenceException::INVALID_DATA,
         ];
 
         $data[] = [
             "0 1\n" .
             "0000004000 00000 m\n" .
-            "trailer",
-            CrossReferenceException::INVALID_DATA
+            'trailer',
+            CrossReferenceException::INVALID_DATA,
         ];
 
         $data[] = [
             "0 1 1 2\n" .
-            "trailer",
-            CrossReferenceException::INVALID_DATA
+            'trailer',
+            CrossReferenceException::INVALID_DATA,
         ];
 
         return $data;
@@ -218,14 +220,14 @@ class LineReaderTest extends TestCase
             "0000002000 00000 n\n" .
             "0000003000 00000 n\n" .
             "0000004000 00000 n\n" .
-            "trailer<</Size 5>>",
+            'trailer<</Size 5>>',
             [
                 0 => false,
                 1 => 1000,
                 2 => 2000,
                 3 => 3000,
-                4 => 4000
-            ]
+                4 => 4000,
+            ],
         ];
 
         return $data;

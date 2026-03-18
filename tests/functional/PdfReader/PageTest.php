@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfReader;
 
 use PHPUnit\Framework\TestCase;
@@ -20,46 +22,46 @@ class PageTest extends TestCase
                         [
                             'uri' => 'https://www.setasign.com/#1',
                             'rect' => new Rectangle(248.319, 770.353, 321.278, 785.773),
-                            'quadPoints' => []
+                            'quadPoints' => [],
                         ],
                         [
                             'uri' => 'https://www.setasign.com/#2',
                             'rect' => new Rectangle(55.8, 717.681, 516.32, 740.345),
-                            'quadPoints' => []
+                            'quadPoints' => [],
                         ],
                         [
                             'uri' => 'https://www.setasign.com/#4',
                             'rect' => new Rectangle(391.718, 604.809, 536.744, 617.717),
-                            'quadPoints' => []
+                            'quadPoints' => [],
                         ],
                         [
                             'uri' => 'https://www.setasign.com/#5',
                             'rect' => new Rectangle(118.692, 577.209, 170.06, 590.117),
-                            'quadPoints' => []
+                            'quadPoints' => [],
                         ],
                         [
                             'uri' => 'https://demos.setasign.com/?some=(get paramert/with special signs',
                             'rect' => new Rectangle(234.603, 535.753, 333.254, 551.173),
-                            'quadPoints' => []
+                            'quadPoints' => [],
                         ],
                         [
                             'uri' => 'https://www.setasign.com/#3',
                             'quadPoints' => [
                                 507.913, 659.953, 537.229, 659.953, 537.229, 675.373, 507.913, 675.373,
-                                56.8, 646.153, 82.0958, 646.153, 82.0958, 661.573, 56.8, 661.573
-                            ]
-                        ]
+                                56.8, 646.153, 82.0958, 646.153, 82.0958, 661.573, 56.8, 661.573,
+                            ],
+                        ],
                     ],
                     2 => [
                         [
                             'uri' => 'https://www.setasign.com',
                             'quadPoints' => [
                                 474.12, 590.953, 500.412, 590.953, 500.412, 606.373, 474.12, 606.373,
-                                56.8, 577.153, 169.059, 577.153, 169.059, 592.573, 56.8, 592.573
-                            ]
-                        ]
-                    ]
-                ]
+                                56.8, 577.153, 169.059, 577.153, 169.059, 592.573, 56.8, 592.573,
+                            ],
+                        ],
+                    ],
+                ],
             ],
             [
                 __DIR__ . '/../../_files/pdfs/links/rotated-pages.pdf',
@@ -67,10 +69,10 @@ class PageTest extends TestCase
                     1 => [
                         [
                             'uri' => 'https://www.setasign.com',
-                            'rect' => new Rectangle(414.5609999999999, 151.34099999999995, 447.8809999999999, 297.64)
-                        ]
-                    ]
-                ]
+                            'rect' => new Rectangle(414.5609999999999, 151.34099999999995, 447.8809999999999, 297.64),
+                        ],
+                    ],
+                ],
             ],
             [
                 __DIR__ . '/../../_files/pdfs/links/annotations-with-invalid-references.pdf',
@@ -78,20 +80,20 @@ class PageTest extends TestCase
                     1 => [
                         [
                             'uri' => 'https://www.setasign.com/#1',
-                            'rect' => new Rectangle(20, 20, 100, 200)
+                            'rect' => new Rectangle(20, 20, 100, 200),
                         ],
                         [
                             'uri' => 'https://www.setasign.com/#2',
-                            'rect' => new Rectangle(140, 140, 100, 200)
-                        ]
-                    ]
-                ]
+                            'rect' => new Rectangle(140, 140, 100, 200),
+                        ],
+                    ],
+                ],
             ],
             [
                 __DIR__ . '/../../_files/pdfs/links/invalid-annots-reference.pdf',
                 [
-                    1 => []
-                ]
+                    1 => [],
+                ],
             ],
             [
                 __DIR__ . '/../../_files/pdfs/links/tuto6.pdf',
@@ -100,15 +102,15 @@ class PageTest extends TestCase
                         [
                             // the strings are in UTF-16BE: http://pdf.wtf/ümlaut
                             'uri' => "\xFE\xFF\x00h\x00t\x00t\x00p\x00:\x00/\x00/\x00p\x00d\x00f\x00.\x00w\x00t\x00f\x00/\x00\xfc\x00m\x00l\x00a\x00u\x00t",
-                            'rect' => new Rectangle(28.35, 807.87, 113.39, 749.82)
+                            'rect' => new Rectangle(28.35, 807.87, 113.39, 749.82),
                         ],
                         [
                             'uri' => "\xFE\xFF\x00h\x00t\x00t\x00p\x00:\x00/\x00/\x00p\x00d\x00f\x00.\x00w\x00t\x00f\x00/\x00\xfc\x00m\x00l\x00a\x00u\x00t",
-                            'rect' => new Rectangle(387.18, 770.93, 468.87, 756.93)
+                            'rect' => new Rectangle(387.18, 770.93, 468.87, 756.93),
                         ],
-                    ]
-                ]
-            ]
+                    ],
+                ],
+            ],
         ];
     }
 

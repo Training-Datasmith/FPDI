@@ -9,7 +9,7 @@ require_once '../vendor/autoload.php';
 
 $GLOBALS['paths'] = [
     __DIR__ . '/../tests/_files/',
-    '/var/www/privatewebs/jan.slabon/default/html/pdfs/'
+    '/var/www/privatewebs/jan.slabon/default/html/pdfs/',
 ];
 
 require 'filelist.php';

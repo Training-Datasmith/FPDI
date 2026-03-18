@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\LinkHandling;
 
 use ReflectionClass;
@@ -45,7 +47,7 @@ class TcpdfTest extends \setasign\Fpdi\functional\LinkHandling\AbstractTest
         $pdf->Rect(10, 10, 100, 100);
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedLinks = [
             [
@@ -71,7 +73,7 @@ class TcpdfTest extends \setasign\Fpdi\functional\LinkHandling\AbstractTest
             [
                 'uri' => 'https://www.setasign.com/#3',
                 'rect' => [83.739242, 733.46562, 312.504038, 743.304001],
-            ]
+            ],
         ];
 
         $reader = new PdfReader(new PdfParser(StreamReader::createByString($pdfString)));

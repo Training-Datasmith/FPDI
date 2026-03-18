@@ -1,19 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
 use setasign\Fpdi\Fpdi;
+use setasign\Fpdi\PdfParser\Type\PdfBoolean;
 use setasign\Fpdi\PdfParser\Type\PdfDictionary;
 use setasign\Fpdi\PdfParser\Type\PdfHexString;
 use setasign\Fpdi\PdfParser\Type\PdfName;
-use setasign\Fpdi\PdfParser\Type\PdfString;
 use setasign\Fpdi\PdfParser\Type\PdfNumeric;
-use setasign\Fpdi\PdfParser\Type\PdfBoolean;
+use setasign\Fpdi\PdfParser\Type\PdfString;
 use setasign\Fpdi\PdfParser\Type\PdfType;
 
 require_once '../vendor/autoload.php';
 
 $GLOBALS['paths'] = [
     __DIR__ . '/../tests/_files/',
-    '/var/www/privatewebs/jan.slabon/default/html/pdfs/'
+    '/var/www/privatewebs/jan.slabon/default/html/pdfs/',
 ];
 
 require 'filelist.php';
@@ -92,7 +94,6 @@ class FpdiWithInfo extends Fpdi
     }
 }
 
-
 $files = $_GET['f'];
 if (!is_array($files)) {
     $files = [$files];
@@ -102,7 +103,7 @@ foreach ($files as $file) {
     $pdf = new FpdiWithInfo();
     $pdf->setSourceFile($file);
 
-    echo "<pre>";
+    echo '<pre>';
     var_dump($pdf->getInfoFromSourceFile());
-    echo "</pre>";
+    echo '</pre>';
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\visual\Alpha;
 
 use setasign\Fpdi;
@@ -15,13 +17,13 @@ class AlphaPdf extends Fpdi\Fpdi
     public function SetAlpha($alpha, $bm = 'Normal')
     {
         // set alpha for stroking (CA) and non-stroking (ca) operations
-        $gs = $this->AddExtGState(['ca'=>$alpha, 'CA'=>$alpha, 'BM'=>'/'.$bm]);
+        $gs = $this->AddExtGState(['ca' => $alpha, 'CA' => $alpha, 'BM' => '/'.$bm]);
         $this->SetExtGState($gs);
     }
 
     public function AddExtGState($parms)
     {
-        $n = count($this->extgstates)+1;
+        $n = count($this->extgstates) + 1;
         $this->extgstates[$n]['parms'] = $parms;
         return $n;
     }
@@ -34,7 +36,7 @@ class AlphaPdf extends Fpdi\Fpdi
     protected function _enddoc()
     {
         if (!empty($this->extgstates) && $this->PDFVersion < '1.4') {
-            $this->PDFVersion='1.4';
+            $this->PDFVersion = '1.4';
         }
         parent::_enddoc();
     }

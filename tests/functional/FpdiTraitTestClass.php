@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional;
 
 use setasign\Fpdi\FpdfTrait;
@@ -10,8 +12,10 @@ use setasign\Fpdi\PdfParser\Type\PdfType;
 /**
  * This class is used for testing methods of the FpdiTrait trait.
  */
-class FpdiTraitTestClass {
-    use FpdiTrait, FpdfTrait;
+class FpdiTraitTestClass
+{
+    use FpdiTrait;
+    use FpdfTrait;
 
     protected $buffer;
     protected $n = 0;

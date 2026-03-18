@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
@@ -23,7 +25,7 @@ class PdfIndirectObjectTest extends TestCase
                     234,
                     0,
                     PdfNumeric::create(1111)
-                )
+                ),
             ],
             [
                 '1',
@@ -33,9 +35,9 @@ class PdfIndirectObjectTest extends TestCase
                     1,
                     1,
                     PdfDictionary::create([
-                        'Length' => PdfNumeric::create(123)
+                        'Length' => PdfNumeric::create(123),
                     ])
-                )
+                ),
             ],
             [
                 '1',
@@ -46,11 +48,11 @@ class PdfIndirectObjectTest extends TestCase
                     1,
                     PdfStream::create(
                         PdfDictionary::create([
-                            'Length' => PdfNumeric::create(5)
+                            'Length' => PdfNumeric::create(5),
                         ]),
                         'Hallo'
                     )
-                )
+                ),
             ],
             [
                 '2',
@@ -61,11 +63,11 @@ class PdfIndirectObjectTest extends TestCase
                     0,
                     PdfStream::create(
                         PdfDictionary::create([
-                            'Length' => PdfNumeric::create(10)
+                            'Length' => PdfNumeric::create(10),
                         ]),
                         "Hallo\nWelt"
                     )
-                )
+                ),
             ],
             [
                 '123',
@@ -75,9 +77,9 @@ class PdfIndirectObjectTest extends TestCase
                     123,
                     0,
                     PdfDictionary::create([
-                        'A' => PdfNumeric::create(2)
+                        'A' => PdfNumeric::create(2),
                     ])
-                )
+                ),
             ],
             [
                 '1',
@@ -87,7 +89,7 @@ class PdfIndirectObjectTest extends TestCase
                     1,
                     0,
                     PdfNumeric::create(123)
-                )
+                ),
             ],
             [
                 '1',
@@ -100,8 +102,8 @@ class PdfIndirectObjectTest extends TestCase
                         PdfDictionary::create(['Length' => PdfNumeric::create(4)]),
                         'abcd'
                     )
-                )
-            ]
+                ),
+            ],
         ];
 
         return $data;

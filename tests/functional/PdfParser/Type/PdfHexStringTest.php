@@ -1,10 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
 use setasign\Fpdi\PdfParser\StreamReader;
-use setasign\Fpdi\PdfParser\Tokenizer;
 use setasign\Fpdi\PdfParser\Type\PdfHexString;
 
 class PdfHexStringTest extends TestCase
@@ -14,20 +15,20 @@ class PdfHexStringTest extends TestCase
         $data = [
             [
                 '53657461504446>',
-                PdfHexString::create('53657461504446')
+                PdfHexString::create('53657461504446'),
             ],
             [
                 '53 65 74 61 50 44 46>',
-                PdfHexString::create('53 65 74 61 50 44 46')
+                PdfHexString::create('53 65 74 61 50 44 46'),
             ],
             [
                 '5>',
-                PdfHexString::create('5')
+                PdfHexString::create('5'),
             ],
             [
                 str_repeat('01', 150) . '>',
-                PdfHexString::create(str_repeat('01', 150))
-            ]
+                PdfHexString::create(str_repeat('01', 150)),
+            ],
         ];
 
         return $data;

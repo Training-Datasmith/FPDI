@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
@@ -15,7 +17,7 @@ class PdfIndirectObjectTest extends TestCase
     public function testCreate()
     {
         $value = PdfArray::create([
-            PdfNumeric::create(123), PdfString::create('ABCDE')
+            PdfNumeric::create(123), PdfString::create('ABCDE'),
         ]);
         $result = PdfIndirectObject::create('234', '2', $value);
 

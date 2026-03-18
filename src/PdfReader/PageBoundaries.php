@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -23,7 +25,7 @@ abstract class PageBoundaries
      * @see PDF 32000-1:2008 - 14.11.2 Page Boundaries
      * @var string
      */
-    const MEDIA_BOX = 'MediaBox';
+    public const MEDIA_BOX = 'MediaBox';
 
     /**
      * CropBox
@@ -34,7 +36,7 @@ abstract class PageBoundaries
      * @see PDF 32000-1:2008 - 14.11.2 Page Boundaries
      * @var string
      */
-    const CROP_BOX = 'CropBox';
+    public const CROP_BOX = 'CropBox';
 
     /**
      * BleedBox
@@ -45,7 +47,7 @@ abstract class PageBoundaries
      * @see PDF 32000-1:2008 - 14.11.2 Page Boundaries
      * @var string
      */
-    const BLEED_BOX = 'BleedBox';
+    public const BLEED_BOX = 'BleedBox';
 
     /**
      * TrimBox
@@ -55,7 +57,7 @@ abstract class PageBoundaries
      * @see PDF 32000-1:2008 - 14.11.2 Page Boundaries
      * @var string
      */
-    const TRIM_BOX = 'TrimBox';
+    public const TRIM_BOX = 'TrimBox';
 
     /**
      * ArtBox
@@ -66,7 +68,7 @@ abstract class PageBoundaries
      * @see PDF 32000-1:2008 - 14.11.2 Page Boundaries
      * @var string
      */
-    const ART_BOX = 'ArtBox';
+    public const ART_BOX = 'ArtBox';
 
     /**
      * All page boundaries
@@ -78,7 +80,7 @@ abstract class PageBoundaries
         self::CROP_BOX,
         self::BLEED_BOX,
         self::TRIM_BOX,
-        self::ART_BOX
+        self::ART_BOX,
     ];
 
     /**

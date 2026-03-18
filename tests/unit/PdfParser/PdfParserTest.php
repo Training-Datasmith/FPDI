@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfParser;
 
 use PHPUnit\Framework\TestCase;
@@ -46,17 +48,16 @@ class PdfParserTest extends TestCase
             ->setMethods(['getTrailer', 'getIndirectObject'])
             ->getMock();
 
-
         $xref->expects($this->once())
             ->method('getTrailer')
             ->willReturn(PdfDictionary::create([
                 'Info' => PdfIndirectObjectReference::create(2, 0),
-                'Root' => PdfIndirectObjectReference::create(1, 0)
+                'Root' => PdfIndirectObjectReference::create(1, 0),
             ]));
 
         $catalog = PdfDictionary::create([
             'Type' => PdfName::create('Catalog'),
-            'Pages' => PdfIndirectObjectReference::create(3, 0)
+            'Pages' => PdfIndirectObjectReference::create(3, 0),
         ]);
 
         $xref->expects($this->once())

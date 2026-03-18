@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\visual\Alpha;
 
 use setasign\Fpdi\visual\VisualTestCase;
@@ -13,11 +15,11 @@ class AlphaTest extends VisualTestCase
             0 => [
                 [
                     'file' => $path . '/_files/pdfs/transparency/ex74.pdf',
-                    'tmpPath' => '0'
+                    'tmpPath' => '0',
                 ],
                 0.5,
-                36
-            ]
+                36,
+            ],
         ];
     }
 

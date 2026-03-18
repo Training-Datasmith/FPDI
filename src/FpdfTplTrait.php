@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -124,7 +126,7 @@ trait FpdfTplTrait
         }
 
         $this->_out(
-        // reset standard values, translate and scale
+            // reset standard values, translate and scale
             \sprintf(
                 'q 0 J 1 w 0 j 0 G 0 g %.4F 0 0 %.4F %.4F %.4F cm /%s Do Q',
                 ($newSize['width'] / $originalSize['width']),
@@ -175,7 +177,7 @@ trait FpdfTplTrait
             'height' => $height,
             0 => $width,
             1 => $height,
-            'orientation' => $width > $height ? 'L' : 'P'
+            'orientation' => $width > $height ? 'L' : 'P',
         ];
     }
 
@@ -245,8 +247,8 @@ trait FpdfTplTrait
                 'TextColor' => $this->TextColor,
                 'DrawColor' => $this->DrawColor,
                 'FillColor' => $this->FillColor,
-                'ColorFlag' => $this->ColorFlag
-            ]
+                'ColorFlag' => $this->ColorFlag,
+            ],
         ];
 
         $this->SetAutoPageBreak(false);

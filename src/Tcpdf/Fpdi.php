@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -46,7 +48,7 @@ class Fpdi extends \TCPDF
      *
      * @string
      */
-    const VERSION = '2.6.6';
+    public const VERSION = '2.6.6';
 
     /**
      * A counter for template ids.
@@ -202,7 +204,6 @@ class Fpdi extends \TCPDF
                 $this->xobjects[$xObjectId]['xobjects'][$id] = ['n' => $page['objectNumber']];
             }
         }
-
 
         parent::_putxobjects();
         $this->currentObjectNumber = null;
@@ -370,21 +371,21 @@ class Fpdi extends \TCPDF
                         // is broken in current TCPDF version: "bc" key is checked but "bs" is used.
                         break;
                 }
-            // let's silence invalid/not supported values
+                // let's silence invalid/not supported values
             } catch (FpdiException $e) {
                 continue;
             }
         }
 
         // QuadPoints are not supported by TCPDF
-//        if (count($externalLink['quadPoints']) > 0) {
-//            $quadPoints = [];
-//            for ($i = 0, $n = count($externalLink['quadPoints']); $i < $n; $i += 2) {
-//                $quadPoints[] = $xPt + $externalLink['quadPoints'][$i] * $scaleX;
-//                $quadPoints[] = $this->hPt - $yPt - $newHeightPt + $externalLink['quadPoints'][$i + 1] * $scaleY;
-//            }
-//
-//            ????? = $quadPoints;
-//        }
+        //        if (count($externalLink['quadPoints']) > 0) {
+        //            $quadPoints = [];
+        //            for ($i = 0, $n = count($externalLink['quadPoints']); $i < $n; $i += 2) {
+        //                $quadPoints[] = $xPt + $externalLink['quadPoints'][$i] * $scaleX;
+        //                $quadPoints[] = $this->hPt - $yPt - $newHeightPt + $externalLink['quadPoints'][$i + 1] * $scaleY;
+        //            }
+        //
+        //            ????? = $quadPoints;
+        //        }
     }
 }

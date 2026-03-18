@@ -1,4 +1,6 @@
 <?php
+
+declare(strict_types=1);
 /**
  * Let's simply try tFPDF with some unicode text and an imported page via FPDI.
  */
@@ -15,9 +17,8 @@ $pdf->setSourceFile(__DIR__ . '/../tests/_files/pdfs/tektown/Letterhead.pdf');
 $tplId = $pdf->importPage(1);
 $pdf->useTemplate($tplId);
 
-
 // Add a Unicode font (uses UTF-8)
-$pdf->AddFont('DejaVu', '', 'DejaVuSansCondensed.ttf',true);
+$pdf->AddFont('DejaVu', '', 'DejaVuSansCondensed.ttf', true);
 $pdf->SetFont('DejaVu', '', 14);
 $txt = file_get_contents(__DIR__ . '/../vendor/setasign/tfpdf/HelloWorld.txt');
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 if (version_compare(PHP_VERSION, '8.0', '>=')) {
     // required for tcpdf
     error_reporting(E_ALL & ~E_DEPRECATED);

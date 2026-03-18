@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser;
 
 use PHPUnit\Framework\TestCase;
@@ -26,7 +28,7 @@ class PdfParserTest extends TestCase
     {
         $data = [
             [
-                "123 true false(hello world)/Name[(value 1)(value 2)]",
+                '123 true false(hello world)/Name[(value 1)(value 2)]',
                 [
                     PdfNumeric::create(123),
                     PdfBoolean::create(true),
@@ -35,44 +37,44 @@ class PdfParserTest extends TestCase
                     PdfName::create('Name'),
                     PdfArray::create([
                         PdfString::create('value 1'),
-                        PdfString::create('value 2')
-                    ])
-                ]
+                        PdfString::create('value 2'),
+                    ]),
+                ],
             ],
             [
                 '<F6F6>',
                 [
-                    PdfHexString::create('F6F6')
-                ]
+                    PdfHexString::create('F6F6'),
+                ],
             ],
             [
                 '<<>>',
                 [
-                    PdfDictionary::create([])
-                ]
+                    PdfDictionary::create([]),
+                ],
             ],
             [
                 '<</Name(value)>><</AnotherName/Value>>',
                 [
                     PdfDictionary::create([
-                        'Name' => PdfString::create('value')
+                        'Name' => PdfString::create('value'),
                     ]),
                     PdfDictionary::create([
-                        'AnotherName' => PdfName::create('Value')
-                    ])
-                ]
+                        'AnotherName' => PdfName::create('Value'),
+                    ]),
+                ],
             ],
             [
-                "1,2",
+                '1,2',
                 [
-                    PdfToken::create('1,2')
-                ]
+                    PdfToken::create('1,2'),
+                ],
             ],
             [
                 "% a comment\n/Name",
                 [
-                    PdfName::create('Name')
-                ]
+                    PdfName::create('Name'),
+                ],
             ],
             [
                 "12 0 obj\n123\nendobj",
@@ -81,27 +83,27 @@ class PdfParserTest extends TestCase
                         12,
                         0,
                         PdfNumeric::create(123)
-                    )
-                ]
+                    ),
+                ],
             ],
             [
                 '123 0 R',
                 [
-                    PdfIndirectObjectReference::create(123, 0)
-                ]
+                    PdfIndirectObjectReference::create(123, 0),
+                ],
             ],
             [
                 'null',
                 [
-                    new PdfNull
-                ]
+                    new PdfNull(),
+                ],
             ],
             [
                 '/hello /there%perfect',
                 [
                     PdfName::create('hello'),
                     PdfName::create('there'),
-                ]
+                ],
             ],
             [
                 "[1 2 3%comment\n]",
@@ -110,9 +112,9 @@ class PdfParserTest extends TestCase
                         PdfNumeric::create(1),
                         PdfNumeric::create(2),
                         PdfNumeric::create(3),
-                    ])
-                ]
-            ]
+                    ]),
+                ],
+            ],
         ];
 
         return $data;
@@ -138,65 +140,65 @@ class PdfParserTest extends TestCase
     {
         return [
             [
-                "123",
+                '123',
                 PdfNumeric::class,
-                PdfNumeric::create(123)
+                PdfNumeric::create(123),
             ],
             [
-                "true",
+                'true',
                 PdfBoolean::class,
-                PdfBoolean::create(true)
+                PdfBoolean::create(true),
             ],
             [
-                "false",
+                'false',
                 PdfBoolean::class,
-                PdfBoolean::create(false)
+                PdfBoolean::create(false),
             ],
             [
-                "null",
+                'null',
                 PdfNull::class,
-                new PdfNull()
+                new PdfNull(),
             ],
             [
-                "any",
+                'any',
                 PdfToken::class,
-                PdfToken::create('any')
+                PdfToken::create('any'),
             ],
             [
-                "1 0 R",
+                '1 0 R',
                 PdfIndirectObjectReference::class,
-                PdfIndirectObjectReference::create(1, 0)
+                PdfIndirectObjectReference::create(1, 0),
             ],
             [
-                "1 0 obj 1",
+                '1 0 obj 1',
                 PdfIndirectObject::class,
-                PdfIndirectObject::create(1, 0, PdfNumeric::create(1))
+                PdfIndirectObject::create(1, 0, PdfNumeric::create(1)),
             ],
             [
-                "[1]",
+                '[1]',
                 PdfArray::class,
-                PdfArray::create([PdfNumeric::create(1)])
+                PdfArray::create([PdfNumeric::create(1)]),
             ],
             [
-                "<FA>",
+                '<FA>',
                 PdfHexString::class,
-                PdfHexString::create('FA')
+                PdfHexString::create('FA'),
             ],
             [
-                "/Name",
+                '/Name',
                 PdfName::class,
-                PdfName::create('Name')
+                PdfName::create('Name'),
             ],
             [
-                "<</Name/value>>",
+                '<</Name/value>>',
                 PdfDictionary::class,
-                PdfDictionary::create(['Name' => PdfName::create('value')])
+                PdfDictionary::create(['Name' => PdfName::create('value')]),
             ],
             [
-                "(String)",
+                '(String)',
                 PdfString::class,
-                PdfString::create('String')
-            ]
+                PdfString::create('String'),
+            ],
         ];
     }
 
@@ -220,39 +222,39 @@ class PdfParserTest extends TestCase
         return [
             [
                 '(string)',
-                PdfName::class
+                PdfName::class,
             ],
             [
                 'Anything',
-                PdfName::class
+                PdfName::class,
             ],
             [
                 '[123]',
-                PdfName::class
+                PdfName::class,
             ],
             [
                 '123',
-                PdfName::class
+                PdfName::class,
             ],
             [
                 '/Name',
-                PdfNumeric::class
+                PdfNumeric::class,
             ],
             [
                 '<<>>',
-                PdfName::class
+                PdfName::class,
             ],
             [
                 '<FA>',
-                PdfName::class
+                PdfName::class,
             ],
             [
                 '1 0 obj',
-                PdfName::class
+                PdfName::class,
             ],
             [
                 '1 0 R',
-                PdfName::class
+                PdfName::class,
             ],
         ];
     }
@@ -286,7 +288,7 @@ class PdfParserTest extends TestCase
             . "<</Root 1 0 R>>\n"
             . "startxref\n"
             . "53\n"
-            . "%%EOF";
+            . '%%EOF';
 
         $reader = StreamReader::createByString($pdf);
         $parser = new PdfParser($reader);
@@ -318,7 +320,7 @@ class PdfParserTest extends TestCase
             . "<</Root 1 0 R>>\n"
             . "startxref\n"
             . "56\n"
-            . "%%EOF";
+            . '%%EOF';
 
         $reader = StreamReader::createByString($pdf);
         $parser = new PdfParser($reader);
@@ -355,8 +357,8 @@ class PdfParserTest extends TestCase
             'T' => PdfNumeric::create(568434),
             'H' => PdfArray::create([
                 PdfNumeric::create(1016),
-                PdfNumeric::create(222)
-            ])
+                PdfNumeric::create(222),
+            ]),
         ])), $object);
 
         $this->assertEquals([1, 5], $parser->getPdfVersion());

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -17,7 +19,7 @@ use setasign\Fpdi\PdfParser\PdfParserException;
  */
 class FilterException extends PdfParserException
 {
-    const UNSUPPORTED_FILTER = 0x0201;
+    public const UNSUPPORTED_FILTER = 0x0201;
 
-    const NOT_IMPLEMENTED = 0x0202;
+    public const NOT_IMPLEMENTED = 0x0202;
 }

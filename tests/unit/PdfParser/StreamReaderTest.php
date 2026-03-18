@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfParser;
 
 use PHPUnit\Framework\TestCase;
@@ -109,7 +111,7 @@ class StreamReaderTest extends TestCase
         return [
             [$longContent],
             [$moreLinesContent],
-            [$moreLines2Content]
+            [$moreLines2Content],
         ];
     }
 
@@ -130,7 +132,7 @@ class StreamReaderTest extends TestCase
             ['offset' =>  100, 'length' => 100],
             ['offset' =>    0, 'length' =>  10],
             ['offset' =>   -5, 'length' =>  10],
-            ['offset' =>    0, 'length' =>   0]
+            ['offset' =>    0, 'length' =>   0],
         ];
     }
 
@@ -371,7 +373,7 @@ class StreamReaderTest extends TestCase
 
         //Test whether the end is readable
         $streamReader->reset($streamReader->getTotalLength() - 50, 50);
-        $this->assertEquals(substr($content, $streamReader->getTotalLength()-50), $streamReader->readBytes(50));
+        $this->assertEquals(substr($content, $streamReader->getTotalLength() - 50), $streamReader->readBytes(50));
     }
 
     /**

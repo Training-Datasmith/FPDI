@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tfpdf;
 
 use setasign\Fpdi\Tfpdf\Fpdi;

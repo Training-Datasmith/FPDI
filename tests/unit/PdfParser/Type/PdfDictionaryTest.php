@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
@@ -16,7 +18,7 @@ class PdfDictionaryTest extends TestCase
     {
         $values = [
             'A' => PdfNumeric::create(123),
-            'B' => PdfString::create('Test')
+            'B' => PdfString::create('Test'),
         ];
 
         $dict = PdfDictionary::create($values);
@@ -29,7 +31,7 @@ class PdfDictionaryTest extends TestCase
     {
         $default = PdfName::create('Default');
         $dict = PdfDictionary::create([
-            'Type' => PdfName::create('Anything')
+            'Type' => PdfName::create('Anything'),
         ]);
 
         $this->assertSame($default, PdfDictionary::get($dict, 'Root', $default));
@@ -41,7 +43,7 @@ class PdfDictionaryTest extends TestCase
     {
         $type = PdfName::create('Anything');
         $dict = PdfDictionary::create([
-            'Type' => $type
+            'Type' => $type,
         ]);
 
         $this->assertSame($type, PdfDictionary::get($dict, 'Type'));

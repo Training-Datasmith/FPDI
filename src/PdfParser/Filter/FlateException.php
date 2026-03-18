@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -18,10 +20,10 @@ class FlateException extends FilterException
     /**
      * @var integer
      */
-    const NO_ZLIB = 0x0401;
+    public const NO_ZLIB = 0x0401;
 
     /**
      * @var integer
      */
-    const DECOMPRESS_ERROR = 0x0402;
+    public const DECOMPRESS_ERROR = 0x0402;
 }

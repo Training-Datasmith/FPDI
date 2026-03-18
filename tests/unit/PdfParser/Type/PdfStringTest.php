@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
@@ -11,9 +13,9 @@ class PdfStringTest extends TestCase
 {
     public function testCreate()
     {
-        $v = PdfString::create("Test");
+        $v = PdfString::create('Test');
         $this->assertInstanceOf(PdfString::class, $v);
-        $this->assertSame("Test", $v->value);
+        $this->assertSame('Test', $v->value);
     }
 
     public function testEnsureWithInvlaidArgument1()
@@ -123,15 +125,15 @@ class PdfStringTest extends TestCase
             ["ab\x0Ccd", 'ab\fcd'],
 
             ["A simple\nline break", "A simple\nline break"],
-            ["A simple\nline break", "A simple\\nline break"],
+            ["A simple\nline break", 'A simple\\nline break'],
             ["Another simple\rline break", "Another simple\rline break"],
-            ["Another simple\rline break", "Another simple\\rline break"],
+            ["Another simple\rline break", 'Another simple\\rline break'],
             ["And again another simple\r\nline break", "And again another simple\r\nline break"],
-            ["And again another simple\r\nline break", "And again another simple\\r\\nline break"],
+            ["And again another simple\r\nline break", 'And again another simple\\r\\nline break'],
 
-            ["A long text without a line break", "A long text \\\rwithout a line break"],
-            ["A long text without a line break", "A long text \\\nwithout a line break"],
-            ["A long text without a line break", "A long text \\\r\nwithout a line break"],
+            ['A long text without a line break', "A long text \\\rwithout a line break"],
+            ['A long text without a line break', "A long text \\\nwithout a line break"],
+            ['A long text without a line break', "A long text \\\r\nwithout a line break"],
 
             [chr(octdec('245')), '\245'],
             [chr(octdec('307')), '\307'],

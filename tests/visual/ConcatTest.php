@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\visual;
 
 use setasign\Fpdi\Fpdi;
@@ -17,12 +19,12 @@ class ConcatTest extends VisualTestCase
                         $path . '/_files/pdfs/transparency/ex74.pdf',
                         $path . '/_files/pdfs/stamps/ENU/StandardBusiness.pdf',
                         $path . '/_files/pdfs/tektown/Logo.pdf',
-                        $path . '/_files/pdfs/boxes/All2.pdf'
+                        $path . '/_files/pdfs/boxes/All2.pdf',
                     ],
-                    'tmpPath' => '0'
+                    'tmpPath' => '0',
                 ],
                 0.5,
-                36
+                36,
             ],
 
             'rotated' => [
@@ -40,10 +42,10 @@ class ConcatTest extends VisualTestCase
                         9 => $path . '/_files/pdfs/rotated/-450.pdf',
                         10 => $path . '/_files/pdfs/rotated/all.pdf',
                     ],
-                    'tmpPath' => 'rotated'
+                    'tmpPath' => 'rotated',
                 ],
                 0.5,
-                36
+                36,
             ],
             'boxes/All2' => [
                 [
@@ -54,62 +56,62 @@ class ConcatTest extends VisualTestCase
                         ['file' => $path . '/_files/pdfs/boxes/All2.pdf', 'box' => PageBoundaries::TRIM_BOX],
                         ['file' => $path . '/_files/pdfs/boxes/All2.pdf', 'box' => PageBoundaries::ART_BOX],
                     ],
-                    'tmpPath' => 'boxes/All2'
+                    'tmpPath' => 'boxes/All2',
                 ],
                 0.1,
-                36
+                36,
             ],
             'boxes/[1000 500 -1000 -500]' => [
                 [
                     'files' => [
-                        $path . '/_files/pdfs/boxes/[1000 500 -1000 -500].pdf'
+                        $path . '/_files/pdfs/boxes/[1000 500 -1000 -500].pdf',
                     ],
-                    'tmpPath' => 'boxes/[1000 500 -1000 -500]'
+                    'tmpPath' => 'boxes/[1000 500 -1000 -500]',
                 ],
                 0.1,
-                36
+                36,
             ],
             'boxes/[1000 500 -1000 -500]-R90' => [
                 [
                     'files' => [
-                        $path . '/_files/pdfs/boxes/[1000 500 -1000 -500]-R90.pdf'
+                        $path . '/_files/pdfs/boxes/[1000 500 -1000 -500]-R90.pdf',
                     ],
-                    'tmpPath' => 'boxes/[1000 500 -1000 -500]-R90'
+                    'tmpPath' => 'boxes/[1000 500 -1000 -500]-R90',
                 ],
                 0.1,
-                36
+                36,
             ],
             'boxes/[-1000 -1000 -500 -500]' => [
                 [
                     'files' => [
-                        $path . '/_files/pdfs/boxes/[-1000 -1000 -500 -500].pdf'
+                        $path . '/_files/pdfs/boxes/[-1000 -1000 -500 -500].pdf',
                     ],
-                    'tmpPath' => 'boxes/[-1000 -1000 -500 -500]'
+                    'tmpPath' => 'boxes/[-1000 -1000 -500 -500]',
                 ],
                 0.1,
-                36
+                36,
             ],
 
             'flate-and-hex' => [
                 [
                     'files' => [
-                        $path . '/_files/pdfs/filters/multiple/flate-and-hex.pdf'
+                        $path . '/_files/pdfs/filters/multiple/flate-and-hex.pdf',
                     ],
-                    'tmpPath' => 'flate-and-hex'
+                    'tmpPath' => 'flate-and-hex',
                 ],
                 0.1,
-                36
+                36,
             ],
             '0 0 R' => [
                 [
                     'files' => [
-                        $path . '/_files/pdfs/specials/0 0 R/template_pracovny_prikaz7-ooo-a.pdf'
+                        $path . '/_files/pdfs/specials/0 0 R/template_pracovny_prikaz7-ooo-a.pdf',
                     ],
-                    'tmpPath' => 'specials/0 0 R'
+                    'tmpPath' => 'specials/0 0 R',
                 ],
                 0.1,
-                36
-            ]
+                36,
+            ],
         ];
 
         #return [$data['[1000 500 -1000 -500]']];

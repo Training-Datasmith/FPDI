@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;

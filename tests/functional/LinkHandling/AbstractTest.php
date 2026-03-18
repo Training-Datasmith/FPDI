@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\LinkHandling;
 
 use PHPUnit\Framework\TestCase;
@@ -22,7 +24,7 @@ use setasign\Fpdi\PdfReader\PdfReader;
  */
 abstract class AbstractTest extends TestCase
 {
-    abstract protected function getInstance($orientation='P', $unit='mm', $size='A4');
+    abstract protected function getInstance($orientation = 'P', $unit = 'mm', $size = 'A4');
 
     protected function compatAssertEqualsWithDelta($expected, $actual, $message = '', $delta = 0.0)
     {
@@ -118,7 +120,7 @@ abstract class AbstractTest extends TestCase
         $pdf->useTemplate($tplId, ['adjustPageSize' => true]);
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $reader = new PdfReader(new PdfParser(StreamReader::createByString($pdfString)));
 
@@ -140,12 +142,12 @@ abstract class AbstractTest extends TestCase
             'x' => 20,
             'y' => 20,
             'width' => 100,
-            'height' => 100
+            'height' => 100,
         ]);
         $pdf->Rect(20, 20, 100, 100);
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedLinks = [
             [
@@ -157,8 +159,8 @@ abstract class AbstractTest extends TestCase
                     'D' => [3],
                     'S' => 'D',
                     'Type' => 'Border',
-                    'W' => 1
-                ]
+                    'W' => 1,
+                ],
             ],
             [
                 'uri' => 'https://www.setasign.com/#2',
@@ -169,7 +171,7 @@ abstract class AbstractTest extends TestCase
                 'borderStyle' => [
                     'S' => 'S',
                     'W' => 1,
-                ]
+                ],
             ],
             [
                 'uri' => 'https://www.setasign.com/#4',
@@ -180,7 +182,7 @@ abstract class AbstractTest extends TestCase
                 'borderStyle' => [
                     'D' => [3],
                     'S' => 'D',
-                    'W' => 0
+                    'W' => 0,
                 ],
             ],
             [
@@ -191,8 +193,8 @@ abstract class AbstractTest extends TestCase
                 'borderStyle' => [
                     'W' => 1,
                     'S' => 'D',
-                    'D' => [3]
-                ]
+                    'D' => [3],
+                ],
 
             ],
             [
@@ -202,8 +204,8 @@ abstract class AbstractTest extends TestCase
                 'borderStyle' => [
                     'W' => 1,
                     'S' => 'D',
-                    'D' => [3]
-                ]
+                    'D' => [3],
+                ],
             ],
             [
                 'uri' => 'https://www.setasign.com/#3',
@@ -213,9 +215,9 @@ abstract class AbstractTest extends TestCase
                 'border' => [0, 0, 3],
                 'borderStyle' => [
                     'S' => 'S',
-                    'W' => 3
-                ]
-            ]
+                    'W' => 3,
+                ],
+            ],
         ];
 
         if ($pdf instanceof \TCPDF) {
@@ -245,7 +247,7 @@ abstract class AbstractTest extends TestCase
     {
         $this->testLinkHandling1(__DIR__ . '/../../_files/pdfs/links/links-with-indirect-references.pdf');
     }
-    
+
     /**
      * Take the result of testLinkHandling1 and re-place it with the same settings.
      * @depends testLinkHandling1
@@ -260,12 +262,12 @@ abstract class AbstractTest extends TestCase
             'x' => 20,
             'y' => 20,
             'width' => 100,
-            'height' => 100
+            'height' => 100,
         ]);
         $pdf->Rect(20, 20, 100, 100);
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedLinks = [
             [
@@ -291,8 +293,8 @@ abstract class AbstractTest extends TestCase
             [
                 'uri' => 'https://www.setasign.com/#3',
                 'rect' => [96.57, 743.92, 205.5, 747.23],
-                'quadPoints' => [198.85, 745.48, 205.5, 745.48, 205.5, 747.23, 198.85, 747.23, 96.57, 743.92, 102.3, 743.92, 102.3, 745.67, 96.57, 745.67]
-            ]
+                'quadPoints' => [198.85, 745.48, 205.5, 745.48, 205.5, 747.23, 198.85, 747.23, 96.57, 743.92, 102.3, 743.92, 102.3, 745.67, 96.57, 745.67],
+            ],
         ];
 
         if ($pdf instanceof \TCPDF) {
@@ -320,7 +322,7 @@ abstract class AbstractTest extends TestCase
         $pdf->useTemplate($tplId);
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedLinks = [
             [
@@ -346,8 +348,8 @@ abstract class AbstractTest extends TestCase
             [
                 'uri' => 'https://www.setasign.com/#3',
                 'rect' => [96.57, 743.92, 205.5, 747.23],
-                'quadPoints' => [198.85, 745.48, 205.5, 745.48, 205.5, 747.23, 198.85, 747.23, 96.57, 743.92, 102.3, 743.92, 102.3, 745.67, 96.57, 745.67]
-            ]
+                'quadPoints' => [198.85, 745.48, 205.5, 745.48, 205.5, 747.23, 198.85, 747.23, 96.57, 743.92, 102.3, 743.92, 102.3, 745.67, 96.57, 745.67],
+            ],
         ];
 
         if ($pdf instanceof \TCPDF) {
@@ -370,7 +372,7 @@ abstract class AbstractTest extends TestCase
             'x' => 5,
             'y' => 20,
             'width' => 150,
-            'height' => 100
+            'height' => 100,
         ]);
         $pdf->Rect(5, 20, 150, 100);
 
@@ -378,7 +380,7 @@ abstract class AbstractTest extends TestCase
         $pdf->Write(10, '...and FPDF', 'http://www.fpdf.org');
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedLinks = [
             [
@@ -388,7 +390,7 @@ abstract class AbstractTest extends TestCase
             [
                 'uri' => 'https://www.setasign.com',
                 'rect' => [54.74, 696.06, 371.59, 705.9],
-                'quadPoints' => [352.81, 700.71, 371.59, 700.71, 371.59, 705.9, 352.81, 705.9, 54.74, 696.06, 134.92, 696.06, 134.92, 701.25, 54.74, 701.25]
+                'quadPoints' => [352.81, 700.71, 371.59, 700.71, 371.59, 705.9, 352.81, 705.9, 54.74, 696.06, 134.92, 696.06, 134.92, 701.25, 54.74, 701.25],
             ],
             [
                 'uri' => 'http://www.fpdf.org',
@@ -425,18 +427,18 @@ abstract class AbstractTest extends TestCase
         $pdf->useTemplate($tplId, 0, 0, 140);
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedLinks = [
             [
                 'uri' => 'https://www.setasign.com',
                 'rect' => [37.86, 418.8, 333.59, 438.28],
-                'quadPoints' => [316.06, 428.0, 333.59, 428.0, 333.59, 438.28, 316.06, 438.28, 37.86, 418.8, 112.7, 418.8, 112.7, 429.08, 37.86, 429.08]
+                'quadPoints' => [316.06, 428.0, 333.59, 428.0, 333.59, 438.28, 316.06, 438.28, 37.86, 418.8, 112.7, 418.8, 112.7, 429.08, 37.86, 429.08],
             ],
             [
                 'uri' => 'https://www.setasign.com',
                 'rect' => [463.06, 418.8, 758.79, 438.28],
-                'quadPoints' => [741.26, 428.0, 758.79, 428.0, 758.79, 438.28, 741.26, 438.28, 463.06, 418.8, 537.9, 418.8, 537.9, 429.08, 463.06, 429.08]
+                'quadPoints' => [741.26, 428.0, 758.79, 428.0, 758.79, 438.28, 741.26, 438.28, 463.06, 418.8, 537.9, 418.8, 537.9, 429.08, 463.06, 429.08],
             ],
         ];
 
@@ -453,8 +455,8 @@ abstract class AbstractTest extends TestCase
             [
                 'uri' => 'https://www.setasign.com',
                 'rect' => [37.86, 418.8, 333.59, 438.28],
-                'quadPoints' => [316.06, 428.0, 333.59, 428.0, 333.59, 438.28, 316.06, 438.28, 37.86, 418.8, 112.7, 418.8, 112.7, 429.08, 37.86, 429.08]
-            ]
+                'quadPoints' => [316.06, 428.0, 333.59, 428.0, 333.59, 438.28, 316.06, 438.28, 37.86, 418.8, 112.7, 418.8, 112.7, 429.08, 37.86, 429.08],
+            ],
         ];
         if ($pdf instanceof \TCPDF) {
             unset($expectedLinks[0]['quadPoints']);
@@ -466,8 +468,8 @@ abstract class AbstractTest extends TestCase
             [
                 'uri' => 'https://www.setasign.com',
                 'rect' => [37.86, 665.41, 333.59, 684.89],
-                'quadPoints' => [316.06, 674.61, 333.59, 674.61, 333.59, 684.89, 316.06, 684.89, 37.86, 665.41, 112.7, 665.41, 112.7, 675.69, 37.86, 675.69]
-            ]
+                'quadPoints' => [316.06, 674.61, 333.59, 674.61, 333.59, 684.89, 316.06, 684.89, 37.86, 665.41, 112.7, 665.41, 112.7, 675.69, 37.86, 675.69],
+            ],
         ];
 
         if ($pdf instanceof \TCPDF) {
@@ -488,69 +490,69 @@ abstract class AbstractTest extends TestCase
         }
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedPageLinks = [
             1 => [
                 [
                     'uri' => 'https://www.setasign.com',
                     'rect' => [414.56, 151.34, 447.88, 297.64],
-                ]
+                ],
             ],
             2 => [
                 [
                     'uri' => 'https://www.setasign.com',
                     'rect' => [135.77, 394.01, 297.64, 427.33],
-                ]
+                ],
             ],
             3 => [
                 [
                     'uri' => 'https://www.setasign.com',
                     'rect' => [394.01, 297.64, 427.33, 459.51],
-                ]
+                ],
             ],
             4 => [
                 [
                     'uri' => 'https://www.setasign.com',
                     'rect' => [297.64, 414.56, 459.51, 447.88],
-                ]
+                ],
             ],
             5 => [
                 [
                     'uri' => 'https://www.setasign.com',
                     'rect' => [414.56, 135.77, 447.88, 297.64],
-                ]
+                ],
             ],
             6 => [
                 [
                     'uri' => 'https://www.setasign.com',
                     'rect' => [394.01, 297.64, 427.33, 453.26],
-                ]
+                ],
             ],
             7 => [
                 [
                     'uri' => 'https://www.setasign.com',
                     'rect' => [126.45, 394.01, 297.64, 427.33],
-                ]
+                ],
             ],
             8 => [
                 [
                     'uri' => 'https://www.setasign.com',
                     'rect' => [414.56, 126.45, 447.88, 297.64],
-                ]
+                ],
             ],
             9 => [
                 [
                     'uri' => 'https://www.setasign.com',
                     'rect' => [297.64, 414.56, 468.83, 447.88],
-                ]
+                ],
             ],
             10 => [
                 [
                     'uri' => 'https://www.setasign.com',
                     'rect' => [394.01, 297.64, 427.33, 468.83],
-                ]
-            ]
+                ],
+            ],
         ];
 
         $reader = new PdfReader(new PdfParser(StreamReader::createByString($pdfString)));
@@ -581,7 +583,7 @@ abstract class AbstractTest extends TestCase
         $pdf->useTemplate($cropBox, 210, 0, null, 160);
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedLinks = [
             [
@@ -598,7 +600,7 @@ abstract class AbstractTest extends TestCase
             ],
             [
                 'uri' => 'https://demos.setasign.com/?CropBox',
-                'rect' => [-77.37, 64.37, -25.48, 79.79]
+                'rect' => [-77.37, 64.37, -25.48, 79.79],
             ],
             [
                 'uri' => 'https://demos.setasign.com/?ArtBox',
@@ -614,7 +616,7 @@ abstract class AbstractTest extends TestCase
             ],
             [
                 'uri' => 'https://demos.setasign.com/?CropBox',
-                'rect' => [153.07, 96.38, 199.5, 110.18]
+                'rect' => [153.07, 96.38, 199.5, 110.18],
             ],
             [
                 'uri' => 'https://demos.setasign.com/?ArtBox',
@@ -630,7 +632,7 @@ abstract class AbstractTest extends TestCase
             ],
             [
                 'uri' => 'https://demos.setasign.com/?CropBox',
-                'rect' => [377.41, 122.3, 419.42, 134.78]
+                'rect' => [377.41, 122.3, 419.42, 134.78],
             ],
             [
                 'uri' => 'https://demos.setasign.com/?ArtBox',
@@ -646,8 +648,8 @@ abstract class AbstractTest extends TestCase
             ],
             [
                 'uri' => 'https://demos.setasign.com/?CropBox',
-                'rect' => [597.25, 143.71, 635.6, 155.11]
-            ]
+                'rect' => [597.25, 143.71, 635.6, 155.11],
+            ],
         ];
 
         $reader = new PdfReader(new PdfParser(StreamReader::createByString($pdfString)));
@@ -665,7 +667,7 @@ abstract class AbstractTest extends TestCase
         $pdf->Rect(20, 20, 200, $s['height']);
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedLinks = [
             [
@@ -698,7 +700,7 @@ abstract class AbstractTest extends TestCase
         $pdf->Rect(20, 200, 50, $s['height']);
 
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedLinks = [
             [
@@ -707,14 +709,14 @@ abstract class AbstractTest extends TestCase
                 'borderStyle' => [
                     'D' => [3],
                     'S' => 'D',
-                    'W' => 1
+                    'W' => 1,
                 ],
                 'border' => [
                     0,
                     0,
                     1,
-                    [3]
-                ]
+                    [3],
+                ],
             ],
             [
                 'uri' => 'https://www.setasign.com',
@@ -722,14 +724,14 @@ abstract class AbstractTest extends TestCase
                 'borderStyle' => [
                     'D' => [3],
                     'S' => 'D',
-                    'W' => 1
+                    'W' => 1,
                 ],
                 'border' => [
                     0,
                     0,
                     1,
-                    [3]
-                ]
+                    [3],
+                ],
             ],
         ];
 
@@ -751,7 +753,7 @@ abstract class AbstractTest extends TestCase
         $tplId = $pdf->importPage(2, PageBoundaries::CROP_BOX, true, true);
         $pdf->useTemplate($tplId);
         $pdfString = $this->save($pdf);
-//        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
+        //        file_put_contents(__DIR__ . '/test.pdf', $pdfString);
 
         $expectedLinks = [
             [

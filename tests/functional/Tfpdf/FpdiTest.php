@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\Tfpdf;
 
 use PHPUnit\Framework\TestCase;
@@ -26,7 +28,7 @@ class FpdiTest extends TestCase
             'height' => 141.42851383223916,
             0 => 100,
             1 => 141.42851383223916,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
     }
 
@@ -46,7 +48,7 @@ class FpdiTest extends TestCase
         $pdf->useTemplate($tplId, 20, 20);
 
         $pdfString = $pdf->Output('', 'S');
-//        file_put_contents('out-tfpdf.pdf', $pdfString);
+        //        file_put_contents('out-tfpdf.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $pageObject = $parser->getIndirectObject(3);
@@ -94,7 +96,7 @@ class FpdiTest extends TestCase
 
         $pdfString = $pdf->Output('doc.pdf', 'S');
 
-//        var_dump($pdfString);
+        //        var_dump($pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $xObject = $parser->getIndirectObject(5)->value;
@@ -111,7 +113,7 @@ class FpdiTest extends TestCase
         $pdf = new Fpdi('P', 'pt');
         $pdf->setSourceFile(__DIR__ . '/../../_files/pdfs/Noisy-Tube.pdf');
         $pdfString = $pdf->Output('doc.pdf', 'S');
-//file_put_contents('out-tfpdf.pdf', $pdfString);
+        //file_put_contents('out-tfpdf.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $trailer = $parser->getCrossReference()->getTrailer();

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\visual;
 
 use PHPUnit\Framework\TestCase;

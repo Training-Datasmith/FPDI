@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
@@ -45,7 +47,7 @@ class PdfNameTest extends TestCase
             ['Adobe Green'        , 'Adobe#20Green'],
             ['PANTONE 5757 CV'    , 'PANTONE#205757#20CV'],
             ['paired()parentheses', 'paired#28#29parentheses'],
-            ['Abc'                , 'Abc']
+            ['Abc'                , 'Abc'],
         ];
     }
 

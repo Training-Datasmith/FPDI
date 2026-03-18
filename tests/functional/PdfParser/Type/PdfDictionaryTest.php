@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
@@ -21,19 +23,19 @@ class PdfDictionaryTest extends TestCase
                 PdfDictionary::create([
                     'A' => PdfString::create('hello'),
                     'B' => PdfString::create('world'),
-                ])
+                ]),
             ],
             [
                 '/A (hello) B (world)>>',
                 PdfDictionary::create([
-                    'A' => PdfString::create('hello')
-                ])
+                    'A' => PdfString::create('hello'),
+                ]),
             ],
             [
                 '/A (hello) B [<>]>>',
                 PdfDictionary::create([
-                    'A' => PdfString::create('hello')
-                ])
+                    'A' => PdfString::create('hello'),
+                ]),
             ],
             // this faulty structure is currently not handled
 //            [
@@ -49,69 +51,69 @@ class PdfDictionaryTest extends TestCase
                     'B' => PdfString::create('2'),
                     'C' => PdfDictionary::create([
                         'D' => PdfString::create('4'),
-                        'E' => PdfString::create('5')
-                    ])
-                ])
+                        'E' => PdfString::create('5'),
+                    ]),
+                ]),
             ],
             [
                 '/Name null>>',
-                PdfDictionary::create([])
+                PdfDictionary::create([]),
             ],
             [
                 '/Name>>',
-                PdfDictionary::create([])
+                PdfDictionary::create([]),
             ],
             [
                 '>>',
-                PdfDictionary::create([])
+                PdfDictionary::create([]),
             ],
             // no name
             [
                 '<<>>>>',
-                PdfDictionary::create([])
+                PdfDictionary::create([]),
             ],
             [
                 '/A<<>>>>',
                 PdfDictionary::create([
-                    'A' => PdfDictionary::create([])
-                ])
+                    'A' => PdfDictionary::create([]),
+                ]),
             ],
             [
                 '/B<F6F6>>>',
                 PdfDictionary::create([
-                    'B' => PdfHexString::create('F6F6')
-                ])
+                    'B' => PdfHexString::create('F6F6'),
+                ]),
             ],
             [
                 "%comment\n/A/B>>",
                 PdfDictionary::create([
-                    'A' => PdfName::create('B')
-                ])
+                    'A' => PdfName::create('B'),
+                ]),
             ],
             [
                 "/A%comment\n/B>>",
                 PdfDictionary::create([
-                    'A' => PdfName::create('B')
-                ])
+                    'A' => PdfName::create('B'),
+                ]),
             ],
             [
                 "/A/B%comment\n>>",
                 PdfDictionary::create([
-                    'A' => PdfName::create('B')
-                ])
+                    'A' => PdfName::create('B'),
+                ]),
             ],
             [
                 "/A/B%comment\n/C\n/D>>",
                 PdfDictionary::create([
                     'A' => PdfName::create('B'),
-                    'C' => PdfName::create('D')
-                ])
+                    'C' => PdfName::create('D'),
+                ]),
             ],
             [
                 "/A%comment\n%comment\n/B%comment\n%comment\n>>",
                 PdfDictionary::create([
-                    'A' => PdfName::create('B')
-                ])
+                    'A' => PdfName::create('B'),
+                ]),
             ],
             // @todo
         ];
@@ -148,14 +150,14 @@ class PdfDictionaryTest extends TestCase
 
         $this->assertEquals(
             PdfDictionary::create([
-                'A' => PdfNumeric::create(123)
+                'A' => PdfNumeric::create(123),
             ]),
             $result
         );
         $result = PdfDictionary::parse($tokenizer, $stream, $parser);
         $this->assertEquals(
             PdfDictionary::create([
-                'B' => PdfNumeric::create(321)
+                'B' => PdfNumeric::create(321),
             ]),
             $result
         );
@@ -171,7 +173,6 @@ class PdfDictionaryTest extends TestCase
 
         $this->assertFalse($result);
 
-
         $stream = StreamReader::createByString('/Name (Hallo Welt)');
         $parser = new PdfParser($stream);
         $tokenizer = $parser->getTokenizer();
@@ -179,7 +180,6 @@ class PdfDictionaryTest extends TestCase
         $result = PdfDictionary::parse($tokenizer, $stream, $parser);
 
         $this->assertFalse($result);
-
 
         $stream = StreamReader::createByString('/Name');
         $parser = new PdfParser($stream);

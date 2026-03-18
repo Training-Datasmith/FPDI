@@ -1,4 +1,6 @@
 <?php
+
+declare(strict_types=1);
 /* A simple scratch that shows the comparison of arrays vs. objects vs. factories vs. constructors.
  */
 class A

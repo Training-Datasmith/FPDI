@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional;
 
 use PHPUnit\Framework\TestCase;
@@ -27,7 +29,7 @@ class FpdiTest extends TestCase
             'height' => 141.42851383223916,
             0 => 100,
             1 => 141.42851383223916,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
     }
 
@@ -49,11 +51,11 @@ class FpdiTest extends TestCase
             'height' => 200,
             0 => 100,
             1 => 200,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
 
         $pdfString = $pdf->Output('S');
-//        file_put_contents('out.pdf', $pdfString);
+        //        file_put_contents('out.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $pageObject = $parser->getIndirectObject(3);
@@ -114,7 +116,7 @@ class FpdiTest extends TestCase
 
         $pdfString = $pdf->Output('S');
 
-//        var_dump($pdfString);
+        //        var_dump($pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $xObject = $parser->getIndirectObject(5)->value;

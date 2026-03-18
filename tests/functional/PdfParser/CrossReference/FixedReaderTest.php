@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser\CrossReference;
 
 use PHPUnit\Framework\TestCase;
-use setasign\Fpdi\PdfParser\CrossReference\FixedReader;
 use setasign\Fpdi\PdfParser\CrossReference\CrossReferenceException;
+use setasign\Fpdi\PdfParser\CrossReference\FixedReader;
 use setasign\Fpdi\PdfParser\PdfParser;
 use setasign\Fpdi\PdfParser\StreamReader;
 
@@ -22,10 +24,10 @@ class FixedReaderTest extends TestCase
             "0000003000 00000 n\r\n" .
             "0000004000 00000 n\r\n" .
             "trailer\r\n" .
-            "<<>>",
+            '<<>>',
             [
-                5 => [0, 5]
-            ]
+                5 => [0, 5],
+            ],
         ];
 
         $data[] = [
@@ -36,10 +38,10 @@ class FixedReaderTest extends TestCase
             "0000003000 00000 n \r" .
             "0000004000 00000 n \r" .
             "trailer\r" .
-            "<<>>",
+            '<<>>',
             [
-                4 => [0, 5]
-            ]
+                4 => [0, 5],
+            ],
         ];
 
         $data[] = [
@@ -50,10 +52,10 @@ class FixedReaderTest extends TestCase
             "0000003000 00000 n \n" .
             "0000004000 00000 n \n" .
             "trailer\n" .
-            "<<>>",
+            '<<>>',
             [
-                4 => [0, 5]
-            ]
+                4 => [0, 5],
+            ],
         ];
 
         $data[] = [
@@ -67,12 +69,12 @@ class FixedReaderTest extends TestCase
             "0000005000 00000 n \n" .
             "0000006000 00000 n \n" .
             "trailer\n" .
-            "<<>>",
+            '<<>>',
             [
                 4 =>  [1, 2],
                 48 => [3, 2],
-                92 => [5, 2]
-            ]
+                92 => [5, 2],
+            ],
         ];
 
         $data[] = [
@@ -81,10 +83,10 @@ class FixedReaderTest extends TestCase
             "0000001000 00000 n\r\n" .
             "0000002000 00000 n\r\n" .
             "trailer\r\n" .
-            "<<>>",
+            '<<>>',
             [
-                4 => [1, 3]
-            ]
+                4 => [1, 3],
+            ],
         ];
 
         return $data;
@@ -110,7 +112,7 @@ class FixedReaderTest extends TestCase
         $data[] = [
             'anything but a cross-reference',
             CrossReferenceException::class,
-            CrossReferenceException::NO_ENTRIES
+            CrossReferenceException::NO_ENTRIES,
         ];
 
         $data[] = [
@@ -121,7 +123,7 @@ class FixedReaderTest extends TestCase
             "0000003000 00000 n \r\n" .
             "0000004000 00000 n \r\n",
             CrossReferenceException::class,
-            CrossReferenceException::ENTRIES_TOO_LARGE
+            CrossReferenceException::ENTRIES_TOO_LARGE,
         ];
 
         $data[] = [
@@ -132,7 +134,7 @@ class FixedReaderTest extends TestCase
             "0000003000 00000 n\n" .
             "0000004000 00000 n\n",
             CrossReferenceException::class,
-            CrossReferenceException::ENTRIES_TOO_SHORT
+            CrossReferenceException::ENTRIES_TOO_SHORT,
         ];
 
         $data[] = [
@@ -144,7 +146,7 @@ class FixedReaderTest extends TestCase
             "0000004000 00000 n\r\n" .
             "trailer 1234\r\n",
             CrossReferenceException::class,
-            CrossReferenceException::UNEXPECTED_END
+            CrossReferenceException::UNEXPECTED_END,
         ];
 
         return $data;
@@ -176,14 +178,14 @@ class FixedReaderTest extends TestCase
             "0000002000 00000 n \n" .
             "0000003000 00000 n \n" .
             "0000004000 00000 n \n" .
-            "trailer<</Size 5>>",
+            'trailer<</Size 5>>',
             [
                 0 => false,
                 1 => 1000,
                 2 => 2000,
                 3 => 3000,
-                4 => 4000
-            ]
+                4 => 4000,
+            ],
         ];
 
         return $data;
@@ -209,7 +211,7 @@ class FixedReaderTest extends TestCase
         $table = "0 2\n" .
             "0000000000 65535 f \n" .
             "0000001000 00000 n \n" .
-            "trailer<</Size 2>>";
+            'trailer<</Size 2>>';
 
         $reader = StreamReader::createByString($table);
         $xref = new FixedReader(new PdfParser($reader));
@@ -227,7 +229,7 @@ class FixedReaderTest extends TestCase
         $table = "0 2\n" .
             "0000000000 65535 f\r\n" .
             "0000001000 00000 n\r\n" .
-            "trialer<</Size 2>>";
+            'trialer<</Size 2>>';
 
         $reader = StreamReader::createByString($table);
         $this->expectException(CrossReferenceException::class);
@@ -248,7 +250,7 @@ class FixedReaderTest extends TestCase
         $table = "0 2\n" .
             "0000000000 65535 f\r\n" .
             "0000001000 00000 n\r\n" .
-            str_repeat('[', 150000) . "<</Size 2>>";
+            str_repeat('[', 150000) . '<</Size 2>>';
 
         $reader = StreamReader::createByString($table);
         $this->expectException(CrossReferenceException::class);

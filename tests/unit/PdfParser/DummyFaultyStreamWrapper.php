@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfParser;
 
 /**
@@ -10,42 +12,42 @@ class DummyFaultyStreamWrapper
 {
     public $context;
 
-    function stream_open($path, $mode, $options, &$opened_path)
+    public function stream_open($path, $mode, $options, &$opened_path)
     {
         return true;
     }
 
-    function stream_read($count)
+    public function stream_read($count)
     {
         return '';
     }
 
-    function stream_write($data)
+    public function stream_write($data)
     {
         return 0;
     }
 
-    function stream_tell()
+    public function stream_tell()
     {
         return 0;
     }
 
-    function stream_eof()
+    public function stream_eof()
     {
         return false;
     }
 
-    function stream_seek($offset, $whence)
+    public function stream_seek($offset, $whence)
     {
         return false;
     }
 
-    function stream_metadata($path, $option, $var)
+    public function stream_metadata($path, $option, $var)
     {
         return true;
     }
 
-    function stream_stat()
+    public function stream_stat()
     {
         return [];
     }

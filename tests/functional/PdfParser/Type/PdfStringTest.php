@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
@@ -13,41 +15,41 @@ class PdfStringTest extends TestCase
         $data = [
             [
                 'a simple string)',
-                PdfString::create('a simple string')
+                PdfString::create('a simple string'),
             ],
             [
                 'a (simple) string)',
-                PdfString::create('a (simple) string')
+                PdfString::create('a (simple) string'),
             ],
             [
                 'a \(simple) string)',
-                PdfString::create('a \(simple')
+                PdfString::create('a \(simple'),
             ],
             [
                 'a \(simple\) string)',
-                PdfString::create('a \(simple\) string')
+                PdfString::create('a \(simple\) string'),
             ],
             [
                 "a \nstring)",
-                PdfString::create("a \nstring")
+                PdfString::create("a \nstring"),
             ],
             // this is should be handled when data is accessed
             [
-                "a\\nstring)",
-                PdfString::create("a\\nstring")
+                'a\\nstring)',
+                PdfString::create('a\\nstring'),
             ],
             [
                 '())',
-                PdfString::create('()')
+                PdfString::create('()'),
             ],
             [
                 '(a\(\)))',
-                PdfString::create('(a\(\))')
+                PdfString::create('(a\(\))'),
             ],
             [
                 'abc',
-                PdfString::create('abc')
-            ]
+                PdfString::create('abc'),
+            ],
         ];
 
         return $data;
@@ -105,15 +107,15 @@ class PdfStringTest extends TestCase
             ['ab\fcd', "ab\x0Ccd"],
 
             ["A simple\nline break", "A simple\nline break"],
-            ["A simple\\nline break", "A simple\nline break"],
+            ['A simple\\nline break', "A simple\nline break"],
             ["Another simple\rline break", "Another simple\rline break"],
-            ["Another simple\\rline break", "Another simple\rline break"],
+            ['Another simple\\rline break', "Another simple\rline break"],
             ["And again another simple\r\nline break", "And again another simple\r\nline break"],
-            ["And again another simple\\r\\nline break", "And again another simple\r\nline break"],
+            ['And again another simple\\r\\nline break', "And again another simple\r\nline break"],
 
-            ["A long text \\\rwithout a line break", "A long text without a line break", ],
-            ["A long text \\\nwithout a line break", "A long text without a line break", ],
-            ["A long text \\\r\nwithout a line break", "A long text without a line break", ],
+            ["A long text \\\rwithout a line break", 'A long text without a line break', ],
+            ["A long text \\\nwithout a line break", 'A long text without a line break', ],
+            ["A long text \\\r\nwithout a line break", 'A long text without a line break', ],
 
             ['\245', chr(octdec('245')), ],
             ['\307', chr(octdec('307'))],

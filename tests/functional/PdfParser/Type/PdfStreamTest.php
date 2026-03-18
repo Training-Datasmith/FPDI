@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
@@ -7,12 +9,10 @@ use setasign\Fpdi\PdfParser\CrossReference\CrossReference;
 use setasign\Fpdi\PdfParser\PdfParser;
 use setasign\Fpdi\PdfParser\StreamReader;
 use setasign\Fpdi\PdfParser\Tokenizer;
-use setasign\Fpdi\PdfParser\Type\PdfBoolean;
 use setasign\Fpdi\PdfParser\Type\PdfDictionary;
 use setasign\Fpdi\PdfParser\Type\PdfIndirectObject;
 use setasign\Fpdi\PdfParser\Type\PdfIndirectObjectReference;
 use setasign\Fpdi\PdfParser\Type\PdfName;
-use setasign\Fpdi\PdfParser\Type\PdfNull;
 use setasign\Fpdi\PdfParser\Type\PdfNumeric;
 use setasign\Fpdi\PdfParser\Type\PdfStream;
 use setasign\Fpdi\PdfParser\Type\PdfToken;
@@ -31,7 +31,7 @@ class PdfStreamTest extends TestCase
         $this->assertSame("\n", $stream->getByte()); // this is the \n after the stream keyword
 
         $dict = PdfDictionary::create([
-            'Length' => PdfNumeric::create(5)
+            'Length' => PdfNumeric::create(5),
         ]);
 
         $result = PdfStream::parse($dict, $stream);
@@ -51,7 +51,7 @@ class PdfStreamTest extends TestCase
         $this->assertSame("\r", $stream->getByte()); // this is the \r after the stream keyword
 
         $dict = PdfDictionary::create([
-            'Length' => PdfNumeric::create(5)
+            'Length' => PdfNumeric::create(5),
         ]);
 
         $result = PdfStream::parse($dict, $stream);
@@ -72,7 +72,7 @@ class PdfStreamTest extends TestCase
         $this->assertSame("\r", $stream->getByte()); // this is the \r after the stream keyword
 
         $dict = PdfDictionary::create([
-            'Length' => PdfNumeric::create(12000)
+            'Length' => PdfNumeric::create(12000),
         ]);
 
         $result = PdfStream::parse($dict, $stream);
@@ -150,7 +150,7 @@ class PdfStreamTest extends TestCase
         $in = "stream\n"
             . $streamContent
             . "endstream\n"
-            . "endobj";
+            . 'endobj';
 
         $stream = StreamReader::createByString($in);
 
@@ -204,11 +204,11 @@ class PdfStreamTest extends TestCase
 
     public function testParseWithInvalidLength()
     {
-        $streamContent = "A simple text with some dummy text in it.";
+        $streamContent = 'A simple text with some dummy text in it.';
         $in = "stream\n"
             . $streamContent . "\n"
             . "endstream\n"
-            . "endobj";
+            . 'endobj';
 
         $stream = StreamReader::createByString($in);
 
@@ -247,11 +247,11 @@ class PdfStreamTest extends TestCase
 
     public function testParseWithZeroLength()
     {
-        $streamContent = "A simple text with some dummy text in it.";
+        $streamContent = 'A simple text with some dummy text in it.';
         $in = "stream\n"
             . $streamContent . "\n"
             . "endstream\n"
-            . "endobj";
+            . 'endobj';
 
         $stream = StreamReader::createByString($in);
 
@@ -272,7 +272,7 @@ class PdfStreamTest extends TestCase
         $in = "stream\r"
             . "\n"
             . "\rendstream\r" // the inital \r in this line will be the content because of the \r\n | \r | \n logic to match the start of a content stream.
-            . "endobj";
+            . 'endobj';
 
         $stream = StreamReader::createByString($in);
 
@@ -290,11 +290,11 @@ class PdfStreamTest extends TestCase
 
     public function testParseWithEmptyStream()
     {
-        $streamContent = "";
+        $streamContent = '';
         $in = "stream\n"
             . $streamContent . "\n"
             . "endstream\n"
-            . "endobj";
+            . 'endobj';
 
         $stream = StreamReader::createByString($in);
 
@@ -321,11 +321,11 @@ class PdfStreamTest extends TestCase
         $pdf = "%PDF-1.7\n" .
             "%\xE2\xE3\xCF\xD3\n" .
             "1 0 obj\n" .
-            "<</Length " . strlen($streamContent) . ">>\n"
+            '<</Length ' . strlen($streamContent) . ">>\n"
             . "stream\n"
             . $streamContent // without additional \n
             . "endstream\n"
-            . "endobj";
+            . 'endobj';
         $offset = strlen($pdf);
         $pdf .=
             "xref\n" .
@@ -336,7 +336,7 @@ class PdfStreamTest extends TestCase
             "<</Size 2 /Root 1 0 R>>\n" .
             "startxref\n" .
             "$offset\n" .
-            "%%EOF";
+            '%%EOF';
 
         $stream = StreamReader::createByString($pdf);
         $parser = new PdfParser($stream);
@@ -382,7 +382,7 @@ class PdfStreamTest extends TestCase
             "200 565 Td\r\n" .
             "(Ergebnisse Audit Touran GP2 DC - CP 3 - China - Sitze) Tj\r\n" .
             "ET\r\n" .
-            "Q",
+            'Q',
         ];
 
         $data[] = [
@@ -402,7 +402,7 @@ class PdfStreamTest extends TestCase
             $pdfsPath . '/filters/multiple/flate-and-hex.pdf',
             1,
             "% some content to test the filter.\n" .
-            "q 1 0 0 1 0 741.89 cm 1 J 0.57 w 1.000 0.039 0.039 rg 0.00 100.00 100.00 -100.00 re f 0.00 100.00 m 100.00 0.00 l S 0.00 0.00 m 100.00 100.00 l S Q",
+            'q 1 0 0 1 0 741.89 cm 1 J 0.57 w 1.000 0.039 0.039 rg 0.00 100.00 100.00 -100.00 re f 0.00 100.00 m 100.00 0.00 l S 0.00 0.00 m 100.00 100.00 l S Q',
         ];
 
         return $data;
@@ -436,7 +436,7 @@ class PdfStreamTest extends TestCase
 
         $dict = PdfDictionary::create([
             'Filter' => PdfName::create('Crypt'),
-            'Length' => PdfNumeric::create(5)
+            'Length' => PdfNumeric::create(5),
         ]);
 
         $result = PdfStream::parse($dict, $stream);

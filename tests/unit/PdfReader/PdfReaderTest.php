@@ -29,13 +29,13 @@ class PdfReaderTest extends TestCase
         $pages1 = PdfIndirectObject::create(2, 0, PdfDictionary::create([
             'Type' => PdfName::create('Pages'),
             'Count' => PdfNumeric::create(1),
-            'Kids' => PdfArray::create([PdfIndirectObjectReference::create(3, 0)])
+            'Kids' => PdfArray::create([PdfIndirectObjectReference::create(3, 0)]),
         ]));
         $pages2 = PdfIndirectObject::create(3, 0, PdfDictionary::create([
             'Type' => PdfName::create('Pages'),
             'Parent' => PdfIndirectObjectReference::create(2, 0),
             'Count' => PdfNumeric::create(1),
-            'Kids' => PdfArray::create([PdfIndirectObjectReference::create(2, 0)])
+            'Kids' => PdfArray::create([PdfIndirectObjectReference::create(2, 0)]),
         ]));
         $parser->method('getIndirectObject')->willReturnMap([
             [2, false, $pages1],
@@ -45,8 +45,8 @@ class PdfReaderTest extends TestCase
         $parser->method('getCatalog')->willReturn(PdfDictionary::create([
             'Pages' => PdfDictionary::create([
                 'Count' => PdfNumeric::create(1),
-                'Kids' => PdfArray::create([PdfIndirectObjectReference::create(2, 0)])
-            ])
+                'Kids' => PdfArray::create([PdfIndirectObjectReference::create(2, 0)]),
+            ]),
         ]));
 
         $pdfReader = new PdfReader($parser);
@@ -69,13 +69,13 @@ class PdfReaderTest extends TestCase
         $pages1 = PdfIndirectObject::create(2, 0, PdfDictionary::create([
             'Type' => PdfName::create('Pages'),
             'Count' => PdfNumeric::create(3),
-            'Kids' => PdfArray::create([PdfIndirectObjectReference::create(3, 0)])
+            'Kids' => PdfArray::create([PdfIndirectObjectReference::create(3, 0)]),
         ]));
         $pages2 = PdfIndirectObject::create(3, 0, PdfDictionary::create([
             'Type' => PdfName::create('Pages'),
             'Parent' => PdfIndirectObjectReference::create(2, 0),
             'Count' => PdfNumeric::create(2),
-            'Kids' => PdfArray::create([PdfIndirectObjectReference::create(2, 0)])
+            'Kids' => PdfArray::create([PdfIndirectObjectReference::create(2, 0)]),
         ]));
         $parser->method('getIndirectObject')->willReturnMap([
             [2, false, $pages1],
@@ -85,8 +85,8 @@ class PdfReaderTest extends TestCase
         $parser->method('getCatalog')->willReturn(PdfDictionary::create([
             'Pages' => PdfDictionary::create([
                 'Count' => PdfNumeric::create(5),
-                'Kids' => PdfArray::create([PdfIndirectObjectReference::create(2, 0)])
-            ])
+                'Kids' => PdfArray::create([PdfIndirectObjectReference::create(2, 0)]),
+            ]),
         ]));
 
         $pdfReader = new PdfReader($parser);

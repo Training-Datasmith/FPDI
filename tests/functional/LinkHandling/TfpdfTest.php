@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\LinkHandling;
 
 use setasign\Fpdi\Tfpdf\Fpdi;

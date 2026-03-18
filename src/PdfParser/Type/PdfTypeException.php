@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -20,5 +22,5 @@ class PdfTypeException extends PdfParserException
     /**
      * @var int
      */
-    const NO_NEWLINE_AFTER_STREAM_KEYWORD = 0x0601;
+    public const NO_NEWLINE_AFTER_STREAM_KEYWORD = 0x0601;
 }

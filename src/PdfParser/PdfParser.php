@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -421,7 +423,7 @@ class PdfParser
             '[' => PdfArray::class,
             'true' => PdfBoolean::class,
             'false' => PdfBoolean::class,
-            'null' => PdfNull::class
+            'null' => PdfNull::class,
         ];
 
         if ($expectedType === null || $mapping[$token] === $expectedType) {

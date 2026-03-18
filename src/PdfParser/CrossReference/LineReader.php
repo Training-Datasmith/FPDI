@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -152,6 +154,7 @@ class LineReader extends AbstractReader implements ReaderInterface
                     }
                     // fall through if pieces doesn't match
 
+                    // no break
                 default:
                     throw new CrossReferenceException(
                         \sprintf('Unexpected data in xref table (%s)', \implode(' ', $pieces)),

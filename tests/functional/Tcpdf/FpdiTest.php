@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\Tcpdf;
 
 use PHPUnit\Framework\TestCase;
@@ -26,7 +28,7 @@ class FpdiTest extends TestCase
             'height' => 141.42851383223916,
             0 => 100,
             1 => 141.42851383223916,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
     }
 
@@ -48,7 +50,7 @@ class FpdiTest extends TestCase
         $pdf->printTemplate($tplId, 20, 20);
 
         $pdfString = $pdf->Output('', 'S');
-//        file_put_contents('out-tcpdf.pdf', $pdfString);
+        //        file_put_contents('out-tcpdf.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $pageObject = $parser->getIndirectObject(6);
@@ -73,7 +75,7 @@ class FpdiTest extends TestCase
         $pageResources = PdfType::resolve($pageObject->value->value['Resources'], $parser);
         $tplBObject = PdfType::resolve($pageResources->value['XObject']->value['XT4'], $parser);
 
-        $expectedStream = "q 0 J 1 w 0 j 0 G 0 g 0.1680 0 0 0.2376 0.0000 0.0000 cm /TPL0 Do Q";
+        $expectedStream = 'q 0 J 1 w 0 j 0 G 0 g 0.1680 0 0 0.2376 0.0000 0.0000 cm /TPL0 Do Q';
         $this->assertEquals($expectedStream, $tplBObject->getUnfilteredStream());
 
         $tplAObject = PdfType::resolve(
@@ -106,7 +108,7 @@ class FpdiTest extends TestCase
 
         $pdfString = $pdf->Output('doc.pdf', 'S');
 
-//        var_dump($pdfString);
+        //        var_dump($pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $xObject = $parser->getIndirectObject(7)->value;
@@ -125,7 +127,7 @@ class FpdiTest extends TestCase
         $pdf->setPrintFooter(false);
         $pdf->setSourceFile(__DIR__ . '/../../_files/pdfs/Noisy-Tube.pdf');
         $pdfString = $pdf->Output('doc.pdf', 'S');
-//file_put_contents('out-tcpdf.pdf', $pdfString);
+        //file_put_contents('out-tcpdf.pdf', $pdfString);
 
         $parser = new PdfParser(StreamReader::createByString($pdfString));
         $trailer = $parser->getCrossReference()->getTrailer();

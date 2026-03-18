@@ -5,12 +5,11 @@ ini_set('memory_limit', '512M');
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-
 $fpdiLegacy = __DIR__ . '/../../FPDI/classes/fpdi.php';
 
 $GLOBALS['paths'] = [
     __DIR__ . '/../tests/_files/',
-    '/var/www/privatewebs/jan.slabon/default/html/pdfs/'
+    '/var/www/privatewebs/jan.slabon/default/html/pdfs/',
 ];
 
 require 'filelist.php';
@@ -69,15 +68,15 @@ foreach ($files as $file) {
 $pdf->Output('F', 'concatenate.pdf');
 
 echo microtime(true) - $start;
-echo "<br>";
+echo '<br>';
 var_dump(memory_get_peak_usage());
-echo "<br>";
+echo '<br>';
 unset($pdf);
 gc_collect_cycles();
 var_dump(memory_get_usage());
-echo "<br>";
+echo '<br>';
 echo filesize('concatenate.pdf');
-echo "<br>";
+echo '<br>';
 
 ?>
 <iframe src="http://pdfanalyzer2.dev1.setasign.local/plugin?file=<?php echo urlencode(realpath('concatenate.pdf')); ?>"

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\visual;
 
 use setasign\Fpdi\Fpdi;
@@ -30,7 +32,7 @@ class FpdiTest extends VisualTestCase
                     'tmpPath' => 'importedPageInTemplatePt1',
                 ],
                 0.1,
-                72 // dpi
+                72, // dpi
             ],
             [
                 [
@@ -38,7 +40,7 @@ class FpdiTest extends VisualTestCase
                     'tmpPath' => 'importedPageInTemplateMm1',
                 ],
                 0.1,
-                72 // dpi
+                72, // dpi
             ],
             [
                 [
@@ -46,7 +48,7 @@ class FpdiTest extends VisualTestCase
                     'tmpPath' => 'importedPageInTemplatePt2',
                 ],
                 0.1,
-                72 // dpi
+                72, // dpi
             ],
             [
                 [
@@ -54,7 +56,7 @@ class FpdiTest extends VisualTestCase
                     'tmpPath' => 'importedPageInTemplateMm2',
                 ],
                 0.1,
-                72 // dpi
+                72, // dpi
             ],
         ];
     }
@@ -119,22 +121,22 @@ class FpdiTest extends VisualTestCase
         // draw the page onto another templage
         $pdf->AddPage();
         $pdf->beginTemplate(100, 200);
-            $pdf->SetDrawColor(255, 0, 0);
-            $pdf->Rect(0, 0, 100, 200);
-            $size = $pdf->useTemplate($pageIdx, 10, 10, 80, 180);
-            $pdf->SetDrawColor(0, 0, 255);
-            $pdf->Rect(10, 10, $size['width'], $size['height']);
+        $pdf->SetDrawColor(255, 0, 0);
+        $pdf->Rect(0, 0, 100, 200);
+        $size = $pdf->useTemplate($pageIdx, 10, 10, 80, 180);
+        $pdf->SetDrawColor(0, 0, 255);
+        $pdf->Rect(10, 10, $size['width'], $size['height']);
         $tplIdx = $pdf->endTemplate();
         $pdf->useTemplate($tplIdx, 10, 10);
 
         // create an additional template and draw the previous template onto this
         $pdf->AddPage();
         $pdf->beginTemplate(150, 200);
-            $pdf->SetDrawColor(255, 0, 0);
-            $pdf->Rect(0, 0, 150, 200);
-            $size = $pdf->useTemplate($tplIdx, 10, 10, null, 180);
-            $pdf->SetDrawColor(0, 255, 0);
-            $pdf->Rect(10, 10, $size['width'], 180);
+        $pdf->SetDrawColor(255, 0, 0);
+        $pdf->Rect(0, 0, 150, 200);
+        $size = $pdf->useTemplate($tplIdx, 10, 10, null, 180);
+        $pdf->SetDrawColor(0, 255, 0);
+        $pdf->Rect(10, 10, $size['width'], 180);
         $tplIdx2 = $pdf->endTemplate();
         $pdf->useTemplate($tplIdx2, 30, 100);
 
@@ -151,22 +153,22 @@ class FpdiTest extends VisualTestCase
         // draw the page onto another templage
         $pdf->AddPage();
         $pdf->beginTemplate(100, 200);
-            $pdf->SetDrawColor(255, 0, 0);
-            $pdf->Rect(0, 0, 100, 200);
-            $size = $pdf->useTemplate($pageIdx, 10, 10, 80, 180);
-            $pdf->SetDrawColor(0, 0, 255);
-            $pdf->Rect(10, 10, $size['width'], $size['height']);
+        $pdf->SetDrawColor(255, 0, 0);
+        $pdf->Rect(0, 0, 100, 200);
+        $size = $pdf->useTemplate($pageIdx, 10, 10, 80, 180);
+        $pdf->SetDrawColor(0, 0, 255);
+        $pdf->Rect(10, 10, $size['width'], $size['height']);
         $tplIdx = $pdf->endTemplate();
         $pdf->useTemplate($tplIdx, 10, 10);
 
         // create an additional template and draw the previous template onto this
         $pdf->AddPage();
         $pdf->beginTemplate(100, 150);
-            $pdf->SetDrawColor(255, 0, 0);
-            $pdf->Rect(0, 0, 100, 150);
-            $size = $pdf->useTemplate($tplIdx, 10, 10, null, 130);
-            $pdf->SetDrawColor(0, 255, 0);
-            $pdf->Rect(10, 10, $size['width'], 130);
+        $pdf->SetDrawColor(255, 0, 0);
+        $pdf->Rect(0, 0, 100, 150);
+        $size = $pdf->useTemplate($tplIdx, 10, 10, null, 130);
+        $pdf->SetDrawColor(0, 255, 0);
+        $pdf->Rect(10, 10, $size['width'], 130);
         $tplIdx2 = $pdf->endTemplate();
         $pdf->useTemplate($tplIdx2, 10, 30);
 

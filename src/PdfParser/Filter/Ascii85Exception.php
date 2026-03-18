@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -18,10 +20,10 @@ class Ascii85Exception extends FilterException
     /**
      * @var integer
      */
-    const ILLEGAL_CHAR_FOUND = 0x0301;
+    public const ILLEGAL_CHAR_FOUND = 0x0301;
 
     /**
      * @var integer
      */
-    const ILLEGAL_LENGTH = 0x0302;
+    public const ILLEGAL_LENGTH = 0x0302;
 }

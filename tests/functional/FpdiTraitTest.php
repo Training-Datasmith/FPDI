@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional;
 
 use PHPUnit\Framework\TestCase;
@@ -32,7 +34,7 @@ class FpdiTraitTest extends TestCase
             'height' => 920,
             0 => 420,
             1 => 920,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
     }
 
@@ -47,7 +49,7 @@ class FpdiTraitTest extends TestCase
             'height' => 324.55555555555554,
             0 => 148.16666666666666,
             1 => 324.55555555555554,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
     }
 
@@ -62,7 +64,7 @@ class FpdiTraitTest extends TestCase
             'height' => 92,
             0 => 42,
             1 => 92,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
     }
 
@@ -77,7 +79,7 @@ class FpdiTraitTest extends TestCase
             'height' => 92,
             0 => 42,
             1 => 92,
-            'orientation' => 'P'
+            'orientation' => 'P',
         ], $size);
     }
 
@@ -104,27 +106,27 @@ class FpdiTraitTest extends TestCase
 
         $data[] = [
             $path . '/Boombastic-Box.pdf',
-            1
+            1,
         ];
 
         $data[] = [
             $path . '/filters/lzw/999998.pdf',
-            10
+            10,
         ];
 
         $data[] = [
             $path . '/Word2010.pdf',
-            1
+            1,
         ];
 
         $data[] = [
             $path . '/specials/page-trees/PageTree.pdf',
-            10
+            10,
         ];
 
         $data[] = [
             $path . '/specials/page-trees/PageTree2.pdf',
-            13
+            13,
         ];
 
         return $data;
@@ -188,50 +190,50 @@ class FpdiTraitTest extends TestCase
         return [
             [
                 PdfBoolean::create(true),
-                'true '
+                'true ',
             ],
             [
                 PdfHexString::create('48656c6c6f20576f726c64'),
-                '<48656c6c6f20576f726c64>'
+                '<48656c6c6f20576f726c64>',
             ],
             [
                 PdfString::create('Hello FPDI'),
-                '(Hello FPDI)'
+                '(Hello FPDI)',
             ],
             [
                 PdfName::create('FPDI'),
-                '/FPDI '
+                '/FPDI ',
             ],
             [
                 new PdfNull(),
-                'null '
+                'null ',
             ],
             [
                 PdfNumeric::create(1.234566),
-                '1.23457 '
+                '1.23457 ',
             ],
             [
                 PdfNumeric::create('1.00000'),
-                '1 '
+                '1 ',
             ],
             [
                 PdfNumeric::create('01234'),
-                '1234 '
+                '1234 ',
             ],
             [
                 PdfIndirectObjectReference::create(123, 0),
-                '1 0 R ' // this is correct because the imported objects will be remapped to new object ids.
+                '1 0 R ', // this is correct because the imported objects will be remapped to new object ids.
             ],
             [
                 PdfToken::create('AnyToken'),
-                "AnyToken\n"
+                "AnyToken\n",
             ],
             [
                 PdfArray::create([
                     PdfNumeric::create(1),
-                    PdfString::create('Hey')
+                    PdfString::create('Hey'),
                 ]),
-                "[1 (Hey)]\n"
+                "[1 (Hey)]\n",
             ],
             [
                 PdfDictionary::create([
@@ -239,65 +241,65 @@ class FpdiTraitTest extends TestCase
                     'B' => PdfArray::create([
 
                     ]),
-                    'C' => PdfString::create('C')
+                    'C' => PdfString::create('C'),
                 ]),
                 "<</A /Ok /B []\n" .
-                "/C (C)>>\n"
+                "/C (C)>>\n",
             ],
             [
                 PdfStream::create(PdfDictionary::create(), 'Testen'),
                 "<<>>\n" .
                 "stream\n" .
                 "Testen\n" .
-                "endstream\n"
+                "endstream\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, PdfArray::create()),
                 "1 0 obj\n" .
                 "[]\n" .
-                "endobj\n"
+                "endobj\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, PdfBoolean::create(false)),
                 "1 0 obj\n" .
                 "false \n" .
-                "endobj\n"
+                "endobj\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, PdfDictionary::create()),
                 "1 0 obj\n" .
                 "<<>>\n" .
-                "endobj\n"
+                "endobj\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, PdfHexString::create('')),
                 "1 0 obj\n" .
                 "<>\n" .
-                "endobj\n"
+                "endobj\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, PdfIndirectObjectReference::create(2, 0)),
                 "1 0 obj\n" .
                 "2 0 R \n" .
-                "endobj\n"
+                "endobj\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, PdfName::create('FPDI')),
                 "1 0 obj\n" .
                 "/FPDI \n" .
-                "endobj\n"
+                "endobj\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, new PdfNull()),
                 "1 0 obj\n" .
                 "null \n" .
-                "endobj\n"
+                "endobj\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, PdfNumeric::create(123)),
                 "1 0 obj\n" .
                 "123 \n" .
-                "endobj\n"
+                "endobj\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, PdfStream::create(PdfDictionary::create(), 'Test')),
@@ -306,19 +308,19 @@ class FpdiTraitTest extends TestCase
                 "stream\n" .
                 "Test\n" .
                 "endstream\n" .
-                "endobj\n"
+                "endobj\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, PdfString::create('FPDI')),
                 "1 0 obj\n" .
                 "(FPDI)\n" .
-                "endobj\n"
+                "endobj\n",
             ],
             [
                 PdfIndirectObject::create(1, 0, PdfToken::create('AnyToken')),
                 "1 0 obj\n" .
                 "AnyToken\n" .
-                "endobj\n"
+                "endobj\n",
             ],
         ];
     }
@@ -378,7 +380,7 @@ class FpdiTraitTest extends TestCase
 
     public function testInternalReaderIdBehavior()
     {
-        $class = new class() {
+        $class = new class () {
             use FpdiTrait;
 
             public function debugGetPdfReaderId($file, array $parserParams = [])

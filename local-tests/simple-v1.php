@@ -45,13 +45,13 @@ foreach ($files as $file) {
 $pdf->Output('F', 'simple-v1.pdf');
 
 echo microtime(true) - $start;
-echo "<br>";
+echo '<br>';
 var_dump(memory_get_usage());
 unset($pdf);
 var_dump(gc_collect_cycles());
-echo "<br>";
+echo '<br>';
 var_dump(memory_get_usage());
-echo "<br>";
+echo '<br>';
 echo filesize('simple-v1.pdf');
 ?>
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\functional\PdfParser\Type;
 
 use PHPUnit\Framework\TestCase;
@@ -18,18 +20,18 @@ class PdfArrayTest extends TestCase
                 '(hello) (world)]',
                 [
                     PdfString::create('hello'),
-                    PdfString::create('world')
-                ]
+                    PdfString::create('world'),
+                ],
             ],
             [
                 '(hello) [(this is a test)] (world)]',
                 [
                     PdfString::create('hello'),
                     PdfArray::create([
-                        PdfString::create('this is a test')
+                        PdfString::create('this is a test'),
                     ]),
                     PdfString::create('world'),
-                ]
+                ],
             ],
             [
                 '(a) [(b) [(c) [(d)](e)]]]',
@@ -40,42 +42,42 @@ class PdfArrayTest extends TestCase
                         PdfArray::create([
                             PdfString::create('c'),
                             PdfArray::create([
-                                PdfString::create('d')
+                                PdfString::create('d'),
                             ]),
-                            PdfString::create('e')
-                        ])
-                    ])
-                ]
+                            PdfString::create('e'),
+                        ]),
+                    ]),
+                ],
             ],
             [
                 "123 %test\n456]",
                 [
                     PdfNumeric::create(123),
-                    PdfNumeric::create(456)
-                ]
+                    PdfNumeric::create(456),
+                ],
             ],
             [
                 "%test\n123 456]",
                 [
                     PdfNumeric::create(123),
-                    PdfNumeric::create(456)
-                ]
+                    PdfNumeric::create(456),
+                ],
             ],
             [
                 "123 456%test\n%test\n]",
                 [
                     PdfNumeric::create(123),
-                    PdfNumeric::create(456)
-                ]
+                    PdfNumeric::create(456),
+                ],
             ],
             [
-                "123 456 789]",
+                '123 456 789]',
                 [
                     PdfNumeric::create(123),
                     PdfNumeric::create(456),
-                    PdfNumeric::create(789)
-                ]
-            ]
+                    PdfNumeric::create(789),
+                ],
+            ],
         ];
 
         return $data;

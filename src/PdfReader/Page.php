@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -13,6 +15,7 @@ namespace setasign\Fpdi\PdfReader;
 use setasign\Fpdi\FpdiException;
 use setasign\Fpdi\GraphicsState;
 use setasign\Fpdi\Math\Vector;
+use setasign\Fpdi\PdfParser\CrossReference\CrossReferenceException;
 use setasign\Fpdi\PdfParser\Filter\FilterException;
 use setasign\Fpdi\PdfParser\PdfParser;
 use setasign\Fpdi\PdfParser\PdfParserException;
@@ -28,7 +31,6 @@ use setasign\Fpdi\PdfParser\Type\PdfString;
 use setasign\Fpdi\PdfParser\Type\PdfType;
 use setasign\Fpdi\PdfParser\Type\PdfTypeException;
 use setasign\Fpdi\PdfReader\DataStructure\Rectangle;
-use setasign\Fpdi\PdfParser\CrossReference\CrossReferenceException;
 
 /**
  * Class representing a page of a PDF document
@@ -227,7 +229,7 @@ class Page
 
         return [
             $interchange ? $boundary->getHeight() : $boundary->getWidth(),
-            $interchange ? $boundary->getWidth() : $boundary->getHeight()
+            $interchange ? $boundary->getWidth() : $boundary->getHeight(),
         ];
     }
 
@@ -416,7 +418,7 @@ class Page
                     'rect' => $normalizedRect,
                     'quadPoints' => $normalizedQuadPoints,
                     'uri' => $uriValue,
-                    'pdfObject' => $annotation
+                    'pdfObject' => $annotation,
                 ];
             } catch (FpdiException $e) {
                 continue;

@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit\PdfReader\DataStructure;
 
 use PHPUnit\Framework\TestCase;
 use setasign\Fpdi\PdfParser\CrossReference\CrossReference;
 use setasign\Fpdi\PdfParser\PdfParser;
-use setasign\Fpdi\PdfParser\StreamReader;
 use setasign\Fpdi\PdfParser\Type\PdfArray;
 use setasign\Fpdi\PdfParser\Type\PdfIndirectObject;
 use setasign\Fpdi\PdfParser\Type\PdfIndirectObjectReference;
@@ -20,36 +21,36 @@ class RectangleTest extends TestCase
             [
                 [0, 0, 100, 200],
                 [0, 0, 100, 200],
-                100, 200
+                100, 200,
             ],
             [
                 [100, 200, 0, 0],
                 [0, 0, 100, 200],
-                100, 200
+                100, 200,
             ],
             [
                 [-100, -200, 0, 0],
                 [-100, -200, 0, 0],
                 100,
-                200
+                200,
             ],
             [
                 [-100, -200, 100, 200],
                 [-100, -200, 100, 200],
-                200, 400
+                200, 400,
             ],
             [
                 [-50, -50, -200, -200],
                 [-200, -200, -50, -50],
                 150,
-                150
+                150,
             ],
             [
                 [100, 100, -50, -50],
                 [-50, -50, 100, 100],
                 150,
-                150
-            ]
+                150,
+            ],
         ];
     }
 

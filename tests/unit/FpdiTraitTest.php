@@ -1,9 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace setasign\Fpdi\unit;
 
 use PHPUnit\Framework\TestCase;
-use setasign\Fpdi\Fpdi;
 use setasign\Fpdi\FpdiTrait;
 use setasign\Fpdi\PdfParser\PdfParser;
 use setasign\Fpdi\PdfParser\StreamReader;

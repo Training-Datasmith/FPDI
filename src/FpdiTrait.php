@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -34,9 +36,9 @@ use setasign\Fpdi\PdfReader\PageBoundaries;
 use setasign\Fpdi\PdfReader\PdfReader;
 use setasign\Fpdi\PdfReader\PdfReaderException;
 use /* This namespace/class is used by the commercial FPDI PDF-Parser add-on. */
-    /** @noinspection PhpUndefinedClassInspection */
-    /** @noinspection PhpUndefinedNamespaceInspection */
-    setasign\FpdiPdfParser\PdfParser\PdfParser as FpdiPdfParser;
+/** @noinspection PhpUndefinedClassInspection */
+/** @noinspection PhpUndefinedNamespaceInspection */
+setasign\FpdiPdfParser\PdfParser\PdfParser as FpdiPdfParser;
 
 /**
  * The FpdiTrait
@@ -311,7 +313,7 @@ trait FpdiTrait
             $this->setMinPdfVersion('1.4');
             $dict->value['Group'] = PdfDictionary::create([
                 'Type' => PdfName::create('Group'),
-                'S' => PdfName::create('Transparency')
+                'S' => PdfName::create('Transparency'),
             ]);
         }
 
@@ -359,7 +361,7 @@ trait FpdiTrait
         if ($a != 1 || $b != 0 || $c != 0 || $d != 1 || $e != 0 || $f != 0) {
             $dict->value['Matrix'] = PdfArray::create([
                 PdfNumeric::create($a), PdfNumeric::create($b), PdfNumeric::create($c),
-                PdfNumeric::create($d), PdfNumeric::create($e), PdfNumeric::create($f)
+                PdfNumeric::create($d), PdfNumeric::create($e), PdfNumeric::create($f),
             ]);
         }
 
@@ -401,7 +403,7 @@ trait FpdiTrait
 
                 $stream = PdfStream::create($dict, $streamContent);
             }
-        // Catch faulty pages and use an empty content stream
+            // Catch faulty pages and use an empty content stream
         } catch (FpdiException $e) {
             $dict->value['Length'] = PdfNumeric::create(0);
             $stream = PdfStream::create($dict, '');
@@ -419,7 +421,7 @@ trait FpdiTrait
             'width' => $width / $this->k,
             'height' => $height / $this->k,
             'stream' => $stream,
-            'externalLinks' => $externalLinks
+            'externalLinks' => $externalLinks,
         ];
 
         return $pageId;
@@ -574,7 +576,7 @@ trait FpdiTrait
                 'height' => $height,
                 0 => $width,
                 1 => $height,
-                'orientation' => $width > $height ? 'L' : 'P'
+                'orientation' => $width > $height ? 'L' : 'P',
             ];
         }
 

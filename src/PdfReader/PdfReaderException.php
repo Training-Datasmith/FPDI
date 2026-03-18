@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -20,15 +22,15 @@ class PdfReaderException extends FpdiException
     /**
      * @var int
      */
-    const KIDS_EMPTY = 0x0101;
+    public const KIDS_EMPTY = 0x0101;
 
     /**
      * @var int
      */
-    const UNEXPECTED_DATA_TYPE = 0x0102;
+    public const UNEXPECTED_DATA_TYPE = 0x0102;
 
     /**
      * @var int
      */
-    const MISSING_DATA = 0x0103;
+    public const MISSING_DATA = 0x0103;
 }

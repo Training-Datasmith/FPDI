@@ -1,4 +1,6 @@
 <?php
+
+declare(strict_types=1);
 /* A simple helper script to modify links.pdf in view to indirect references in annotation dictionaries.
  * We used SetaPDF-Core for doing such low-level modifications.
  */
@@ -25,7 +27,6 @@ $c = $dict->getValue('C');
 $object = $document->createNewObject($c);
 $ref = new SetaPDF_Core_Type_IndirectReference($object, 0, $document);
 $dict->offsetSet('C', $document->createNewObject($ref));
-
 
 $dict = $allAnnots[5]->getDictionary();
 $border = $dict->getValue('Border');

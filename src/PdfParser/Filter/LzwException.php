@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is part of FPDI
  *
@@ -18,5 +20,5 @@ class LzwException extends FilterException
     /**
      * @var integer
      */
-    const LZW_FLAVOUR_NOT_SUPPORTED = 0x0501;
+    public const LZW_FLAVOUR_NOT_SUPPORTED = 0x0501;
 }
