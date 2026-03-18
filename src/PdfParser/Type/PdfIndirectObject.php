@@ -24,9 +24,6 @@ class PdfIndirectObject extends PdfType
      *
      * @param int $objectNumber
      * @param int $objectGenerationNumber
-     * @param PdfParser $parser
-     * @param Tokenizer $tokenizer
-     * @param StreamReader $reader
      * @return self|false
      * @throws PdfTypeException
      */
@@ -62,10 +59,8 @@ class PdfIndirectObject extends PdfType
      *
      * @param int $objectNumber
      * @param int $generationNumber
-     * @param PdfType $value
-     * @return self
      */
-    public static function create($objectNumber, $generationNumber, PdfType $value)
+    public static function create($objectNumber, $generationNumber, PdfType $value): self
     {
         $v = new self();
         $v->objectNumber = (int) $objectNumber;

@@ -238,7 +238,6 @@ class Fpdi extends \TCPDF
     /**
      * Writes a PdfType object to the resulting buffer.
      *
-     * @param PdfType $value
      * @throws PdfTypeException
      */
     protected function writePdfType(PdfType $value)

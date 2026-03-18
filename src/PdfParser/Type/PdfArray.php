@@ -23,8 +23,6 @@ class PdfArray extends PdfType
     /**
      * Parses an array of the passed tokenizer and parser.
      *
-     * @param Tokenizer $tokenizer
-     * @param PdfParser $parser
      * @return false|self
      * @throws PdfTypeException
      */
@@ -51,9 +49,8 @@ class PdfArray extends PdfType
      * Helper method to create an instance.
      *
      * @param PdfType[] $values
-     * @return self
      */
-    public static function create(array $values = [])
+    public static function create(array $values = []): self
     {
         $v = new self();
         $v->value = $values;

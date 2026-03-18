@@ -67,7 +67,7 @@ class Lzw implements FilterInterface
      * @return string The uncompressed data
      * @throws LzwException
      */
-    public function decode($data)
+    public function decode($data): string
     {
         if ($data[0] === "\x00" && $data[1] === "\x01") {
             throw new LzwException(
@@ -131,11 +131,8 @@ class Lzw implements FilterInterface
 
     /**
      * Add a new string to the string table.
-     *
-     * @param string $oldString
-     * @param string $newString
      */
-    protected function addStringToTable($oldString, $newString = '')
+    protected function addStringToTable(string $oldString, string $newString = '')
     {
         $string = $oldString . $newString;
 
@@ -153,10 +150,8 @@ class Lzw implements FilterInterface
 
     /**
      * Returns the next 9, 10, 11 or 12 bits.
-     *
-     * @return int
      */
-    protected function getNextCode()
+    protected function getNextCode(): int
     {
         if ($this->bytePointer === $this->dataLength) {
             return 257;

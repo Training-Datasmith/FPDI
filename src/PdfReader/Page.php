@@ -59,9 +59,6 @@ class Page
 
     /**
      * Page constructor.
-     *
-     * @param PdfIndirectObject $page
-     * @param PdfParser $parser
      */
     public function __construct(PdfIndirectObject $page, PdfParser $parser)
     {
@@ -118,7 +115,7 @@ class Page
         if ($inherited && \in_array($name, $inheritedKeys, true)) {
             if ($this->inheritedAttributes === null) {
                 $this->inheritedAttributes = [];
-                $inheritedKeys = \array_filter($inheritedKeys, static function ($key) use ($dict) {
+                $inheritedKeys = \array_filter($inheritedKeys, static function (string $key) use ($dict): bool {
                     return !isset($dict->value[$key]);
                 });
 
@@ -153,12 +150,11 @@ class Page
     /**
      * Get the rotation value.
      *
-     * @return int
      * @throws PdfParserException
      * @throws PdfTypeException
      * @throws CrossReferenceException
      */
-    public function getRotation()
+    public function getRotation(): int
     {
         $rotation = $this->getAttribute('Rotate');
         if ($rotation === null) {
@@ -282,10 +278,8 @@ class Page
      * origin is lower-left.
      *
      * The URI is the binary value of the PDF string object. It can be in PdfDocEncoding or in UTF-16BE encoding.
-     *
-     * @return array
      */
-    public function getExternalLinks($box = PageBoundaries::CROP_BOX)
+    public function getExternalLinks($box = PageBoundaries::CROP_BOX): array
     {
         try {
             $dict = $this->getPageDictionary();
@@ -305,7 +299,10 @@ class Page
                 $annotation = PdfType::resolve($entry, $this->parser);
 
                 $value = PdfType::resolve(PdfDictionary::get($annotation, 'Subtype'), $this->parser);
-                if (!$value instanceof PdfName || $value->value !== 'Link') {
+                if (!$value instanceof PdfName) {
+                    continue;
+                }
+                if ($value->value !== 'Link') {
                     continue;
                 }
 
@@ -320,7 +317,10 @@ class Page
                 }
 
                 $actionType = PdfType::resolve(PdfDictionary::get($action, 'S'), $this->parser);
-                if (!$actionType instanceof PdfName || $actionType->value !== 'URI') {
+                if (!$actionType instanceof PdfName) {
+                    continue;
+                }
+                if ($actionType->value !== 'URI') {
                     continue;
                 }
 
@@ -334,12 +334,18 @@ class Page
                 }
 
                 $rect = PdfType::resolve(PdfDictionary::get($annotation, 'Rect'), $this->parser);
-                if (!$rect instanceof PdfArray || \count($rect->value) !== 4) {
+                if (!$rect instanceof PdfArray) {
+                    continue;
+                }
+                if (\count($rect->value) !== 4) {
                     continue;
                 }
 
                 $rect = Rectangle::byPdfArray($rect, $this->parser);
-                if ($rect->getWidth() === 0 || $rect->getHeight() === 0) {
+                if ($rect->getWidth() === 0) {
+                    continue;
+                }
+                if ($rect->getHeight() === 0) {
                     continue;
                 }
 

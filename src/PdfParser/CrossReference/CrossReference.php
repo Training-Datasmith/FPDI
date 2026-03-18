@@ -50,7 +50,6 @@ class CrossReference
     /**
      * CrossReference constructor.
      *
-     * @param PdfParser $parser
      * @throws CrossReferenceException
      * @throws PdfTypeException
      */
@@ -273,7 +272,6 @@ class CrossReference
     /**
      * Check for encryption.
      *
-     * @param PdfDictionary $dictionary
      * @throws CrossReferenceException
      */
     protected function checkForEncryption(PdfDictionary $dictionary)

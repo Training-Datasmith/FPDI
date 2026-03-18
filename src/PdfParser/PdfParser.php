@@ -70,8 +70,6 @@ class PdfParser
 
     /**
      * PdfParser constructor.
-     *
-     * @param StreamReader $streamReader
      */
     public function __construct(StreamReader $streamReader)
     {
@@ -84,7 +82,7 @@ class PdfParser
      *
      * @internal
      */
-    public function cleanUp()
+    public function cleanUp(): void
     {
         $this->xref = null;
     }
@@ -167,7 +165,7 @@ class PdfParser
      * @return int[] An array of major and minor version.
      * @throws PdfParserException
      */
-    public function getPdfVersion()
+    public function getPdfVersion(): array
     {
         $this->resolveFileHeader();
 
@@ -292,9 +290,9 @@ class PdfParser
                                         Type\PdfTypeException::INVALID_DATA_TYPE
                                     );
                                 }
-
                                 return $this->parsePdfIndirectObject((int) $token, (int) $token2);
-                            } elseif ($token3 === 'R') {
+                            }
+                            if ($token3 === 'R') {
                                 if (
                                     $expectedType !== null &&
                                     $expectedType !== PdfIndirectObjectReference::class
@@ -304,9 +302,9 @@ class PdfParser
                                         Type\PdfTypeException::INVALID_DATA_TYPE
                                     );
                                 }
-
                                 return PdfIndirectObjectReference::create((int) $token, (int) $token2);
-                            } elseif ($token3 !== false) {
+                            }
+                            if ($token3 !== false) {
                                 $this->tokenizer->pushStack($token3);
                             }
                         }
@@ -411,10 +409,9 @@ class PdfParser
      *
      * @param string $token
      * @param string|null $expectedType
-     * @return bool
      * @throws Type\PdfTypeException
      */
-    protected function ensureExpectedType($token, $expectedType)
+    protected function ensureExpectedType($token, $expectedType): bool
     {
         static $mapping = [
             '(' => PdfString::class,

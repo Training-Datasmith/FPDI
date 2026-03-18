@@ -24,8 +24,6 @@ class PdfType
      *
      * This method is used to evaluate indirect and direct object references until a final value is reached.
      *
-     * @param PdfType $value
-     * @param PdfParser $parser
      * @param bool $stopAtIndirectObject
      * @param array $ensuredObjectsList A list of all ensured indirect objects to prevent recursion
      * @return PdfType
@@ -65,10 +63,9 @@ class PdfType
      * @param string $type
      * @param PdfType $value
      * @param string $errorMessage
-     * @return mixed
      * @throws PdfTypeException
      */
-    protected static function ensureType($type, $value, $errorMessage)
+    protected static function ensureType($type, $value, $errorMessage): object
     {
         if (!($value instanceof $type)) {
             throw new PdfTypeException(
@@ -83,8 +80,6 @@ class PdfType
     /**
      * Flatten indirect object references to direct objects.
      *
-     * @param PdfType $value
-     * @param PdfParser $parser
      * @return PdfType
      * @throws CrossReferenceException
      * @throws PdfParserException

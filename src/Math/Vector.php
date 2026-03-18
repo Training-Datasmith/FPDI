@@ -51,11 +51,7 @@ class Vector
         return $this->y;
     }
 
-    /**
-     * @param Matrix $matrix
-     * @return Vector
-     */
-    public function multiplyWithMatrix(Matrix $matrix)
+    public function multiplyWithMatrix(Matrix $matrix): self
     {
         [$a, $b, $c, $d, $e, $f] = $matrix->getValues();
         $x = $a * $this->x + $c * $this->y + $e;

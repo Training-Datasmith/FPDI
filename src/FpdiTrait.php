@@ -96,7 +96,7 @@ trait FpdiTrait
      *
      * @param bool $allReaders
      */
-    public function cleanUp($allReaders = false)
+    public function cleanUp($allReaders = false): void
     {
         $readers = $allReaders ? array_keys($this->readers) : $this->createdReaders;
         foreach ($readers as $id) {
@@ -123,7 +123,6 @@ trait FpdiTrait
     /**
      * Get a new pdf parser instance.
      *
-     * @param StreamReader $streamReader
      * @param array $parserParams Individual parameters passed to the parser instance.
      * @return PdfParser|FpdiPdfParser
      */
@@ -150,13 +149,12 @@ trait FpdiTrait
      * @param string|resource|PdfReader|StreamReader $file An open file descriptor, a path to a file, a PdfReader
      *                                                     instance or a StreamReader instance.
      * @param array $parserParams Individual parameters passed to the parser instance.
-     * @return string
      */
     protected function getPdfReaderId(
         $file,
         #[\SensitiveParameter]
         array $parserParams = []
-    ) {
+    ): string {
         if (\is_resource($file)) {
             $id = (string) $file;
         } elseif (\is_string($file)) {
@@ -268,7 +266,7 @@ trait FpdiTrait
         $box = PageBoundaries::CROP_BOX,
         $groupXObject = true,
         $importExternalLinks = false
-    ) {
+    ): string {
         if ($this->currentReaderId === null) {
             throw new \BadMethodCallException('No reader initiated. Call setSourceFile() first.');
         }
@@ -378,9 +376,6 @@ trait FpdiTrait
                 || ($contents instanceof PdfArray && \count($contents->value) === 1)
             ) {
                 if ($contentsIsStream) {
-                    /**
-                     * @var PdfIndirectObject $contentsObject
-                     */
                     $stream = $contents;
                 } else {
                     $stream = PdfType::resolve($contents->value[0], $reader->getParser());
@@ -519,7 +514,6 @@ trait FpdiTrait
      * It is separated because TCPDF uses its own logic to handle link annotations.
      * This method is overwritten in the TCPDF implementation.
      *
-     * @param array $externalLink
      * @param float|int $xPt
      * @param float|int $scaleX
      * @param float|int $yPt
@@ -528,7 +522,7 @@ trait FpdiTrait
      * @param array $importedPage
      * @return void
      */
-    protected function adjustLastLink($externalLink, $xPt, $scaleX, $yPt, $newHeightPt, $scaleY, $importedPage)
+    protected function adjustLastLink(array $externalLink, $xPt, $scaleX, $yPt, $newHeightPt, $scaleY, $importedPage)
     {
         // let's create a relation of the newly created link to the data of the external link
         $lastLink = \count($this->PageLinks[$this->page]);
@@ -590,7 +584,6 @@ trait FpdiTrait
     /**
      * Writes a PdfType object to the resulting buffer.
      *
-     * @param PdfType $value
      * @throws PdfTypeException
      */
     protected function writePdfType(PdfType $value)

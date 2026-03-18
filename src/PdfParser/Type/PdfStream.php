@@ -29,13 +29,10 @@ class PdfStream extends PdfType
     /**
      * Parses a stream from a stream reader.
      *
-     * @param PdfDictionary $dictionary
-     * @param StreamReader $reader
      * @param PdfParser|null $parser Optional to keep backwards compatibility
-     * @return self
      * @throws PdfTypeException
      */
-    public static function parse(PdfDictionary $dictionary, StreamReader $reader, ?PdfParser $parser = null)
+    public static function parse(PdfDictionary $dictionary, StreamReader $reader, ?PdfParser $parser = null): self
     {
         $v = new self();
         $v->value = $dictionary;
@@ -74,11 +71,9 @@ class PdfStream extends PdfType
     /**
      * Helper method to create an instance.
      *
-     * @param PdfDictionary $dictionary
      * @param string $stream
-     * @return self
      */
-    public static function create(PdfDictionary $dictionary, $stream)
+    public static function create(PdfDictionary $dictionary, $stream): self
     {
         $v = new self();
         $v->value = $dictionary;
@@ -169,10 +164,9 @@ class PdfStream extends PdfType
     /**
      * Extract the stream "manually".
      *
-     * @return string
      * @throws PdfTypeException
      */
-    protected function extractStream()
+    protected function extractStream(): string
     {
         while (true) {
             $buffer = $this->reader->getBuffer(false);
@@ -206,7 +200,7 @@ class PdfStream extends PdfType
         // to a problem encountered before (e.g. Length === 0). We should set them to empty streams to avoid problems
         // in further processing (e.g. applying of filters).
         if (\trim($buffer) === '') {
-            $buffer = '';
+            return '';
         }
 
         return $buffer;
@@ -226,12 +220,10 @@ class PdfStream extends PdfType
         }
 
         if ($filters instanceof PdfArray) {
-            $filters = $filters->value;
-        } else {
-            $filters = [$filters];
+            return $filters->value;
         }
 
-        return $filters;
+        return [$filters];
     }
 
     /**

@@ -182,7 +182,7 @@ trait FpdfTrait
         }
     }
 
-    protected function _put($s, $newLine = true)
+    protected function _put(string $s, $newLine = true)
     {
         if ($newLine) {
             $this->buffer .= $s . "\n";

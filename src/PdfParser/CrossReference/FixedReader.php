@@ -36,7 +36,6 @@ class FixedReader extends AbstractReader implements ReaderInterface
     /**
      * FixedReader constructor.
      *
-     * @param PdfParser $parser
      * @throws CrossReferenceException
      */
     public function __construct(PdfParser $parser)
@@ -173,10 +172,8 @@ class FixedReader extends AbstractReader implements ReaderInterface
      * </code>
      *
      * It shall only be called on the first table.
-     *
-     * @return bool
      */
-    public function fixFaultySubSectionShift()
+    public function fixFaultySubSectionShift(): bool
     {
         $subSections = $this->getSubSections();
         if (\count($subSections) > 1) {

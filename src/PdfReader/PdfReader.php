@@ -45,8 +45,6 @@ class PdfReader
 
     /**
      * PdfReader constructor.
-     *
-     * @param PdfParser $parser
      */
     public function __construct(PdfParser $parser)
     {
@@ -76,10 +74,9 @@ class PdfReader
     /**
      * Get the PDF version.
      *
-     * @return string
      * @throws PdfParserException
      */
-    public function getPdfVersion()
+    public function getPdfVersion(): string
     {
         return \implode('.', $this->parser->getPdfVersion());
     }
@@ -110,13 +107,12 @@ class PdfReader
      * Get a page instance.
      *
      * @param int|numeric-string $pageNumber
-     * @return Page
      * @throws PdfTypeException
      * @throws CrossReferenceException
      * @throws PdfParserException
      * @throws \InvalidArgumentException
      */
-    public function getPage($pageNumber)
+    public function getPage($pageNumber): \setasign\Fpdi\PdfReader\Page
     {
         if (!\is_numeric($pageNumber)) {
             throw new \InvalidArgumentException(
@@ -214,7 +210,7 @@ class PdfReader
 
         $expectedPageCount = $this->getPageCount();
         $alreadyReadKids = [];
-        $readPages = function ($kids, $count) use (&$readPages, &$alreadyReadKids, $readAll, $expectedPageCount) {
+        $readPages = function ($kids, $count) use (&$readPages, &$alreadyReadKids, $readAll, $expectedPageCount): void {
             $kids = PdfArray::ensure($kids);
             $isLeaf = ($count->value === \count($kids->value));
 

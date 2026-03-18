@@ -66,16 +66,12 @@ class Matrix
     /**
      * @return float[]
      */
-    public function getValues()
+    public function getValues(): array
     {
         return [$this->a, $this->b, $this->c, $this->d, $this->e, $this->f];
     }
 
-    /**
-     * @param Matrix $by
-     * @return Matrix
-     */
-    public function multiply(self $by)
+    public function multiply(self $by): self
     {
         $a =
             $this->a * $by->a

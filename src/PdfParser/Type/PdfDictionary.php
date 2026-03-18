@@ -22,9 +22,6 @@ class PdfDictionary extends PdfType
     /**
      * Parses a dictionary of the passed tokenizer, stream-reader and parser.
      *
-     * @param Tokenizer $tokenizer
-     * @param StreamReader $streamReader
-     * @param PdfParser $parser
      * @return bool|self
      * @throws PdfTypeException
      */
@@ -87,9 +84,8 @@ class PdfDictionary extends PdfType
      * Helper method to create an instance.
      *
      * @param PdfType[] $entries The keys are the name entries of the dictionary.
-     * @return self
      */
-    public static function create(array $entries = [])
+    public static function create(array $entries = []): self
     {
         $v = new self();
         $v->value = $entries;
@@ -102,7 +98,6 @@ class PdfDictionary extends PdfType
      *
      * @param mixed $dictionary
      * @param string $key
-     * @param PdfType|null $default
      * @return PdfNull|PdfType
      * @throws PdfTypeException
      */
@@ -110,11 +105,7 @@ class PdfDictionary extends PdfType
     {
         $dictionary = self::ensure($dictionary);
 
-        if (isset($dictionary->value[$key])) {
-            return $dictionary->value[$key];
-        }
-
-        return $default ?? new PdfNull();
+        return $dictionary->value[$key] ?? $default ?? new PdfNull();
     }
 
     /**

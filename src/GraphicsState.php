@@ -23,9 +23,6 @@ class GraphicsState
      */
     protected $ctm;
 
-    /**
-     * @param Matrix|null $ctm
-     */
     public function __construct(?Matrix $ctm = null)
     {
         if ($ctm === null) {
@@ -36,10 +33,9 @@ class GraphicsState
     }
 
     /**
-     * @param Matrix $matrix
      * @return $this
      */
-    public function add(Matrix $matrix)
+    public function add(Matrix $matrix): self
     {
         $this->ctm = $matrix->multiply($this->ctm);
         return $this;
@@ -87,7 +83,6 @@ class GraphicsState
     }
 
     /**
-     * @param Vector $vector
      * @return Vector
      */
     public function toUserSpace(Vector $vector)

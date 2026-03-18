@@ -20,10 +20,9 @@ class Flate implements FilterInterface
      *
      * Used for testing purpose.
      *
-     * @return boolean
      * @internal
      */
-    protected function extensionLoaded()
+    protected function extensionLoaded(): bool
     {
         return \extension_loaded('zlib');
     }
@@ -32,10 +31,9 @@ class Flate implements FilterInterface
      * Decodes a flate compressed string.
      *
      * @param string|false $data The input string
-     * @return string
      * @throws FlateException
      */
-    public function decode($data)
+    public function decode($data): string
     {
         if ($this->extensionLoaded()) {
             $oData = $data;

@@ -48,13 +48,11 @@ class Rectangle
      * Create a rectangle instance by a PdfArray.
      *
      * @param PdfArray|mixed $array
-     * @param PdfParser $parser
-     * @return Rectangle
      * @throws PdfTypeException
      * @throws CrossReferenceException
      * @throws PdfParserException
      */
-    public static function byPdfArray($array, PdfParser $parser)
+    public static function byPdfArray(array $array, PdfParser $parser): self
     {
         $array = PdfArray::ensure(PdfType::resolve($array, $parser), 4)->value;
         $ax = PdfNumeric::ensure(PdfType::resolve($array[0], $parser))->value;
@@ -65,7 +63,7 @@ class Rectangle
         return new self($ax, $ay, $bx, $by);
     }
 
-    public static function byVectors(Vector $ll, Vector $ur)
+    public static function byVectors(Vector $ll, Vector $ur): self
     {
         return new self($ll->getX(), $ll->getY(), $ur->getX(), $ur->getY());
     }
@@ -148,10 +146,8 @@ class Rectangle
 
     /**
      * Get the rectangle as an array.
-     *
-     * @return array
      */
-    public function toArray()
+    public function toArray(): array
     {
         return [
             $this->llx,
@@ -163,10 +159,8 @@ class Rectangle
 
     /**
      * Get the rectangle as a PdfArray.
-     *
-     * @return PdfArray
      */
-    public function toPdfArray()
+    public function toPdfArray(): \setasign\Fpdi\PdfParser\Type\PdfArray
     {
         $array = new PdfArray();
         $array->value[] = PdfNumeric::create($this->llx);
