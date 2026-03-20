@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,7 +8,6 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
 namespace setasign\Fpdi\Math;
 
 /**
@@ -21,32 +19,26 @@ class Matrix
      * @var float
      */
     protected $a;
-
     /**
      * @var float
      */
     protected $b;
-
     /**
      * @var float
      */
     protected $c;
-
     /**
      * @var float
      */
     protected $d;
-
     /**
      * @var float
      */
     protected $e;
-
     /**
      * @var float
      */
     protected $f;
-
     /**
      * @param int|float $a
      * @param int|float $b
@@ -57,58 +49,28 @@ class Matrix
      */
     public function __construct($a = 1, $b = 0, $c = 0, $d = 1, $e = 0, $f = 0)
     {
-        $this->a = (float)$a;
-        $this->b = (float)$b;
-        $this->c = (float)$c;
-        $this->d = (float)$d;
-        $this->e = (float)$e;
-        $this->f = (float)$f;
+        $this->a = (float) $a;
+        $this->b = (float) $b;
+        $this->c = (float) $c;
+        $this->d = (float) $d;
+        $this->e = (float) $e;
+        $this->f = (float) $f;
     }
-
     /**
      * @return float[]
      */
-    public function getValues(): array
+    public function get_values(): array
     {
         return [$this->a, $this->b, $this->c, $this->d, $this->e, $this->f];
     }
-
     public function multiply(self $by): self
     {
-        $a =
-            $this->a * $by->a
-            + $this->b * $by->c
-            //+ 0 * $by->e
-        ;
-
-        $b =
-            $this->a * $by->b
-            + $this->b * $by->d
-            //+ 0 * $by->f
-        ;
-
-        $c =
-            $this->c * $by->a
-            + $this->d * $by->c
-            //+ 0 * $by->e
-        ;
-
-        $d =
-            $this->c * $by->b
-            + $this->d * $by->d
-            //+ 0 * $by->f
-        ;
-
-        $e =
-            $this->e * $by->a
-            + $this->f * $by->c
-            + /*1 * */$by->e;
-
-        $f =
-            $this->e * $by->b
-            + $this->f * $by->d
-            + /*1 * */$by->f;
-
+        $a = $this->a * $by->a + $this->b * $by->c;
+        $b = $this->a * $by->b + $this->b * $by->d;
+        $c = $this->c * $by->a + $this->d * $by->c;
+        $d = $this->c * $by->b + $this->d * $by->d;
+        $e = $this->e * $by->a + $this->f * $by->c + $by->e;
+        $f = $this->e * $by->b + $this->f * $by->d + $by->f;
         return new self($a, $b, $c, $d, $e, $f);
     }
 }

@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,7 +8,6 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
 namespace setasign\Fpdi;
 
 /**
@@ -19,7 +17,7 @@ namespace setasign\Fpdi;
  *
  * @deprecated Class was moved to \setasign\Fpdi\Tcpdf\Fpdi
  */
-class TcpdfFpdi extends \setasign\Fpdi\Tcpdf\Fpdi
+class Tcpdf_Fpdi extends \setasign\Fpdi\Tcpdf\Fpdi
 {
     // this class is moved to \setasign\Fpdi\Tcpdf\Fpdi
 }

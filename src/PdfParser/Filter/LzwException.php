@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,16 +8,15 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
-namespace setasign\Fpdi\PdfParser\Filter;
+namespace setasign\Fpdi\Pdf_Parser\Filter;
 
 /**
  * Exception for LZW filter class
  */
-class LzwException extends FilterException
+class Lzw_Exception extends Filter_Exception
 {
     /**
      * @var integer
      */
-    public const LZW_FLAVOUR_NOT_SUPPORTED = 0x0501;
+    public const LZW_FLAVOUR_NOT_SUPPORTED = 0x501;
 }

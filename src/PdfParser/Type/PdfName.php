@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,32 +8,28 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Parser\Type;
 
-namespace setasign\Fpdi\PdfParser\Type;
-
-use setasign\Fpdi\PdfParser\StreamReader;
-use setasign\Fpdi\PdfParser\Tokenizer;
-
+use setasign\Fpdi\Pdf_Parser\Stream_Reader;
+use setasign\Fpdi\Pdf_Parser\Tokenizer;
 /**
  * Class representing a PDF name object
  */
-class PdfName extends PdfType
+class Pdf_Name extends Pdf_Type
 {
     /**
      * Parses a name object from the passed tokenizer and stream-reader.
      */
-    public static function parse(Tokenizer $tokenizer, StreamReader $streamReader): self
+    public static function parse(Tokenizer $tokenizer, Stream_Reader $stream_reader): self
     {
         $v = new self();
-        if (\strspn($streamReader->getByte(), "\x00\x09\x0A\x0C\x0D\x20()<>[]{}/%") === 0) {
-            $v->value = (string) $tokenizer->getNextToken();
+        if (\strspn($stream_reader->get_byte(), "\x00\t\n\f\r ()<>[]{}/%") === 0) {
+            $v->value = (string) $tokenizer->get_next_token();
             return $v;
         }
-
         $v->value = '';
         return $v;
     }
-
     /**
      * Unescapes a name string.
      *
@@ -46,12 +41,10 @@ class PdfName extends PdfType
         if (\strpos($value, '#') === false) {
             return $value;
         }
-
         return \preg_replace_callback('/#([a-fA-F\d]{2})/', function ($matches): string {
             return \chr(\hexdec($matches[1]));
         }, $value);
     }
-
     /**
      * Helper method to create an instance.
      *
@@ -61,10 +54,8 @@ class PdfName extends PdfType
     {
         $v = new self();
         $v->value = $string;
-
         return $v;
     }
-
     /**
      * Ensures that the passed value is a PdfName instance.
      *
@@ -74,6 +65,6 @@ class PdfName extends PdfType
      */
     public static function ensure($name)
     {
-        return PdfType::ensureType(self::class, $name, 'Name value expected.');
+        return Pdf_Type::ensure_type(self::class, $name, 'Name value expected.');
     }
 }

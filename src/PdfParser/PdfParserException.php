@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,43 +8,36 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Parser;
 
-namespace setasign\Fpdi\PdfParser;
-
-use setasign\Fpdi\FpdiException;
-
+use setasign\Fpdi\Fpdi_Exception;
 /**
  * Exception for the pdf parser class
  */
-class PdfParserException extends FpdiException
+class Pdf_Parser_Exception extends Fpdi_Exception
 {
     /**
      * @var int
      */
-    public const NOT_IMPLEMENTED = 0x0001;
-
+    public const NOT_IMPLEMENTED = 0x1;
     /**
      * @var int
      */
-    public const IMPLEMENTED_IN_FPDI_PDF_PARSER = 0x0002;
-
+    public const IMPLEMENTED_IN_FPDI_PDF_PARSER = 0x2;
     /**
      * @var int
      */
-    public const INVALID_DATA_TYPE = 0x0003;
-
+    public const INVALID_DATA_TYPE = 0x3;
     /**
      * @var int
      */
-    public const FILE_HEADER_NOT_FOUND = 0x0004;
-
+    public const FILE_HEADER_NOT_FOUND = 0x4;
     /**
      * @var int
      */
-    public const PDF_VERSION_NOT_FOUND = 0x0005;
-
+    public const PDF_VERSION_NOT_FOUND = 0x5;
     /**
      * @var int
      */
-    public const INVALID_DATA_SIZE = 0x0006;
+    public const INVALID_DATA_SIZE = 0x6;
 }

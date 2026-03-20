@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,17 +8,15 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Parser\Type;
 
-namespace setasign\Fpdi\PdfParser\Type;
-
-use setasign\Fpdi\PdfParser\PdfParser;
-use setasign\Fpdi\PdfParser\StreamReader;
-use setasign\Fpdi\PdfParser\Tokenizer;
-
+use setasign\Fpdi\Pdf_Parser\Pdf_Parser;
+use setasign\Fpdi\Pdf_Parser\Stream_Reader;
+use setasign\Fpdi\Pdf_Parser\Tokenizer;
 /**
  * Class representing an indirect object
  */
-class PdfIndirectObject extends PdfType
+class Pdf_Indirect_Object extends Pdf_Type
 {
     /**
      * Parses an indirect object from a tokenizer, parser and stream-reader.
@@ -29,49 +26,38 @@ class PdfIndirectObject extends PdfType
      * @return self|false
      * @throws PdfTypeException
      */
-    public static function parse(
-        $objectNumber,
-        $objectGenerationNumber,
-        PdfParser $parser,
-        Tokenizer $tokenizer,
-        StreamReader $reader
-    ) {
-        $value = $parser->readValue();
+    public static function parse($object_number, $object_generation_number, Pdf_Parser $parser, Tokenizer $tokenizer, Stream_Reader $reader)
+    {
+        $value = $parser->read_value();
         if ($value === false) {
             return false;
         }
-
-        $nextToken = $tokenizer->getNextToken();
-        if ($nextToken === 'stream') {
-            $value = PdfStream::parse($value, $reader, $parser);
-        } elseif ($nextToken !== false) {
-            $tokenizer->pushStack($nextToken);
+        $next_token = $tokenizer->get_next_token();
+        if ($next_token === 'stream') {
+            $value = Pdf_Stream::parse($value, $reader, $parser);
+        } elseif ($next_token !== false) {
+            $tokenizer->push_stack($next_token);
         }
-
         $v = new self();
-        $v->objectNumber = (int) $objectNumber;
-        $v->generationNumber = (int) $objectGenerationNumber;
+        $v->object_number = (int) $object_number;
+        $v->generation_number = (int) $object_generation_number;
         $v->value = $value;
-
         return $v;
     }
-
     /**
      * Helper method to create an instance.
      *
      * @param int $objectNumber
      * @param int $generationNumber
      */
-    public static function create($objectNumber, $generationNumber, PdfType $value): self
+    public static function create($object_number, $generation_number, Pdf_Type $value): self
     {
         $v = new self();
-        $v->objectNumber = (int) $objectNumber;
-        $v->generationNumber = (int) $generationNumber;
+        $v->object_number = (int) $object_number;
+        $v->generation_number = (int) $generation_number;
         $v->value = $value;
-
         return $v;
     }
-
     /**
      * Ensures that the passed value is a PdfIndirectObject instance.
      *
@@ -79,22 +65,20 @@ class PdfIndirectObject extends PdfType
      * @return self
      * @throws PdfTypeException
      */
-    public static function ensure($indirectObject)
+    public static function ensure($indirect_object)
     {
-        return PdfType::ensureType(self::class, $indirectObject, 'Indirect object expected.');
+        return Pdf_Type::ensure_type(self::class, $indirect_object, 'Indirect object expected.');
     }
-
     /**
      * The object number.
      *
      * @var int
      */
-    public $objectNumber;
-
+    public $object_number;
     /**
      * The generation number.
      *
      * @var int
      */
-    public $generationNumber;
+    public $generation_number;
 }

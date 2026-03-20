@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,28 +8,24 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Reader;
 
-namespace setasign\Fpdi\PdfReader;
-
-use setasign\Fpdi\FpdiException;
-
+use setasign\Fpdi\Fpdi_Exception;
 /**
  * Exception for the pdf reader class
  */
-class PdfReaderException extends FpdiException
+class Pdf_Reader_Exception extends Fpdi_Exception
 {
     /**
      * @var int
      */
-    public const KIDS_EMPTY = 0x0101;
-
+    public const KIDS_EMPTY = 0x101;
     /**
      * @var int
      */
-    public const UNEXPECTED_DATA_TYPE = 0x0102;
-
+    public const UNEXPECTED_DATA_TYPE = 0x102;
     /**
      * @var int
      */
-    public const MISSING_DATA = 0x0103;
+    public const MISSING_DATA = 0x103;
 }

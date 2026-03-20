@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,17 +8,14 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Parser\Filter;
 
-namespace setasign\Fpdi\PdfParser\Filter;
-
-use setasign\Fpdi\PdfParser\PdfParserException;
-
+use setasign\Fpdi\Pdf_Parser\Pdf_Parser_Exception;
 /**
  * Exception for filters
  */
-class FilterException extends PdfParserException
+class Filter_Exception extends Pdf_Parser_Exception
 {
-    public const UNSUPPORTED_FILTER = 0x0201;
-
-    public const NOT_IMPLEMENTED = 0x0202;
+    public const UNSUPPORTED_FILTER = 0x201;
+    public const NOT_IMPLEMENTED = 0x202;
 }

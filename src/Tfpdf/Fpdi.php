@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,22 +8,19 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
 namespace setasign\Fpdi\Tfpdf;
 
-use setasign\Fpdi\FpdfTrait;
-use setasign\Fpdi\FpdiTrait;
-
+use setasign\Fpdi\Fpdf_Trait;
+use setasign\Fpdi\Fpdi_Trait;
 /**
  * Class Fpdi
  *
  * This class let you import pages of existing PDF documents into a reusable structure for tFPDF.
  */
-class Fpdi extends FpdfTpl
+class Fpdi extends Fpdf_Tpl
 {
-    use FpdiTrait;
-    use FpdfTrait;
-
+    use Fpdi_Trait;
+    use Fpdf_Trait;
     /**
      * FPDI version
      *

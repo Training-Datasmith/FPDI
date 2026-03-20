@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,13 +8,12 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
-namespace setasign\Fpdi\PdfParser\Filter;
+namespace setasign\Fpdi\Pdf_Parser\Filter;
 
 /**
  * Class for handling ASCII hexadecimal encoded data
  */
-class AsciiHex implements FilterInterface
+class Ascii_Hex implements Filter_Interface
 {
     /**
      * Converts an ASCII hexadecimal encoded string into its binary representation.
@@ -25,23 +23,20 @@ class AsciiHex implements FilterInterface
     public function decode($data): string
     {
         $data = \preg_replace('/[^0-9A-Fa-f]/', '', \rtrim($data, '>'));
-        if ((\strlen($data) % 2) === 1) {
+        if (\strlen($data) % 2 === 1) {
             $data .= '0';
         }
-
         return \pack('H*', $data);
     }
-
     /**
      * Converts a string into ASCII hexadecimal representation.
      *
      * @param string $data The input string
      * @param boolean $leaveEOD
      */
-    public function encode($data, $leaveEOD = false): string
+    public function encode($data, $leave_eod = false): string
     {
         $t = \unpack('H*', $data);
-        return \current($t)
-            . ($leaveEOD ? '' : '>');
+        return \current($t) . ($leave_eod ? '' : '>');
     }
 }

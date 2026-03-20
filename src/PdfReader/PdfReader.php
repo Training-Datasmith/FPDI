@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,80 +8,71 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Reader;
 
-namespace setasign\Fpdi\PdfReader;
-
-use setasign\Fpdi\PdfParser\CrossReference\CrossReferenceException;
-use setasign\Fpdi\PdfParser\PdfParser;
-use setasign\Fpdi\PdfParser\PdfParserException;
-use setasign\Fpdi\PdfParser\Type\PdfArray;
-use setasign\Fpdi\PdfParser\Type\PdfDictionary;
-use setasign\Fpdi\PdfParser\Type\PdfIndirectObject;
-use setasign\Fpdi\PdfParser\Type\PdfIndirectObjectReference;
-use setasign\Fpdi\PdfParser\Type\PdfNumeric;
-use setasign\Fpdi\PdfParser\Type\PdfType;
-use setasign\Fpdi\PdfParser\Type\PdfTypeException;
-
+use setasign\Fpdi\Pdf_Parser\Cross_Reference\Cross_Reference_Exception;
+use setasign\Fpdi\Pdf_Parser\Pdf_Parser;
+use setasign\Fpdi\Pdf_Parser\Pdf_Parser_Exception;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Array;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Dictionary;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Indirect_Object;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Indirect_Object_Reference;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Numeric;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Type;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Type_Exception;
 /**
  * A PDF reader class
  */
-class PdfReader
+class Pdf_Reader
 {
     /**
      * @var PdfParser
      */
     protected $parser;
-
     /**
      * @var int
      */
-    protected $pageCount;
-
+    protected $page_count;
     /**
      * Indirect objects of resolved pages.
      *
      * @var PdfIndirectObjectReference[]|PdfIndirectObject[]
      */
     protected $pages = [];
-
     /**
      * PdfReader constructor.
      */
-    public function __construct(PdfParser $parser)
+    public function __construct(Pdf_Parser $parser)
     {
         $this->parser = $parser;
     }
-
     /**
      * PdfReader destructor.
      */
     public function __destruct()
     {
         if ($this->parser !== null) {
-            $this->parser->cleanUp();
+            $this->parser->clean_up();
         }
     }
-
     /**
      * Get the pdf parser instance.
      *
      * @return PdfParser
      */
-    public function getParser()
+    public function get_parser()
     {
         return $this->parser;
     }
-
     /**
      * Get the PDF version.
      *
      * @throws PdfParserException
      */
-    public function getPdfVersion(): string
+    public function get_pdf_version(): string
     {
-        return \implode('.', $this->parser->getPdfVersion());
+        return \implode('.', $this->parser->get_pdf_version());
     }
-
     /**
      * Get the page count.
      *
@@ -91,20 +81,16 @@ class PdfReader
      * @throws CrossReferenceException
      * @throws PdfParserException
      */
-    public function getPageCount()
+    public function get_page_count()
     {
-        if ($this->pageCount === null) {
-            $catalog = $this->parser->getCatalog();
-
-            $pages = PdfType::resolve(PdfDictionary::get($catalog, 'Pages'), $this->parser);
-            $count = PdfType::resolve(PdfDictionary::get($pages, 'Count'), $this->parser);
-
-            $this->pageCount = PdfNumeric::ensure($count)->value;
+        if ($this->page_count === null) {
+            $catalog = $this->parser->get_catalog();
+            $pages = Pdf_Type::resolve(Pdf_Dictionary::get($catalog, 'Pages'), $this->parser);
+            $count = Pdf_Type::resolve(Pdf_Dictionary::get($pages, 'Count'), $this->parser);
+            $this->page_count = Pdf_Numeric::ensure($count)->value;
         }
-
-        return $this->pageCount;
+        return $this->page_count;
     }
-
     /**
      * Get a page instance.
      *
@@ -114,88 +100,61 @@ class PdfReader
      * @throws PdfParserException
      * @throws \InvalidArgumentException
      */
-    public function getPage($pageNumber): \setasign\Fpdi\PdfReader\Page
+    public function get_page($page_number): \setasign\Fpdi\Pdf_Reader\Page
     {
-        if (!\is_numeric($pageNumber)) {
-            throw new \InvalidArgumentException(
-                'Page number needs to be a number.'
-            );
+        if (!\is_numeric($page_number)) {
+            throw new \InvalidArgumentException('Page number needs to be a number.');
         }
-
-        $pageNumber = (int)$pageNumber;
-
-        if ($pageNumber < 1 || $pageNumber > $this->getPageCount()) {
-            throw new \InvalidArgumentException(
-                \sprintf(
-                    'Page number "%s" out of available page range (1 - %s)',
-                    $pageNumber,
-                    $this->getPageCount()
-                )
-            );
+        $page_number = (int) $page_number;
+        if ($page_number < 1 || $page_number > $this->get_page_count()) {
+            throw new \InvalidArgumentException(\sprintf('Page number "%s" out of available page range (1 - %s)', $page_number, $this->get_page_count()));
         }
-
-        $this->readPages();
-
-        $page = $this->pages[$pageNumber - 1];
-
-        if ($page instanceof PdfIndirectObjectReference) {
-            $alreadyReadKids = [];
-            $readPages = function ($kids) use (&$readPages, &$alreadyReadKids) {
-                $kids = PdfArray::ensure($kids);
-
+        $this->read_pages();
+        $page = $this->pages[$page_number - 1];
+        if ($page instanceof Pdf_Indirect_Object_Reference) {
+            $already_read_kids = [];
+            $read_pages = function ($kids) use (&$read_pages, &$already_read_kids) {
+                $kids = Pdf_Array::ensure($kids);
                 /** @noinspection LoopWhichDoesNotLoopInspection */
                 foreach ($kids->value as $reference) {
-                    $reference = PdfIndirectObjectReference::ensure($reference);
-
-                    if (\in_array($reference->value, $alreadyReadKids, true)) {
-                        throw new PdfReaderException('Recursive pages dictionary detected.');
+                    $reference = Pdf_Indirect_Object_Reference::ensure($reference);
+                    if (\in_array($reference->value, $already_read_kids, true)) {
+                        throw new Pdf_Reader_Exception('Recursive pages dictionary detected.');
                     }
-                    $alreadyReadKids[] = $reference->value;
-
-                    $object = $this->parser->getIndirectObject($reference->value);
-                    $type = PdfDictionary::get($object->value, 'Type');
-
+                    $already_read_kids[] = $reference->value;
+                    $object = $this->parser->get_indirect_object($reference->value);
+                    $type = Pdf_Dictionary::get($object->value, 'Type');
                     if ($type->value === 'Pages') {
-                        return $readPages(PdfDictionary::get($object->value, 'Kids'));
+                        return $read_pages(Pdf_Dictionary::get($object->value, 'Kids'));
                     }
-
                     return $object;
                 }
-
-                throw new PdfReaderException(
-                    'Kids array cannot be empty.',
-                    PdfReaderException::KIDS_EMPTY
-                );
+                throw new Pdf_Reader_Exception('Kids array cannot be empty.', Pdf_Reader_Exception::KIDS_EMPTY);
             };
-
-            $page = $this->parser->getIndirectObject($page->value);
-            $dict = PdfType::resolve($page, $this->parser);
-            $type = PdfDictionary::get($dict, 'Type');
-
+            $page = $this->parser->get_indirect_object($page->value);
+            $dict = Pdf_Type::resolve($page, $this->parser);
+            $type = Pdf_Dictionary::get($dict, 'Type');
             if ($type->value === 'Pages') {
-                $kids = PdfType::resolve(PdfDictionary::get($dict, 'Kids'), $this->parser);
+                $kids = Pdf_Type::resolve(Pdf_Dictionary::get($dict, 'Kids'), $this->parser);
                 try {
-                    $alreadyReadKids[] = $page->objectNumber;
-                    $page = $this->pages[$pageNumber - 1] = $readPages($kids);
-                } catch (PdfReaderException $e) {
-                    if ($e->getCode() !== PdfReaderException::KIDS_EMPTY) {
+                    $already_read_kids[] = $page->object_number;
+                    $page = $this->pages[$page_number - 1] = $read_pages($kids);
+                } catch (Pdf_Reader_Exception $e) {
+                    if ($e->get_code() !== Pdf_Reader_Exception::KIDS_EMPTY) {
                         throw $e;
                     }
-
                     // let's reset the pages array and read all page objects
                     $this->pages = [];
-                    $this->readPages(true);
+                    $this->read_pages(true);
                     // @phpstan-ignore-next-line
-                    $page = $this->pages[$pageNumber - 1];
+                    $page = $this->pages[$page_number - 1];
                 }
             } else {
-                $this->pages[$pageNumber - 1] = $page;
+                $this->pages[$page_number - 1] = $page;
             }
         }
-
         return new Page($page, $this->parser);
     }
-
     /**
      * Walk the page tree and resolve all indirect objects of all pages.
      *
@@ -204,54 +163,43 @@ class PdfReader
      * @throws PdfParserException
      * @throws PdfTypeException
      */
-    protected function readPages($readAll = false)
+    protected function read_pages($read_all = false)
     {
         if (\count($this->pages) > 0) {
             return;
         }
-
-        $expectedPageCount = $this->getPageCount();
-        $alreadyReadKids = [];
-        $readPages = function ($kids, $count) use (&$readPages, &$alreadyReadKids, $readAll, $expectedPageCount): void {
-            $kids = PdfArray::ensure($kids);
-            $isLeaf = ($count->value === \count($kids->value));
-
+        $expected_page_count = $this->get_page_count();
+        $already_read_kids = [];
+        $read_pages = function ($kids, $count) use (&$read_pages, &$already_read_kids, $read_all, $expected_page_count): void {
+            $kids = Pdf_Array::ensure($kids);
+            $is_leaf = $count->value === \count($kids->value);
             foreach ($kids->value as $reference) {
-                $reference = PdfIndirectObjectReference::ensure($reference);
-
-                if (!$readAll && $isLeaf) {
+                $reference = Pdf_Indirect_Object_Reference::ensure($reference);
+                if (!$read_all && $is_leaf) {
                     $this->pages[] = $reference;
                     continue;
                 }
-
-                if (\in_array($reference->value, $alreadyReadKids, true)) {
-                    throw new PdfReaderException('Recursive pages dictionary detected.');
+                if (\in_array($reference->value, $already_read_kids, true)) {
+                    throw new Pdf_Reader_Exception('Recursive pages dictionary detected.');
                 }
-                $alreadyReadKids[] = $reference->value;
-
-                $object = $this->parser->getIndirectObject($reference->value);
-                $type = PdfDictionary::get($object->value, 'Type');
-
+                $already_read_kids[] = $reference->value;
+                $object = $this->parser->get_indirect_object($reference->value);
+                $type = Pdf_Dictionary::get($object->value, 'Type');
                 if ($type->value === 'Pages') {
-                    $readPages(
-                        PdfType::resolve(PdfDictionary::get($object->value, 'Kids'), $this->parser),
-                        PdfType::resolve(PdfDictionary::get($object->value, 'Count'), $this->parser)
-                    );
+                    $read_pages(Pdf_Type::resolve(Pdf_Dictionary::get($object->value, 'Kids'), $this->parser), Pdf_Type::resolve(Pdf_Dictionary::get($object->value, 'Count'), $this->parser));
                 } else {
                     $this->pages[] = $object;
                 }
-
                 // stop if all pages are read - faulty documents exists with additional entries with invalid data.
-                if (count($this->pages) === $expectedPageCount) {
+                if (count($this->pages) === $expected_page_count) {
                     break;
                 }
             }
         };
-
-        $catalog = $this->parser->getCatalog();
-        $pages = PdfType::resolve(PdfDictionary::get($catalog, 'Pages'), $this->parser);
-        $count = PdfType::resolve(PdfDictionary::get($pages, 'Count'), $this->parser);
-        $kids = PdfType::resolve(PdfDictionary::get($pages, 'Kids'), $this->parser);
-        $readPages($kids, $count);
+        $catalog = $this->parser->get_catalog();
+        $pages = Pdf_Type::resolve(Pdf_Dictionary::get($catalog, 'Pages'), $this->parser);
+        $count = Pdf_Type::resolve(Pdf_Dictionary::get($pages, 'Count'), $this->parser);
+        $kids = Pdf_Type::resolve(Pdf_Dictionary::get($pages, 'Kids'), $this->parser);
+        $read_pages($kids, $count);
     }
 }

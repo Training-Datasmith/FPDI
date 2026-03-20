@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,17 +8,15 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Parser\Type;
 
-namespace setasign\Fpdi\PdfParser\Type;
-
-use setasign\Fpdi\PdfParser\PdfParser;
-use setasign\Fpdi\PdfParser\StreamReader;
-use setasign\Fpdi\PdfParser\Tokenizer;
-
+use setasign\Fpdi\Pdf_Parser\Pdf_Parser;
+use setasign\Fpdi\Pdf_Parser\Stream_Reader;
+use setasign\Fpdi\Pdf_Parser\Tokenizer;
 /**
  * Class representing a PDF dictionary object
  */
-class PdfDictionary extends PdfType
+class Pdf_Dictionary extends Pdf_Type
 {
     /**
      * Parses a dictionary of the passed tokenizer, stream-reader and parser.
@@ -27,60 +24,49 @@ class PdfDictionary extends PdfType
      * @return bool|self
      * @throws PdfTypeException
      */
-    public static function parse(Tokenizer $tokenizer, StreamReader $streamReader, PdfParser $parser)
+    public static function parse(Tokenizer $tokenizer, Stream_Reader $stream_reader, Pdf_Parser $parser)
     {
         $entries = [];
-
         while (true) {
-            $token = $tokenizer->getNextToken();
-            if ($token === '>' && $streamReader->getByte() === '>') {
-                $streamReader->addOffset(1);
+            $token = $tokenizer->get_next_token();
+            if ($token === '>' && $stream_reader->get_byte() === '>') {
+                $stream_reader->add_offset(1);
                 break;
             }
-
-            $key = $parser->readValue($token);
+            $key = $parser->read_value($token);
             if ($key === false) {
                 return false;
             }
-
             // ensure the first value to be a Name object
-            if (!($key instanceof PdfName)) {
-                $lastToken = null;
+            if (!$key instanceof Pdf_Name) {
+                $last_token = null;
                 // ignore all other entries and search for the closing brackets
-                while (($token = $tokenizer->getNextToken()) !== '>' || $lastToken !== '>') {
+                while (($token = $tokenizer->get_next_token()) !== '>' || $last_token !== '>') {
                     if ($token === false) {
                         return false;
                     }
-                    $lastToken = $token;
+                    $last_token = $token;
                 }
-
                 break;
             }
-
-            $value = $parser->readValue();
+            $value = $parser->read_value();
             if ($value === false) {
                 return false;
             }
-
-            if ($value instanceof PdfNull) {
+            if ($value instanceof Pdf_Null) {
                 continue;
             }
-
             // catch missing value
-            if ($value instanceof PdfToken && $value->value === '>' && $streamReader->getByte() === '>') {
-                $streamReader->addOffset(1);
+            if ($value instanceof Pdf_Token && $value->value === '>' && $stream_reader->get_byte() === '>') {
+                $stream_reader->add_offset(1);
                 break;
             }
-
             $entries[$key->value] = $value;
         }
-
         $v = new self();
         $v->value = $entries;
-
         return $v;
     }
-
     /**
      * Helper method to create an instance.
      *
@@ -90,10 +76,8 @@ class PdfDictionary extends PdfType
     {
         $v = new self();
         $v->value = $entries;
-
         return $v;
     }
-
     /**
      * Get a value by its key from a dictionary or a default value.
      *
@@ -102,13 +86,11 @@ class PdfDictionary extends PdfType
      * @return PdfNull|PdfType
      * @throws PdfTypeException
      */
-    public static function get($dictionary, $key, ?PdfType $default = null)
+    public static function get($dictionary, $key, ?Pdf_Type $default = null)
     {
         $dictionary = self::ensure($dictionary);
-
-        return $dictionary->value[$key] ?? $default ?? new PdfNull();
+        return $dictionary->value[$key] ?? $default ?? new Pdf_Null();
     }
-
     /**
      * Ensures that the passed value is a PdfDictionary instance.
      *
@@ -118,6 +100,6 @@ class PdfDictionary extends PdfType
      */
     public static function ensure($dictionary)
     {
-        return PdfType::ensureType(self::class, $dictionary, 'Dictionary value expected.');
+        return Pdf_Type::ensure_type(self::class, $dictionary, 'Dictionary value expected.');
     }
 }

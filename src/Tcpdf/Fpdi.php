@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,26 +8,24 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
 namespace setasign\Fpdi\Tcpdf;
 
-use setasign\Fpdi\FpdiException;
-use setasign\Fpdi\FpdiTrait;
-use setasign\Fpdi\PdfParser\CrossReference\CrossReferenceException;
-use setasign\Fpdi\PdfParser\Filter\AsciiHex;
-use setasign\Fpdi\PdfParser\PdfParserException;
-use setasign\Fpdi\PdfParser\Type\PdfArray;
-use setasign\Fpdi\PdfParser\Type\PdfDictionary;
-use setasign\Fpdi\PdfParser\Type\PdfHexString;
-use setasign\Fpdi\PdfParser\Type\PdfIndirectObject;
-use setasign\Fpdi\PdfParser\Type\PdfName;
-use setasign\Fpdi\PdfParser\Type\PdfNull;
-use setasign\Fpdi\PdfParser\Type\PdfNumeric;
-use setasign\Fpdi\PdfParser\Type\PdfStream;
-use setasign\Fpdi\PdfParser\Type\PdfString;
-use setasign\Fpdi\PdfParser\Type\PdfType;
-use setasign\Fpdi\PdfParser\Type\PdfTypeException;
-
+use setasign\Fpdi\Fpdi_Exception;
+use setasign\Fpdi\Fpdi_Trait;
+use setasign\Fpdi\Pdf_Parser\Cross_Reference\Cross_Reference_Exception;
+use setasign\Fpdi\Pdf_Parser\Filter\Ascii_Hex;
+use setasign\Fpdi\Pdf_Parser\Pdf_Parser_Exception;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Array;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Dictionary;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Hex_String;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Indirect_Object;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Name;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Null;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Numeric;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Stream;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_String;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Type;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Type_Exception;
 /**
  * Class Fpdi
  *
@@ -38,48 +35,42 @@ use setasign\Fpdi\PdfParser\Type\PdfTypeException;
  */
 class Fpdi extends \TCPDF
 {
-    use FpdiTrait {
+    use Fpdi_Trait {
         writePdfType as fpdiWritePdfType;
         useImportedPage as fpdiUseImportedPage;
     }
-
     /**
      * FPDI version
      *
      * @string
      */
     public const VERSION = '2.6.6';
-
     /**
      * A counter for template ids.
      *
      * @var int
      */
-    protected $templateId = 0;
-
+    protected $template_id = 0;
     /**
      * The currently used object number.
      *
      * @var int|null
      */
-    protected $currentObjectNumber;
-
+    protected $current_object_number;
     protected function _enddoc()
     {
         parent::_enddoc();
-        $this->cleanUp();
+        $this->clean_up();
     }
-
     /**
      * Get the next template id.
      *
      * @return int
      */
-    protected function getNextTemplateId()
+    protected function get_next_template_id()
     {
-        return $this->templateId++;
+        return $this->template_id++;
     }
-
     /**
      * Draws an imported page onto the page or another template.
      *
@@ -96,11 +87,10 @@ class Fpdi extends \TCPDF
      * @return array The size
      * @see FpdiTrait::getTemplateSize()
      */
-    public function useTemplate($tpl, $x = 0, $y = 0, $width = null, $height = null, $adjustPageSize = false)
+    public function use_template($tpl, $x = 0, $y = 0, $width = null, $height = null, $adjust_page_size = false)
     {
-        return $this->useImportedPage($tpl, $x, $y, $width, $height, $adjustPageSize);
+        return $this->use_imported_page($tpl, $x, $y, $width, $height, $adjust_page_size);
     }
-
     /**
      * Draws an imported page onto the page.
      *
@@ -117,17 +107,15 @@ class Fpdi extends \TCPDF
      * @return array The size.
      * @see Fpdi::getTemplateSize()
      */
-    public function useImportedPage($pageId, $x = 0, $y = 0, $width = null, $height = null, $adjustPageSize = false)
+    public function use_imported_page($page_id, $x = 0, $y = 0, $width = null, $height = null, $adjust_page_size = false)
     {
-        $size = $this->fpdiUseImportedPage($pageId, $x, $y, $width, $height, $adjustPageSize);
+        $size = $this->fpdi_use_imported_page($page_id, $x, $y, $width, $height, $adjust_page_size);
         if ($this->inxobj) {
-            $importedPage = $this->importedPages[$pageId];
-            $this->xobjects[$this->xobjid]['importedPages'][$importedPage['id']] = $pageId;
+            $imported_page = $this->imported_pages[$page_id];
+            $this->xobjects[$this->xobjid]['importedPages'][$imported_page['id']] = $page_id;
         }
-
         return $size;
     }
-
     /**
      * Get the size of an imported page.
      *
@@ -139,11 +127,10 @@ class Fpdi extends \TCPDF
      * @param float|int|null $height The height.
      * @return array|bool An array with following keys: width, height, 0 (=width), 1 (=height), orientation (L or P)
      */
-    public function getTemplateSize($tpl, $width = null, $height = null)
+    public function get_template_size($tpl, $width = null, $height = null)
     {
-        return $this->getImportedPageSize($tpl, $width, $height);
+        return $this->get_imported_page_size($tpl, $width, $height);
     }
-
     /**
      * @inheritdoc
      * @return string
@@ -151,14 +138,11 @@ class Fpdi extends \TCPDF
     protected function _getxobjectdict()
     {
         $out = parent::_getxobjectdict();
-
-        foreach ($this->importedPages as $pageData) {
-            $out .= '/' . $pageData['id'] . ' ' . $pageData['objectNumber'] . ' 0 R ';
+        foreach ($this->imported_pages as $page_data) {
+            $out .= '/' . $page_data['id'] . ' ' . $page_data['objectNumber'] . ' 0 R ';
         }
-
         return $out;
     }
-
     /**
      * @inheritdoc
      * @throws CrossReferenceException
@@ -166,64 +150,56 @@ class Fpdi extends \TCPDF
      */
     protected function _putxobjects()
     {
-        foreach ($this->importedPages as $key => $pageData) {
-            $this->currentObjectNumber = $this->_newobj();
-            $this->importedPages[$key]['objectNumber'] = $this->currentObjectNumber;
-            $this->currentReaderId = $pageData['readerId'];
-            $this->writePdfType($pageData['stream']);
+        foreach ($this->imported_pages as $key => $page_data) {
+            $this->current_object_number = $this->_newobj();
+            $this->imported_pages[$key]['objectNumber'] = $this->current_object_number;
+            $this->current_reader_id = $page_data['readerId'];
+            $this->write_pdf_type($page_data['stream']);
             $this->_put('endobj');
         }
-
-        foreach (\array_keys($this->readers) as $readerId) {
-            $parser = $this->getPdfReader($readerId)->getParser();
-            $this->currentReaderId = $readerId;
-
-            while (($objectNumber = \array_pop($this->objectsToCopy[$readerId])) !== null) {
+        foreach (\array_keys($this->readers) as $reader_id) {
+            $parser = $this->get_pdf_reader($reader_id)->get_parser();
+            $this->current_reader_id = $reader_id;
+            while (($object_number = \array_pop($this->objects_to_copy[$reader_id])) !== null) {
                 try {
-                    $object = $parser->getIndirectObject($objectNumber);
-                } catch (CrossReferenceException $e) {
-                    if ($e->getCode() === CrossReferenceException::OBJECT_NOT_FOUND) {
-                        $object = PdfIndirectObject::create($objectNumber, 0, new PdfNull());
+                    $object = $parser->get_indirect_object($object_number);
+                } catch (Cross_Reference_Exception $e) {
+                    if ($e->get_code() === Cross_Reference_Exception::OBJECT_NOT_FOUND) {
+                        $object = Pdf_Indirect_Object::create($object_number, 0, new Pdf_Null());
                     } else {
                         throw $e;
                     }
                 }
-
-                $this->writePdfType($object);
+                $this->write_pdf_type($object);
             }
         }
-
         // let's prepare resources for imported pages in templates
-        foreach ($this->xobjects as $xObjectId => $data) {
+        foreach ($this->xobjects as $x_object_id => $data) {
             if (!isset($data['importedPages'])) {
                 continue;
             }
-
-            foreach ($data['importedPages'] as $id => $pageKey) {
-                $page = $this->importedPages[$pageKey];
-                $this->xobjects[$xObjectId]['xobjects'][$id] = ['n' => $page['objectNumber']];
+            foreach ($data['importedPages'] as $id => $page_key) {
+                $page = $this->imported_pages[$page_key];
+                $this->xobjects[$x_object_id]['xobjects'][$id] = ['n' => $page['objectNumber']];
             }
         }
-
         parent::_putxobjects();
-        $this->currentObjectNumber = null;
+        $this->current_object_number = null;
     }
-
     /**
      * Append content to the buffer of TCPDF.
      *
      * @param string $s
      * @param bool $newLine
      */
-    protected function _put($s, $newLine = true)
+    protected function _put($s, $new_line = true)
     {
-        if ($newLine) {
-            $this->setBuffer($s . "\n");
+        if ($new_line) {
+            $this->set_buffer($s . "\n");
         } else {
-            $this->setBuffer($s);
+            $this->set_buffer($s);
         }
     }
-
     /**
      * Begin a new object and return the object number.
      *
@@ -235,44 +211,40 @@ class Fpdi extends \TCPDF
         $this->_out($this->_getobj($objid));
         return $this->n;
     }
-
     /**
      * Writes a PdfType object to the resulting buffer.
      *
      * @throws PdfTypeException
      */
-    protected function writePdfType(PdfType $value)
+    protected function write_pdf_type(Pdf_Type $value)
     {
         if (!$this->encrypted) {
-            $this->fpdiWritePdfType($value);
+            $this->fpdi_write_pdf_type($value);
             return;
         }
-
-        if ($value instanceof PdfString) {
-            $string = PdfString::unescape($value->value);
-            $string = $this->_encrypt_data($this->currentObjectNumber, $string);
-            $value->value = PdfString::escape($string);
-        } elseif ($value instanceof PdfHexString) {
-            $filter = new AsciiHex();
+        if ($value instanceof Pdf_String) {
+            $string = Pdf_String::unescape($value->value);
+            $string = $this->_encrypt_data($this->current_object_number, $string);
+            $value->value = Pdf_String::escape($string);
+        } elseif ($value instanceof Pdf_Hex_String) {
+            $filter = new Ascii_Hex();
             $string = $filter->decode($value->value);
-            $string = $this->_encrypt_data($this->currentObjectNumber, $string);
+            $string = $this->_encrypt_data($this->current_object_number, $string);
             $value->value = $filter->encode($string, true);
-        } elseif ($value instanceof PdfStream) {
-            $stream = $value->getStream();
-            $stream = $this->_encrypt_data($this->currentObjectNumber, $stream);
+        } elseif ($value instanceof Pdf_Stream) {
+            $stream = $value->get_stream();
+            $stream = $this->_encrypt_data($this->current_object_number, $stream);
             $dictionary = $value->value;
-            $dictionary->value['Length'] = PdfNumeric::create(\strlen($stream));
-            $value = PdfStream::create($dictionary, $stream);
-        } elseif ($value instanceof PdfIndirectObject) {
+            $dictionary->value['Length'] = Pdf_Numeric::create(\strlen($stream));
+            $value = Pdf_Stream::create($dictionary, $stream);
+        } elseif ($value instanceof Pdf_Indirect_Object) {
             /**
              * @var PdfIndirectObject $value
              */
-            $this->currentObjectNumber = $this->objectMap[$this->currentReaderId][$value->objectNumber];
+            $this->current_object_number = $this->object_map[$this->current_reader_id][$value->object_number];
         }
-
-        $this->fpdiWritePdfType($value);
+        $this->fpdi_write_pdf_type($value);
     }
-
     /**
      * This method will add additional data to the last created link/annotation.
      *
@@ -287,96 +259,78 @@ class Fpdi extends \TCPDF
      * @param array $importedPage
      * @return void
      */
-    protected function adjustLastLink($externalLink, $xPt, $scaleX, $yPt, $newHeightPt, $scaleY, $importedPage)
+    protected function adjust_last_link($external_link, $x_pt, $scale_x, $y_pt, $new_height_pt, $scale_y, $imported_page)
     {
-        $parser = $this->getPdfReader($importedPage['readerId'])->getParser();
-
+        $parser = $this->get_pdf_reader($imported_page['readerId'])->get_parser();
         if ($this->inxobj) {
             // store parameters for later use on template
-            $lastAnnotationKey = \count($this->xobjects[$this->xobjid]['annotations']) - 1;
-            $lastAnnotationOpt = &$this->xobjects[$this->xobjid]['annotations'][$lastAnnotationKey]['opt'];
+            $last_annotation_key = \count($this->xobjects[$this->xobjid]['annotations']) - 1;
+            $last_annotation_opt =& $this->xobjects[$this->xobjid]['annotations'][$last_annotation_key]['opt'];
         } else {
-            $lastAnnotationKey = \count($this->PageAnnots[$this->page]) - 1;
-            $lastAnnotationOpt = &$this->PageAnnots[$this->page][$lastAnnotationKey]['opt'];
+            $last_annotation_key = \count($this->page_annots[$this->page]) - 1;
+            $last_annotation_opt =& $this->page_annots[$this->page][$last_annotation_key]['opt'];
         }
-
         // ensure we have a default value - otherwise TCPDF will set it to 4 throughout
-        $lastAnnotationOpt['f'] = 0;
-
+        $last_annotation_opt['f'] = 0;
         // values in this dictonary are all direct objects and we don't need to resolve them here again.
-        $values = $externalLink['pdfObject']->value;
-
+        $values = $external_link['pdfObject']->value;
         foreach ($values as $key => $value) {
             try {
                 switch ($key) {
                     case 'BS':
-                        $value = PdfDictionary::ensure($value);
+                        $value = Pdf_Dictionary::ensure($value);
                         $bs = [];
                         if (isset($value->value['W'])) {
-                            $bs['w'] = PdfNumeric::ensure($value->value['W'])->value;
+                            $bs['w'] = Pdf_Numeric::ensure($value->value['W'])->value;
                         }
-
                         if (isset($value->value['S'])) {
-                            $bs['s'] = PdfName::ensure($value->value['S'])->value;
+                            $bs['s'] = Pdf_Name::ensure($value->value['S'])->value;
                         }
-
                         if (isset($value->value['D'])) {
                             $d = [];
-                            foreach (PdfArray::ensure($value->value['D'])->value as $item) {
-                                $d[] = PdfNumeric::ensure($item)->value;
+                            foreach (Pdf_Array::ensure($value->value['D'])->value as $item) {
+                                $d[] = Pdf_Numeric::ensure($item)->value;
                             }
                             $bs['d'] = $d;
                         }
-
-                        $lastAnnotationOpt['bs'] = $bs;
+                        $last_annotation_opt['bs'] = $bs;
                         break;
-
                     case 'Border':
-                        $borderArray = PdfArray::ensure($value)->value;
-                        if (count($borderArray) < 3) {
+                        $border_array = Pdf_Array::ensure($value)->value;
+                        if (count($border_array) < 3) {
                             continue 2;
                         }
-
-                        $border = [
-                            PdfNumeric::ensure($borderArray[0])->value,
-                            PdfNumeric::ensure($borderArray[1])->value,
-                            PdfNumeric::ensure($borderArray[2])->value,
-                        ];
-                        if (isset($borderArray[3])) {
-                            $dashArray = [];
-                            foreach (PdfArray::ensure($borderArray[3])->value as $item) {
-                                $dashArray[] = PdfNumeric::ensure($item)->value;
+                        $border = [Pdf_Numeric::ensure($border_array[0])->value, Pdf_Numeric::ensure($border_array[1])->value, Pdf_Numeric::ensure($border_array[2])->value];
+                        if (isset($border_array[3])) {
+                            $dash_array = [];
+                            foreach (Pdf_Array::ensure($border_array[3])->value as $item) {
+                                $dash_array[] = Pdf_Numeric::ensure($item)->value;
                             }
-                            $border[] = $dashArray;
+                            $border[] = $dash_array;
                         }
-
-                        $lastAnnotationOpt['border'] = $border;
+                        $last_annotation_opt['border'] = $border;
                         break;
-
                     case 'C':
                         $c = [];
-                        $colors = PdfArray::ensure(PdfType::resolve($value, $parser))->value;
+                        $colors = Pdf_Array::ensure(Pdf_Type::resolve($value, $parser))->value;
                         $m = \count($colors) === 4 ? 100 : 255;
                         foreach ($colors as $item) {
-                            $c[] = PdfNumeric::ensure($item)->value * $m;
+                            $c[] = Pdf_Numeric::ensure($item)->value * $m;
                         }
-                        $lastAnnotationOpt['c'] = $c;
+                        $last_annotation_opt['c'] = $c;
                         break;
-
                     case 'F':
-                        $lastAnnotationOpt['f'] = $value->value;
+                        $last_annotation_opt['f'] = $value->value;
                         break;
-
                     case 'BE':
                         // is broken in current TCPDF version: "bc" key is checked but "bs" is used.
                         break;
                 }
                 // let's silence invalid/not supported values
-            } catch (FpdiException $e) {
+            } catch (Fpdi_Exception $e) {
                 continue;
             }
         }
-
         // QuadPoints are not supported by TCPDF
         //        if (count($externalLink['quadPoints']) > 0) {
         //            $quadPoints = [];

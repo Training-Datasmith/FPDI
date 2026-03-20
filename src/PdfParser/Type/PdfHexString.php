@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,47 +8,39 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Parser\Type;
 
-namespace setasign\Fpdi\PdfParser\Type;
-
-use setasign\Fpdi\PdfParser\StreamReader;
-
+use setasign\Fpdi\Pdf_Parser\Stream_Reader;
 /**
  * Class representing a hexadecimal encoded PDF string object
  */
-class PdfHexString extends PdfType
+class Pdf_Hex_String extends Pdf_Type
 {
     /**
      * Parses a hexadecimal string object from the stream reader.
      *
      * @return false|self
      */
-    public static function parse(StreamReader $streamReader)
+    public static function parse(Stream_Reader $stream_reader)
     {
-        $bufferOffset = $streamReader->getOffset();
-
+        $buffer_offset = $stream_reader->get_offset();
         while (true) {
-            $buffer = $streamReader->getBuffer(false);
-            $pos = \strpos($buffer, '>', $bufferOffset);
+            $buffer = $stream_reader->get_buffer(false);
+            $pos = \strpos($buffer, '>', $buffer_offset);
             if ($pos === false) {
-                if (!$streamReader->increaseLength()) {
+                if (!$stream_reader->increase_length()) {
                     return false;
                 }
                 continue;
             }
-
             break;
         }
-
-        $result = \substr($buffer, $bufferOffset, $pos - $bufferOffset);
-        $streamReader->setOffset($pos + 1);
-
+        $result = \substr($buffer, $buffer_offset, $pos - $buffer_offset);
+        $stream_reader->set_offset($pos + 1);
         $v = new self();
         $v->value = $result;
-
         return $v;
     }
-
     /**
      * Helper method to create an instance.
      *
@@ -59,10 +50,8 @@ class PdfHexString extends PdfType
     {
         $v = new self();
         $v->value = $string;
-
         return $v;
     }
-
     /**
      * Ensures that the passed value is a PdfHexString instance.
      *
@@ -70,8 +59,8 @@ class PdfHexString extends PdfType
      * @return self
      * @throws PdfTypeException
      */
-    public static function ensure($hexString)
+    public static function ensure($hex_string)
     {
-        return PdfType::ensureType(self::class, $hexString, 'Hex string value expected.');
+        return Pdf_Type::ensure_type(self::class, $hex_string, 'Hex string value expected.');
     }
 }

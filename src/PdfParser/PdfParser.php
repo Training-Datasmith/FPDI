@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,142 +8,123 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Parser;
 
-namespace setasign\Fpdi\PdfParser;
-
-use setasign\Fpdi\PdfParser\CrossReference\CrossReference;
-use setasign\Fpdi\PdfParser\CrossReference\CrossReferenceException;
-use setasign\Fpdi\PdfParser\Type\PdfArray;
-use setasign\Fpdi\PdfParser\Type\PdfBoolean;
-use setasign\Fpdi\PdfParser\Type\PdfDictionary;
-use setasign\Fpdi\PdfParser\Type\PdfHexString;
-use setasign\Fpdi\PdfParser\Type\PdfIndirectObject;
-use setasign\Fpdi\PdfParser\Type\PdfIndirectObjectReference;
-use setasign\Fpdi\PdfParser\Type\PdfName;
-use setasign\Fpdi\PdfParser\Type\PdfNull;
-use setasign\Fpdi\PdfParser\Type\PdfNumeric;
-use setasign\Fpdi\PdfParser\Type\PdfStream;
-use setasign\Fpdi\PdfParser\Type\PdfString;
-use setasign\Fpdi\PdfParser\Type\PdfToken;
-use setasign\Fpdi\PdfParser\Type\PdfType;
-use setasign\Fpdi\PdfParser\Type\PdfTypeException;
-
+use setasign\Fpdi\Pdf_Parser\Cross_Reference\Cross_Reference;
+use setasign\Fpdi\Pdf_Parser\Cross_Reference\Cross_Reference_Exception;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Array;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Boolean;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Dictionary;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Hex_String;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Indirect_Object;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Indirect_Object_Reference;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Name;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Null;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Numeric;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Stream;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_String;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Token;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Type;
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Type_Exception;
 /**
  * A PDF parser class
  */
-class PdfParser
+class Pdf_Parser
 {
     /**
      * @var StreamReader
      */
-    protected $streamReader;
-
+    protected $stream_reader;
     /**
      * @var Tokenizer
      */
     protected $tokenizer;
-
     /**
      * The file header.
      *
      * @var string
      */
-    protected $fileHeader;
-
+    protected $file_header;
     /**
      * The offset to the file header.
      *
      * @var int
      */
-    protected $fileHeaderOffset;
-
+    protected $file_header_offset;
     /**
      * @var CrossReference|null
      */
     protected $xref;
-
     /**
      * All read objects.
      *
      * @var array
      */
     protected $objects = [];
-
     /**
      * PdfParser constructor.
      */
-    public function __construct(StreamReader $streamReader)
+    public function __construct(Stream_Reader $stream_reader)
     {
-        $this->streamReader = $streamReader;
-        $this->tokenizer = new Tokenizer($streamReader);
+        $this->stream_reader = $stream_reader;
+        $this->tokenizer = new Tokenizer($stream_reader);
     }
-
     /**
      * Removes cycled references.
      *
      * @internal
      */
-    public function cleanUp(): void
+    public function clean_up(): void
     {
         $this->xref = null;
     }
-
     /**
      * Get the stream reader instance.
      *
      * @return StreamReader
      */
-    public function getStreamReader()
+    public function get_stream_reader()
     {
-        return $this->streamReader;
+        return $this->stream_reader;
     }
-
     /**
      * Get the tokenizer instance.
      *
      * @return Tokenizer
      */
-    public function getTokenizer()
+    public function get_tokenizer()
     {
         return $this->tokenizer;
     }
-
     /**
      * Resolves the file header.
      *
      * @throws PdfParserException
      * @return int
      */
-    protected function resolveFileHeader()
+    protected function resolve_file_header()
     {
-        if ($this->fileHeader) {
-            return $this->fileHeaderOffset;
+        if ($this->file_header) {
+            return $this->file_header_offset;
         }
-
-        $this->streamReader->reset(0);
-        $maxIterations = 1000;
+        $this->stream_reader->reset(0);
+        $max_iterations = 1000;
         while (true) {
-            $buffer = $this->streamReader->getBuffer(false);
+            $buffer = $this->stream_reader->get_buffer(false);
             $offset = \strpos($buffer, '%PDF-');
             if ($offset === false) {
-                if (!$this->streamReader->increaseLength(100) || (--$maxIterations === 0)) {
-                    throw new PdfParserException(
-                        'Unable to find PDF file header.',
-                        PdfParserException::FILE_HEADER_NOT_FOUND
-                    );
+                if (!$this->stream_reader->increase_length(100) || --$max_iterations === 0) {
+                    throw new Pdf_Parser_Exception('Unable to find PDF file header.', Pdf_Parser_Exception::FILE_HEADER_NOT_FOUND);
                 }
                 continue;
             }
             break;
         }
-
-        $this->fileHeaderOffset = $offset;
-        $this->streamReader->setOffset($offset);
-
-        $this->fileHeader = \trim($this->streamReader->readLine());
-        return $this->fileHeaderOffset;
+        $this->file_header_offset = $offset;
+        $this->stream_reader->set_offset($offset);
+        $this->file_header = \trim($this->stream_reader->read_line());
+        return $this->file_header_offset;
     }
-
     /**
      * Get the cross-reference instance.
      *
@@ -152,47 +132,35 @@ class PdfParser
      * @throws CrossReferenceException
      * @throws PdfParserException
      */
-    public function getCrossReference()
+    public function get_cross_reference()
     {
         if ($this->xref === null) {
-            $this->xref = new CrossReference($this, $this->resolveFileHeader());
+            $this->xref = new Cross_Reference($this, $this->resolve_file_header());
         }
-
         return $this->xref;
     }
-
     /**
      * Get the PDF version.
      *
      * @return int[] An array of major and minor version.
      * @throws PdfParserException
      */
-    public function getPdfVersion(): array
+    public function get_pdf_version(): array
     {
-        $this->resolveFileHeader();
-
-        if (\preg_match('/%PDF-(\d)\.(\d)/', $this->fileHeader, $result) === 0) {
-            throw new PdfParserException(
-                'Unable to extract PDF version from file header.',
-                PdfParserException::PDF_VERSION_NOT_FOUND
-            );
+        $this->resolve_file_header();
+        if (\preg_match('/%PDF-(\d)\.(\d)/', $this->file_header, $result) === 0) {
+            throw new Pdf_Parser_Exception('Unable to extract PDF version from file header.', Pdf_Parser_Exception::PDF_VERSION_NOT_FOUND);
         }
         [, $major, $minor] = $result;
-
-        $catalog = $this->getCatalog();
+        $catalog = $this->get_catalog();
         if (isset($catalog->value['Version'])) {
-            $versionParts = \explode(
-                '.',
-                PdfName::unescape(PdfType::resolve($catalog->value['Version'], $this)->value)
-            );
-            if (count($versionParts) === 2) {
-                [$major, $minor] = $versionParts;
+            $version_parts = \explode('.', Pdf_Name::unescape(Pdf_Type::resolve($catalog->value['Version'], $this)->value));
+            if (count($version_parts) === 2) {
+                [$major, $minor] = $version_parts;
             }
         }
-
         return [(int) $major, (int) $minor];
     }
-
     /**
      * Get the catalog dictionary.
      *
@@ -201,15 +169,12 @@ class PdfParser
      * @throws CrossReferenceException
      * @throws PdfParserException
      */
-    public function getCatalog()
+    public function get_catalog()
     {
-        $trailer = $this->getCrossReference()->getTrailer();
-
-        $catalog = PdfType::resolve(PdfDictionary::get($trailer, 'Root'), $this);
-
-        return PdfDictionary::ensure($catalog);
+        $trailer = $this->get_cross_reference()->get_trailer();
+        $catalog = Pdf_Type::resolve(Pdf_Dictionary::get($trailer, 'Root'), $this);
+        return Pdf_Dictionary::ensure($catalog);
     }
-
     /**
      * Get an indirect object by its object number.
      *
@@ -219,22 +184,18 @@ class PdfParser
      * @throws CrossReferenceException
      * @throws PdfParserException
      */
-    public function getIndirectObject($objectNumber, $cache = false)
+    public function get_indirect_object($object_number, $cache = false)
     {
-        $objectNumber = (int) $objectNumber;
-        if (isset($this->objects[$objectNumber])) {
-            return $this->objects[$objectNumber];
+        $object_number = (int) $object_number;
+        if (isset($this->objects[$object_number])) {
+            return $this->objects[$object_number];
         }
-
-        $object = $this->getCrossReference()->getIndirectObject($objectNumber);
-
+        $object = $this->get_cross_reference()->get_indirect_object($object_number);
         if ($cache) {
-            $this->objects[$objectNumber] = $object;
+            $this->objects[$object_number] = $object;
         }
-
         return $object;
     }
-
     /**
      * Read a PDF value.
      *
@@ -243,169 +204,127 @@ class PdfParser
      * @return false|PdfArray|PdfBoolean|PdfDictionary|PdfHexString|PdfIndirectObject|PdfIndirectObjectReference|PdfName|PdfNull|PdfNumeric|PdfStream|PdfString|PdfToken
      * @throws Type\PdfTypeException
      */
-    public function readValue($token = null, $expectedType = null)
+    public function read_value($token = null, $expected_type = null)
     {
         if ($token === null) {
-            $token = $this->tokenizer->getNextToken();
+            $token = $this->tokenizer->get_next_token();
         }
-
         if ($token === false) {
-            if ($expectedType !== null) {
-                throw new Type\PdfTypeException('Got unexpected token type.', Type\PdfTypeException::INVALID_DATA_TYPE);
+            if ($expected_type !== null) {
+                throw new Type\Pdf_Type_Exception('Got unexpected token type.', Type\Pdf_Type_Exception::INVALID_DATA_TYPE);
             }
             return false;
         }
-
         switch ($token) {
             case '(':
-                $this->ensureExpectedType($token, $expectedType);
-                return $this->parsePdfString();
-
+                $this->ensure_expected_type($token, $expected_type);
+                return $this->parse_pdf_string();
             case '<':
-                if ($this->streamReader->getByte() === '<') {
-                    $this->ensureExpectedType('<<', $expectedType);
-                    $this->streamReader->addOffset(1);
-                    return $this->parsePdfDictionary();
+                if ($this->stream_reader->get_byte() === '<') {
+                    $this->ensure_expected_type('<<', $expected_type);
+                    $this->stream_reader->add_offset(1);
+                    return $this->parse_pdf_dictionary();
                 }
-
-                $this->ensureExpectedType($token, $expectedType);
-                return $this->parsePdfHexString();
-
+                $this->ensure_expected_type($token, $expected_type);
+                return $this->parse_pdf_hex_string();
             case '/':
-                $this->ensureExpectedType($token, $expectedType);
-                return $this->parsePdfName();
-
+                $this->ensure_expected_type($token, $expected_type);
+                return $this->parse_pdf_name();
             case '[':
-                $this->ensureExpectedType($token, $expectedType);
-                return $this->parsePdfArray();
-
+                $this->ensure_expected_type($token, $expected_type);
+                return $this->parse_pdf_array();
             default:
                 if (\is_numeric($token)) {
-                    $token2 = $this->tokenizer->getNextToken();
+                    $token2 = $this->tokenizer->get_next_token();
                     if ($token2 !== false) {
                         if (\is_numeric($token2)) {
-                            $token3 = $this->tokenizer->getNextToken();
+                            $token3 = $this->tokenizer->get_next_token();
                             if ($token3 === 'obj') {
-                                if ($expectedType !== null && $expectedType !== PdfIndirectObject::class) {
-                                    throw new Type\PdfTypeException(
-                                        'Got unexpected token type.',
-                                        Type\PdfTypeException::INVALID_DATA_TYPE
-                                    );
+                                if ($expected_type !== null && $expected_type !== Pdf_Indirect_Object::class) {
+                                    throw new Type\Pdf_Type_Exception('Got unexpected token type.', Type\Pdf_Type_Exception::INVALID_DATA_TYPE);
                                 }
-                                return $this->parsePdfIndirectObject((int) $token, (int) $token2);
+                                return $this->parse_pdf_indirect_object((int) $token, (int) $token2);
                             }
                             if ($token3 === 'R') {
-                                if (
-                                    $expectedType !== null &&
-                                    $expectedType !== PdfIndirectObjectReference::class
-                                ) {
-                                    throw new Type\PdfTypeException(
-                                        'Got unexpected token type.',
-                                        Type\PdfTypeException::INVALID_DATA_TYPE
-                                    );
+                                if ($expected_type !== null && $expected_type !== Pdf_Indirect_Object_Reference::class) {
+                                    throw new Type\Pdf_Type_Exception('Got unexpected token type.', Type\Pdf_Type_Exception::INVALID_DATA_TYPE);
                                 }
-                                return PdfIndirectObjectReference::create((int) $token, (int) $token2);
+                                return Pdf_Indirect_Object_Reference::create((int) $token, (int) $token2);
                             }
                             if ($token3 !== false) {
-                                $this->tokenizer->pushStack($token3);
+                                $this->tokenizer->push_stack($token3);
                             }
                         }
-
-                        $this->tokenizer->pushStack($token2);
+                        $this->tokenizer->push_stack($token2);
                     }
-
-                    if ($expectedType !== null && $expectedType !== PdfNumeric::class) {
-                        throw new Type\PdfTypeException(
-                            'Got unexpected token type.',
-                            Type\PdfTypeException::INVALID_DATA_TYPE
-                        );
+                    if ($expected_type !== null && $expected_type !== Pdf_Numeric::class) {
+                        throw new Type\Pdf_Type_Exception('Got unexpected token type.', Type\Pdf_Type_Exception::INVALID_DATA_TYPE);
                     }
-                    return PdfNumeric::create($token + 0);
+                    return Pdf_Numeric::create($token + 0);
                 }
-
                 if ($token === 'true' || $token === 'false') {
-                    $this->ensureExpectedType($token, $expectedType);
-                    return PdfBoolean::create($token === 'true');
+                    $this->ensure_expected_type($token, $expected_type);
+                    return Pdf_Boolean::create($token === 'true');
                 }
-
                 if ($token === 'null') {
-                    $this->ensureExpectedType($token, $expectedType);
-                    return new PdfNull();
+                    $this->ensure_expected_type($token, $expected_type);
+                    return new Pdf_Null();
                 }
-
-                if ($expectedType !== null && $expectedType !== PdfToken::class) {
-                    throw new Type\PdfTypeException(
-                        'Got unexpected token type.',
-                        Type\PdfTypeException::INVALID_DATA_TYPE
-                    );
+                if ($expected_type !== null && $expected_type !== Pdf_Token::class) {
+                    throw new Type\Pdf_Type_Exception('Got unexpected token type.', Type\Pdf_Type_Exception::INVALID_DATA_TYPE);
                 }
-
-                $v = new PdfToken();
+                $v = new Pdf_Token();
                 $v->value = $token;
-
                 return $v;
         }
     }
-
     /**
      * @return PdfString
      */
-    protected function parsePdfString()
+    protected function parse_pdf_string()
     {
-        return PdfString::parse($this->streamReader);
+        return Pdf_String::parse($this->stream_reader);
     }
-
     /**
      * @return false|PdfHexString
      */
-    protected function parsePdfHexString()
+    protected function parse_pdf_hex_string()
     {
-        return PdfHexString::parse($this->streamReader);
+        return Pdf_Hex_String::parse($this->stream_reader);
     }
-
     /**
      * @return bool|PdfDictionary
      * @throws PdfTypeException
      */
-    protected function parsePdfDictionary()
+    protected function parse_pdf_dictionary()
     {
-        return PdfDictionary::parse($this->tokenizer, $this->streamReader, $this);
+        return Pdf_Dictionary::parse($this->tokenizer, $this->stream_reader, $this);
     }
-
     /**
      * @return PdfName
      */
-    protected function parsePdfName()
+    protected function parse_pdf_name()
     {
-        return PdfName::parse($this->tokenizer, $this->streamReader);
+        return Pdf_Name::parse($this->tokenizer, $this->stream_reader);
     }
-
     /**
      * @return false|PdfArray
      * @throws PdfTypeException
      */
-    protected function parsePdfArray()
+    protected function parse_pdf_array()
     {
-        return PdfArray::parse($this->tokenizer, $this);
+        return Pdf_Array::parse($this->tokenizer, $this);
     }
-
     /**
      * @param int $objectNumber
      * @param int $generationNumber
      * @return false|PdfIndirectObject
      * @throws Type\PdfTypeException
      */
-    protected function parsePdfIndirectObject($objectNumber, $generationNumber)
+    protected function parse_pdf_indirect_object($object_number, $generation_number)
     {
-        return PdfIndirectObject::parse(
-            $objectNumber,
-            $generationNumber,
-            $this,
-            $this->tokenizer,
-            $this->streamReader
-        );
+        return Pdf_Indirect_Object::parse($object_number, $generation_number, $this, $this->tokenizer, $this->stream_reader);
     }
-
     /**
      * Ensures that the token will evaluate to an expected object type (or not).
      *
@@ -413,23 +332,12 @@ class PdfParser
      * @param string|null $expectedType
      * @throws Type\PdfTypeException
      */
-    protected function ensureExpectedType($token, $expectedType): bool
+    protected function ensure_expected_type($token, $expected_type): bool
     {
-        static $mapping = [
-            '(' => PdfString::class,
-            '<' => PdfHexString::class,
-            '<<' => PdfDictionary::class,
-            '/' => PdfName::class,
-            '[' => PdfArray::class,
-            'true' => PdfBoolean::class,
-            'false' => PdfBoolean::class,
-            'null' => PdfNull::class,
-        ];
-
-        if ($expectedType === null || $mapping[$token] === $expectedType) {
+        static $mapping = ['(' => Pdf_String::class, '<' => Pdf_Hex_String::class, '<<' => Pdf_Dictionary::class, '/' => Pdf_Name::class, '[' => Pdf_Array::class, 'true' => Pdf_Boolean::class, 'false' => Pdf_Boolean::class, 'null' => Pdf_Null::class];
+        if ($expected_type === null || $mapping[$token] === $expected_type) {
             return true;
         }
-
-        throw new Type\PdfTypeException('Got unexpected token type.', Type\PdfTypeException::INVALID_DATA_TYPE);
+        throw new Type\Pdf_Type_Exception('Got unexpected token type.', Type\Pdf_Type_Exception::INVALID_DATA_TYPE);
     }
 }

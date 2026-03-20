@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,24 +8,22 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Parser\Type;
 
-namespace setasign\Fpdi\PdfParser\Type;
-
-use setasign\Fpdi\PdfParser\CrossReference\CrossReferenceException;
-use setasign\Fpdi\PdfParser\Filter\Ascii85;
-use setasign\Fpdi\PdfParser\Filter\AsciiHex;
-use setasign\Fpdi\PdfParser\Filter\FilterException;
-use setasign\Fpdi\PdfParser\Filter\Flate;
-use setasign\Fpdi\PdfParser\Filter\Lzw;
-use setasign\Fpdi\PdfParser\PdfParser;
-use setasign\Fpdi\PdfParser\PdfParserException;
-use setasign\Fpdi\PdfParser\StreamReader;
-use setasign\FpdiPdfParser\PdfParser\Filter\Predictor;
-
+use setasign\Fpdi\Pdf_Parser\Cross_Reference\Cross_Reference_Exception;
+use setasign\Fpdi\Pdf_Parser\Filter\Ascii85;
+use setasign\Fpdi\Pdf_Parser\Filter\Ascii_Hex;
+use setasign\Fpdi\Pdf_Parser\Filter\Filter_Exception;
+use setasign\Fpdi\Pdf_Parser\Filter\Flate;
+use setasign\Fpdi\Pdf_Parser\Filter\Lzw;
+use setasign\Fpdi\Pdf_Parser\Pdf_Parser;
+use setasign\Fpdi\Pdf_Parser\Pdf_Parser_Exception;
+use setasign\Fpdi\Pdf_Parser\Stream_Reader;
+use setasign\Fpdi_Pdf_Parser\Pdf_Parser\Filter\Predictor;
 /**
  * Class representing a PDF stream object
  */
-class PdfStream extends PdfType
+class Pdf_Stream extends Pdf_Type
 {
     /**
      * Parses a stream from a stream reader.
@@ -34,56 +31,44 @@ class PdfStream extends PdfType
      * @param PdfParser|null $parser Optional to keep backwards compatibility
      * @throws PdfTypeException
      */
-    public static function parse(PdfDictionary $dictionary, StreamReader $reader, ?PdfParser $parser = null): self
+    public static function parse(Pdf_Dictionary $dictionary, Stream_Reader $reader, ?Pdf_Parser $parser = null): self
     {
         $v = new self();
         $v->value = $dictionary;
         $v->reader = $reader;
         $v->parser = $parser;
-
-        $offset = $reader->getOffset();
-
+        $offset = $reader->get_offset();
         // Find the first "newline"
-        while (($firstByte = $reader->getByte($offset)) !== false) {
+        while (($first_byte = $reader->get_byte($offset)) !== false) {
             $offset++;
-            if ($firstByte === "\n" || $firstByte === "\r") {
+            if ($first_byte === "\n" || $first_byte === "\r") {
                 break;
             }
         }
-
-        if ($firstByte === false) {
-            throw new PdfTypeException(
-                'Unable to parse stream data. No newline after the stream keyword found.',
-                PdfTypeException::NO_NEWLINE_AFTER_STREAM_KEYWORD
-            );
+        if ($first_byte === false) {
+            throw new Pdf_Type_Exception('Unable to parse stream data. No newline after the stream keyword found.', Pdf_Type_Exception::NO_NEWLINE_AFTER_STREAM_KEYWORD);
         }
-
-        $sndByte = $reader->getByte($offset);
-        if ($sndByte === "\n" && $firstByte !== "\n") {
+        $snd_byte = $reader->get_byte($offset);
+        if ($snd_byte === "\n" && $first_byte !== "\n") {
             $offset++;
         }
-
-        $reader->setOffset($offset);
+        $reader->set_offset($offset);
         // let's only save the byte-offset and read the stream only when needed
-        $v->stream = $reader->getPosition() + $reader->getOffset();
-
+        $v->stream = $reader->get_position() + $reader->get_offset();
         return $v;
     }
-
     /**
      * Helper method to create an instance.
      *
      * @param string $stream
      */
-    public static function create(PdfDictionary $dictionary, $stream): self
+    public static function create(Pdf_Dictionary $dictionary, $stream): self
     {
         $v = new self();
         $v->value = $dictionary;
         $v->stream = (string) $stream;
-
         return $v;
     }
-
     /**
      * Ensures that the passed value is a PdfStream instance.
      *
@@ -93,30 +78,26 @@ class PdfStream extends PdfType
      */
     public static function ensure($stream)
     {
-        return PdfType::ensureType(self::class, $stream, 'Stream value expected.');
+        return Pdf_Type::ensure_type(self::class, $stream, 'Stream value expected.');
     }
-
     /**
      * The stream or its byte-offset position.
      *
      * @var int|string
      */
     protected $stream;
-
     /**
      * The stream reader instance.
      *
      * @var StreamReader|null
      */
     protected $reader;
-
     /**
      * The PDF parser instance.
      *
      * @var PdfParser
      */
     protected $parser;
-
     /**
      * Get the stream data.
      *
@@ -126,108 +107,94 @@ class PdfStream extends PdfType
      * @throws CrossReferenceException
      * @throws PdfParserException
      */
-    public function getStream($cache = false)
+    public function get_stream($cache = false)
     {
         if (\is_int($this->stream)) {
-            $length = PdfDictionary::get($this->value, 'Length');
+            $length = Pdf_Dictionary::get($this->value, 'Length');
             if ($this->parser !== null) {
-                $length = PdfType::resolve($length, $this->parser);
+                $length = Pdf_Type::resolve($length, $this->parser);
             }
-
-            if (!($length instanceof PdfNumeric) || $length->value === 0) {
+            if (!$length instanceof Pdf_Numeric || $length->value === 0) {
                 $this->reader->reset($this->stream, 100000);
-                $buffer = $this->extractStream();
+                $buffer = $this->extract_stream();
             } else {
                 $this->reader->reset($this->stream, $length->value);
-                $buffer = $this->reader->getBuffer(false);
+                $buffer = $this->reader->get_buffer(false);
                 if ($this->parser !== null) {
                     $this->reader->reset($this->stream + strlen($buffer));
-                    $this->parser->getTokenizer()->clearStack();
-                    $token = $this->parser->readValue();
-                    if (!($token instanceof PdfToken) || $token->value !== 'endstream') {
+                    $this->parser->get_tokenizer()->clear_stack();
+                    $token = $this->parser->read_value();
+                    if (!$token instanceof Pdf_Token || $token->value !== 'endstream') {
                         $this->reader->reset($this->stream, 100000);
-                        $buffer = $this->extractStream();
+                        $buffer = $this->extract_stream();
                         $this->reader->reset($this->stream + strlen($buffer));
                     }
                 }
             }
-
             if ($cache === false) {
                 return $buffer;
             }
-
             $this->stream = $buffer;
             $this->reader = null;
         }
-
         return $this->stream;
     }
-
     /**
      * Extract the stream "manually".
      *
      * @throws PdfTypeException
      */
-    protected function extractStream(): string
+    protected function extract_stream(): string
     {
         while (true) {
-            $buffer = $this->reader->getBuffer(false);
+            $buffer = $this->reader->get_buffer(false);
             $length = \strpos($buffer, 'endstream');
             if ($length === false) {
-                if (!$this->reader->increaseLength(100000)) {
-                    throw new PdfTypeException('Cannot extract stream.');
+                if (!$this->reader->increase_length(100000)) {
+                    throw new Pdf_Type_Exception('Cannot extract stream.');
                 }
                 continue;
             }
             break;
         }
-
         $buffer = \substr($buffer, 0, $length);
-        $lastByte = \substr($buffer, -1);
-
+        $last_byte = \substr($buffer, -1);
         /* Check for EOL marker =
          *   CARRIAGE RETURN (\r) and a LINE FEED (\n) or just a LINE FEED (\n},
          *   and not by a CARRIAGE RETURN (\r) alone
          */
-        if ($lastByte === "\n") {
+        if ($last_byte === "\n") {
             $buffer = \substr($buffer, 0, -1);
-
-            $lastByte = \substr($buffer, -1);
-            if ($lastByte === "\r") {
+            $last_byte = \substr($buffer, -1);
+            if ($last_byte === "\r") {
                 $buffer = \substr($buffer, 0, -1);
             }
         }
-
         // There are streams in the wild, which have only white signs in them but need to be parsed manually due
         // to a problem encountered before (e.g. Length === 0). We should set them to empty streams to avoid problems
         // in further processing (e.g. applying of filters).
         if (\trim($buffer) === '') {
             return '';
         }
-
         return $buffer;
     }
-
     /**
      * Get all filters defined for this stream.
      *
      * @return PdfType[]
      * @throws PdfTypeException
      */
-    public function getFilters()
+    public function get_filters()
     {
-        $filters = PdfDictionary::get($this->value, 'Filter');
-        if ($filters instanceof PdfNull) {
+        $filters = Pdf_Dictionary::get($this->value, 'Filter');
+        if ($filters instanceof Pdf_Null) {
             return [];
         }
-
-        if ($filters instanceof PdfArray) {
+        if ($filters instanceof Pdf_Array) {
             return $filters->value;
         }
-
         return [$filters];
     }
-
     /**
      * Get the unfiltered stream data.
      *
@@ -235,112 +202,76 @@ class PdfStream extends PdfType
      * @throws FilterException
      * @throws PdfParserException
      */
-    public function getUnfilteredStream()
+    public function get_unfiltered_stream()
     {
-        $stream = $this->getStream();
-        $filters = $this->getFilters();
+        $stream = $this->get_stream();
+        $filters = $this->get_filters();
         if ($filters === []) {
             return $stream;
         }
-
-        $decodeParams = PdfDictionary::get($this->value, 'DecodeParms');
-        if ($decodeParams instanceof PdfArray) {
-            $decodeParams = $decodeParams->value;
+        $decode_params = Pdf_Dictionary::get($this->value, 'DecodeParms');
+        if ($decode_params instanceof Pdf_Array) {
+            $decode_params = $decode_params->value;
         } else {
-            $decodeParams = [$decodeParams];
+            $decode_params = [$decode_params];
         }
-
         foreach ($filters as $key => $filter) {
-            if (!($filter instanceof PdfName)) {
+            if (!$filter instanceof Pdf_Name) {
                 continue;
             }
-
-            $decodeParam = null;
-            if (isset($decodeParams[$key])) {
-                $decodeParam = ($decodeParams[$key] instanceof PdfDictionary ? $decodeParams[$key] : null);
+            $decode_param = null;
+            if (isset($decode_params[$key])) {
+                $decode_param = $decode_params[$key] instanceof Pdf_Dictionary ? $decode_params[$key] : null;
             }
-
             switch ($filter->value) {
                 case 'FlateDecode':
                 case 'Fl':
                 case 'LZWDecode':
                 case 'LZW':
                     if (\strpos($filter->value, 'LZW') === 0) {
-                        $filterObject = new Lzw();
+                        $filter_object = new Lzw();
                     } else {
-                        $filterObject = new Flate();
+                        $filter_object = new Flate();
                     }
-
-                    $stream = $filterObject->decode($stream);
-
-                    if ($decodeParam instanceof PdfDictionary) {
-                        $predictor = PdfDictionary::get($decodeParam, 'Predictor', PdfNumeric::create(1));
+                    $stream = $filter_object->decode($stream);
+                    if ($decode_param instanceof Pdf_Dictionary) {
+                        $predictor = Pdf_Dictionary::get($decode_param, 'Predictor', Pdf_Numeric::create(1));
                         if ($predictor->value !== 1) {
                             if (!\class_exists(Predictor::class)) {
-                                throw new PdfParserException(
-                                    'This PDF document makes use of features which are only implemented in the ' .
-                                    'commercial "FPDI PDF-Parser" add-on (see https://www.setasign.com/fpdi-pdf-' .
-                                    'parser).',
-                                    PdfParserException::IMPLEMENTED_IN_FPDI_PDF_PARSER
-                                );
+                                throw new Pdf_Parser_Exception('This PDF document makes use of features which are only implemented in the ' . 'commercial "FPDI PDF-Parser" add-on (see https://www.setasign.com/fpdi-pdf-' . 'parser).', Pdf_Parser_Exception::IMPLEMENTED_IN_FPDI_PDF_PARSER);
                             }
-
-                            $colors = PdfDictionary::get($decodeParam, 'Colors', PdfNumeric::create(1));
-                            $bitsPerComponent = PdfDictionary::get(
-                                $decodeParam,
-                                'BitsPerComponent',
-                                PdfNumeric::create(8)
-                            );
-
-                            $columns = PdfDictionary::get($decodeParam, 'Columns', PdfNumeric::create(1));
-
-                            $filterObject = new Predictor(
-                                $predictor->value,
-                                $colors->value,
-                                $bitsPerComponent->value,
-                                $columns->value
-                            );
-
-                            $stream = $filterObject->decode($stream);
+                            $colors = Pdf_Dictionary::get($decode_param, 'Colors', Pdf_Numeric::create(1));
+                            $bits_per_component = Pdf_Dictionary::get($decode_param, 'BitsPerComponent', Pdf_Numeric::create(8));
+                            $columns = Pdf_Dictionary::get($decode_param, 'Columns', Pdf_Numeric::create(1));
+                            $filter_object = new Predictor($predictor->value, $colors->value, $bits_per_component->value, $columns->value);
+                            $stream = $filter_object->decode($stream);
                         }
                     }
-
                     break;
                 case 'ASCII85Decode':
                 case 'A85':
-                    $filterObject = new Ascii85();
-                    $stream = $filterObject->decode($stream);
+                    $filter_object = new Ascii85();
+                    $stream = $filter_object->decode($stream);
                     break;
-
                 case 'ASCIIHexDecode':
                 case 'AHx':
-                    $filterObject = new AsciiHex();
-                    $stream = $filterObject->decode($stream);
+                    $filter_object = new Ascii_Hex();
+                    $stream = $filter_object->decode($stream);
                     break;
-
                 case 'Crypt':
-                    if (!$decodeParam instanceof PdfDictionary) {
+                    if (!$decode_param instanceof Pdf_Dictionary) {
                         break;
                     }
                     // Filter is "Identity"
-                    $name = PdfDictionary::get($decodeParam, 'Name');
-                    if (!$name instanceof PdfName || $name->value !== 'Identity') {
+                    $name = Pdf_Dictionary::get($decode_param, 'Name');
+                    if (!$name instanceof Pdf_Name || $name->value !== 'Identity') {
                         break;
                     }
-
-                    throw new FilterException(
-                        'Support for Crypt filters other than "Identity" is not implemented.',
-                        FilterException::UNSUPPORTED_FILTER
-                    );
-
+                    throw new Filter_Exception('Support for Crypt filters other than "Identity" is not implemented.', Filter_Exception::UNSUPPORTED_FILTER);
                 default:
-                    throw new FilterException(
-                        \sprintf('Unsupported filter "%s".', $filter->value),
-                        FilterException::UNSUPPORTED_FILTER
-                    );
+                    throw new Filter_Exception(\sprintf('Unsupported filter "%s".', $filter->value), Filter_Exception::UNSUPPORTED_FILTER);
             }
         }
-
         return $stream;
     }
 }

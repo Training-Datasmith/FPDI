@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,15 +8,13 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
+namespace setasign\Fpdi\Pdf_Parser\Cross_Reference;
 
-namespace setasign\Fpdi\PdfParser\CrossReference;
-
-use setasign\Fpdi\PdfParser\Type\PdfDictionary;
-
+use setasign\Fpdi\Pdf_Parser\Type\Pdf_Dictionary;
 /**
  * ReaderInterface for cross-reference readers.
  */
-interface ReaderInterface
+interface Reader_Interface
 {
     /**
      * Get an offset by an object number.
@@ -25,12 +22,11 @@ interface ReaderInterface
      * @param int $objectNumber
      * @return int|bool False if the offset was not found.
      */
-    public function getOffsetFor($objectNumber);
-
+    public function get_offset_for($object_number);
     /**
      * Get the trailer related to this cross reference.
      *
      * @return PdfDictionary
      */
-    public function getTrailer();
+    public function get_trailer();
 }

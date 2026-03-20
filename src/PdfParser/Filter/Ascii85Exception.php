@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,21 +8,19 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
-namespace setasign\Fpdi\PdfParser\Filter;
+namespace setasign\Fpdi\Pdf_Parser\Filter;
 
 /**
  * Exception for Ascii85 filter class
  */
-class Ascii85Exception extends FilterException
+class Ascii85Exception extends Filter_Exception
 {
     /**
      * @var integer
      */
-    public const ILLEGAL_CHAR_FOUND = 0x0301;
-
+    public const ILLEGAL_CHAR_FOUND = 0x301;
     /**
      * @var integer
      */
-    public const ILLEGAL_LENGTH = 0x0302;
+    public const ILLEGAL_LENGTH = 0x302;
 }

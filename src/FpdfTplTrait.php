@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,7 +8,6 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
 namespace setasign\Fpdi;
 
 /**
@@ -17,7 +15,7 @@ namespace setasign\Fpdi;
  *
  * This trait adds a templating feature to FPDF and tFPDF.
  */
-trait FpdfTplTrait
+trait Fpdf_Tpl_Trait
 {
     /**
      * Data of all created templates.
@@ -25,21 +23,18 @@ trait FpdfTplTrait
      * @var array
      */
     protected $templates = [];
-
     /**
      * The template id for the currently created template.
      *
      * @var null|int
      */
-    protected $currentTemplateId;
-
+    protected $current_template_id;
     /**
      * A counter for template ids.
      *
      * @var int
      */
-    protected $templateId = 0;
-
+    protected $template_id = 0;
     /**
      * Set the page format of the current page.
      *
@@ -47,26 +42,16 @@ trait FpdfTplTrait
      * @param string $orientation "L" for landscape, "P" for portrait.
      * @throws \BadMethodCallException
      */
-    public function setPageFormat($size, $orientation): void
+    public function set_page_format($size, $orientation): void
     {
-        if ($this->currentTemplateId !== null) {
+        if ($this->current_template_id !== null) {
             throw new \BadMethodCallException('The page format cannot be changed when writing to a template.');
         }
-
         if (!\in_array($orientation, ['P', 'L'], true)) {
-            throw new \InvalidArgumentException(\sprintf(
-                'Invalid page orientation "%s"! Only "P" and "L" are allowed!',
-                $orientation
-            ));
+            throw new \InvalidArgumentException(\sprintf('Invalid page orientation "%s"! Only "P" and "L" are allowed!', $orientation));
         }
-
         $size = $this->_getpagesize($size);
-
-        if (
-            $orientation != $this->CurOrientation
-            || $size[0] != $this->CurPageSize[0]
-            || $size[1] != $this->CurPageSize[1]
-        ) {
+        if ($orientation != $this->cur_orientation || $size[0] != $this->cur_page_size[0] || $size[1] != $this->cur_page_size[1]) {
             // New size or orientation
             if ($orientation === 'P') {
                 $this->w = $size[0];
@@ -75,16 +60,14 @@ trait FpdfTplTrait
                 $this->w = $size[1];
                 $this->h = $size[0];
             }
-            $this->wPt = $this->w * $this->k;
-            $this->hPt = $this->h * $this->k;
-            $this->PageBreakTrigger = $this->h - $this->bMargin;
-            $this->CurOrientation = $orientation;
-            $this->CurPageSize = $size;
-
-            $this->PageInfo[$this->page]['size'] = [$this->wPt, $this->hPt];
+            $this->w_pt = $this->w * $this->k;
+            $this->h_pt = $this->h * $this->k;
+            $this->page_break_trigger = $this->h - $this->b_margin;
+            $this->cur_orientation = $orientation;
+            $this->cur_page_size = $size;
+            $this->page_info[$this->page]['size'] = [$this->w_pt, $this->h_pt];
         }
     }
-
     /**
      * Draws a template onto the page or another template.
      *
@@ -101,12 +84,11 @@ trait FpdfTplTrait
      * @return array The size
      * @see FpdfTplTrait::getTemplateSize()
      */
-    public function useTemplate($tpl, $x = 0, $y = 0, $width = null, $height = null, $adjustPageSize = false)
+    public function use_template($tpl, $x = 0, $y = 0, $width = null, $height = null, $adjust_page_size = false)
     {
         if (!isset($this->templates[$tpl])) {
             throw new \InvalidArgumentException('Template does not exist!');
         }
-
         if (\is_array($x)) {
             unset($x['tpl']);
             \extract($x, EXTR_IF_EXISTS);
@@ -116,30 +98,18 @@ trait FpdfTplTrait
                 $x = 0;
             }
         }
-
         $template = $this->templates[$tpl];
-
-        $originalSize = $this->getTemplateSize($tpl);
-        $newSize = $this->getTemplateSize($tpl, $width, $height);
-        if ($adjustPageSize) {
-            $this->setPageFormat($newSize, $newSize['orientation']);
+        $original_size = $this->get_template_size($tpl);
+        $new_size = $this->get_template_size($tpl, $width, $height);
+        if ($adjust_page_size) {
+            $this->set_page_format($new_size, $new_size['orientation']);
         }
-
         $this->_out(
             // reset standard values, translate and scale
-            \sprintf(
-                'q 0 J 1 w 0 j 0 G 0 g %.4F 0 0 %.4F %.4F %.4F cm /%s Do Q',
-                ($newSize['width'] / $originalSize['width']),
-                ($newSize['height'] / $originalSize['height']),
-                $x * $this->k,
-                ($this->h - $y - $newSize['height']) * $this->k,
-                $template['id']
-            )
+            \sprintf('q 0 J 1 w 0 j 0 G 0 g %.4F 0 0 %.4F %.4F %.4F cm /%s Do Q', $new_size['width'] / $original_size['width'], $new_size['height'] / $original_size['height'], $x * $this->k, ($this->h - $y - $new_size['height']) * $this->k, $template['id'])
         );
-
-        return $newSize;
+        return $new_size;
     }
-
     /**
      * Get the size of a template.
      *
@@ -151,36 +121,25 @@ trait FpdfTplTrait
      * @param float|int|null $height The height.
      * @return array|bool An array with following keys: width, height, 0 (=width), 1 (=height), orientation (L or P)
      */
-    public function getTemplateSize($tpl, $width = null, $height = null)
+    public function get_template_size($tpl, $width = null, $height = null)
     {
         if (!isset($this->templates[$tpl])) {
             return false;
         }
-
         if ($width === null && $height === null) {
             $width = $this->templates[$tpl]['width'];
             $height = $this->templates[$tpl]['height'];
         } elseif ($width === null) {
             $width = $height * $this->templates[$tpl]['width'] / $this->templates[$tpl]['height'];
         }
-
         if ($height === null) {
             $height = $width * $this->templates[$tpl]['height'] / $this->templates[$tpl]['width'];
         }
-
-        if ($height <= 0. || $width <= 0.) {
+        if ($height <= 0.0 || $width <= 0.0) {
             throw new \InvalidArgumentException('Width or height parameter needs to be larger than zero.');
         }
-
-        return [
-            'width' => $width,
-            'height' => $height,
-            0 => $width,
-            1 => $height,
-            'orientation' => $width > $height ? 'L' : 'P',
-        ];
+        return ['width' => $width, 'height' => $height, 0 => $width, 1 => $height, 'orientation' => $width > $height ? 'L' : 'P'];
     }
-
     /**
      * Begins a new template.
      *
@@ -189,266 +148,195 @@ trait FpdfTplTrait
      * @param bool $groupXObject Define the form XObject as a group XObject to support transparency (if used).
      * @return int A template identifier.
      */
-    public function beginTemplate($width = null, $height = null, $groupXObject = false)
+    public function begin_template($width = null, $height = null, $group_x_object = false)
     {
         if ($width === null) {
             $width = $this->w;
         }
-
         if ($height === null) {
             $height = $this->h;
         }
-
-        $templateId = $this->getNextTemplateId();
-
+        $template_id = $this->get_next_template_id();
         // initiate buffer with current state of FPDF
-        $buffer = "2 J\n"
-            . \sprintf('%.2F w', $this->LineWidth * $this->k) . "\n";
-
-        if ($this->FontFamily) {
-            $buffer .= \sprintf("BT /F%d %.2F Tf ET\n", $this->CurrentFont['i'], $this->FontSizePt);
+        $buffer = "2 J\n" . \sprintf('%.2F w', $this->line_width * $this->k) . "\n";
+        if ($this->font_family) {
+            $buffer .= \sprintf("BT /F%d %.2F Tf ET\n", $this->current_font['i'], $this->font_size_pt);
         }
-
-        if ($this->DrawColor !== '0 G') {
-            $buffer .= $this->DrawColor . "\n";
+        if ($this->draw_color !== '0 G') {
+            $buffer .= $this->draw_color . "\n";
         }
-        if ($this->FillColor !== '0 g') {
-            $buffer .= $this->FillColor . "\n";
+        if ($this->fill_color !== '0 g') {
+            $buffer .= $this->fill_color . "\n";
         }
-
-        if ($groupXObject && \version_compare('1.4', $this->PDFVersion, '>')) {
-            $this->PDFVersion = '1.4';
+        if ($group_x_object && \version_compare('1.4', $this->pdf_version, '>')) {
+            $this->pdf_version = '1.4';
         }
-
-        $this->templates[$templateId] = [
-            'objectNumber' => null,
-            'id' => 'TPL' . $templateId,
-            'buffer' => $buffer,
-            'width' => $width,
-            'height' => $height,
-            'groupXObject' => $groupXObject,
-            'state' => [
-                'x' => $this->x,
-                'y' => $this->y,
-                'AutoPageBreak' => $this->AutoPageBreak,
-                'bMargin' => $this->bMargin,
-                'tMargin' => $this->tMargin,
-                'lMargin' => $this->lMargin,
-                'rMargin' => $this->rMargin,
-                'h' => $this->h,
-                'hPt' => $this->hPt,
-                'w' => $this->w,
-                'wPt' => $this->wPt,
-                'FontFamily' => $this->FontFamily,
-                'FontStyle' => $this->FontStyle,
-                'FontSizePt' => $this->FontSizePt,
-                'FontSize' => $this->FontSize,
-                'underline' => $this->underline,
-                'TextColor' => $this->TextColor,
-                'DrawColor' => $this->DrawColor,
-                'FillColor' => $this->FillColor,
-                'ColorFlag' => $this->ColorFlag,
-            ],
-        ];
-
-        $this->SetAutoPageBreak(false);
-        $this->currentTemplateId = $templateId;
-
+        $this->templates[$template_id] = ['objectNumber' => null, 'id' => 'TPL' . $template_id, 'buffer' => $buffer, 'width' => $width, 'height' => $height, 'groupXObject' => $group_x_object, 'state' => ['x' => $this->x, 'y' => $this->y, 'AutoPageBreak' => $this->auto_page_break, 'bMargin' => $this->b_margin, 'tMargin' => $this->t_margin, 'lMargin' => $this->l_margin, 'rMargin' => $this->r_margin, 'h' => $this->h, 'hPt' => $this->h_pt, 'w' => $this->w, 'wPt' => $this->w_pt, 'FontFamily' => $this->font_family, 'FontStyle' => $this->font_style, 'FontSizePt' => $this->font_size_pt, 'FontSize' => $this->font_size, 'underline' => $this->underline, 'TextColor' => $this->text_color, 'DrawColor' => $this->draw_color, 'FillColor' => $this->fill_color, 'ColorFlag' => $this->color_flag]];
+        $this->set_auto_page_break(false);
+        $this->current_template_id = $template_id;
         $this->h = $height;
-        $this->hPt = $height * $this->k;
+        $this->h_pt = $height * $this->k;
         $this->w = $width;
-        $this->wPt = $width * $this->k;
-
-        $this->SetXY($this->lMargin, $this->tMargin);
-        $this->SetRightMargin($this->w - $width + $this->rMargin);
-
-        return $templateId;
+        $this->w_pt = $width * $this->k;
+        $this->set_xy($this->l_margin, $this->t_margin);
+        $this->set_right_margin($this->w - $width + $this->r_margin);
+        return $template_id;
     }
-
     /**
      * Ends a template.
      *
      * @return bool|int|null A template identifier.
      */
-    public function endTemplate()
+    public function end_template()
     {
-        if ($this->currentTemplateId === null) {
+        if ($this->current_template_id === null) {
             return false;
         }
-
-        $templateId = $this->currentTemplateId;
-        $template = $this->templates[$templateId];
-
+        $template_id = $this->current_template_id;
+        $template = $this->templates[$template_id];
         $state = $template['state'];
-        $this->SetXY($state['x'], $state['y']);
-        $this->tMargin = $state['tMargin'];
-        $this->lMargin = $state['lMargin'];
-        $this->rMargin = $state['rMargin'];
+        $this->set_xy($state['x'], $state['y']);
+        $this->t_margin = $state['tMargin'];
+        $this->l_margin = $state['lMargin'];
+        $this->r_margin = $state['rMargin'];
         $this->h = $state['h'];
-        $this->hPt = $state['hPt'];
+        $this->h_pt = $state['hPt'];
         $this->w = $state['w'];
-        $this->wPt = $state['wPt'];
-        $this->SetAutoPageBreak($state['AutoPageBreak'], $state['bMargin']);
-
-        $this->FontFamily = $state['FontFamily'];
-        $this->FontStyle = $state['FontStyle'];
-        $this->FontSizePt = $state['FontSizePt'];
-        $this->FontSize = $state['FontSize'];
-
-        $this->TextColor = $state['TextColor'];
-        $this->DrawColor = $state['DrawColor'];
-        $this->FillColor = $state['FillColor'];
-        $this->ColorFlag = $state['ColorFlag'];
-
+        $this->w_pt = $state['wPt'];
+        $this->set_auto_page_break($state['AutoPageBreak'], $state['bMargin']);
+        $this->font_family = $state['FontFamily'];
+        $this->font_style = $state['FontStyle'];
+        $this->font_size_pt = $state['FontSizePt'];
+        $this->font_size = $state['FontSize'];
+        $this->text_color = $state['TextColor'];
+        $this->draw_color = $state['DrawColor'];
+        $this->fill_color = $state['FillColor'];
+        $this->color_flag = $state['ColorFlag'];
         $this->underline = $state['underline'];
-
-        $fontKey = $this->FontFamily . $this->FontStyle;
-        if ($fontKey) {
-            $this->CurrentFont = $this->fonts[$fontKey];
+        $font_key = $this->font_family . $this->font_style;
+        if ($font_key) {
+            $this->current_font = $this->fonts[$font_key];
         } else {
-            unset($this->CurrentFont);
+            unset($this->current_font);
         }
-
-        $this->currentTemplateId = null;
-
-        return $templateId;
+        $this->current_template_id = null;
+        return $template_id;
     }
-
     /**
      * Get the next template id.
      *
      * @return int
      */
-    protected function getNextTemplateId()
+    protected function get_next_template_id()
     {
-        return $this->templateId++;
+        return $this->template_id++;
     }
-
     /* overwritten FPDF methods: */
-
     /**
      * @inheritdoc
      */
-    public function AddPage($orientation = '', $size = '', $rotation = 0): void
+    public function add_page($orientation = '', $size = '', $rotation = 0): void
     {
-        if ($this->currentTemplateId !== null) {
+        if ($this->current_template_id !== null) {
             throw new \BadMethodCallException('Pages cannot be added when writing to a template.');
         }
-        parent::AddPage($orientation, $size, $rotation);
+        parent::add_page($orientation, $size, $rotation);
     }
-
     /**
      * @inheritdoc
      */
     public function Link($x, $y, $w, $h, $link): void
     {
-        if ($this->currentTemplateId !== null) {
+        if ($this->current_template_id !== null) {
             throw new \BadMethodCallException('Links cannot be set when writing to a template.');
         }
         parent::Link($x, $y, $w, $h, $link);
     }
-
     /**
      * @inheritdoc
      */
-    public function SetLink($link, $y = 0, $page = -1)
+    public function set_link($link, $y = 0, $page = -1)
     {
-        if ($this->currentTemplateId !== null) {
+        if ($this->current_template_id !== null) {
             throw new \BadMethodCallException('Links cannot be set when writing to a template.');
         }
-        return parent::SetLink($link, $y, $page);
+        return parent::set_link($link, $y, $page);
     }
-
     /**
      * @inheritdoc
      */
-    public function SetDrawColor($r, $g = null, $b = null): void
+    public function set_draw_color($r, $g = null, $b = null): void
     {
-        parent::SetDrawColor($r, $g, $b);
-        if ($this->page === 0 && $this->currentTemplateId !== null) {
-            $this->_out($this->DrawColor);
+        parent::set_draw_color($r, $g, $b);
+        if ($this->page === 0 && $this->current_template_id !== null) {
+            $this->_out($this->draw_color);
         }
     }
-
     /**
      * @inheritdoc
      */
-    public function SetFillColor($r, $g = null, $b = null): void
+    public function set_fill_color($r, $g = null, $b = null): void
     {
-        parent::SetFillColor($r, $g, $b);
-        if ($this->page === 0 && $this->currentTemplateId !== null) {
-            $this->_out($this->FillColor);
+        parent::set_fill_color($r, $g, $b);
+        if ($this->page === 0 && $this->current_template_id !== null) {
+            $this->_out($this->fill_color);
         }
     }
-
     /**
      * @inheritdoc
      */
-    public function SetLineWidth($width): void
+    public function set_line_width($width): void
     {
-        parent::SetLineWidth($width);
-        if ($this->page === 0 && $this->currentTemplateId !== null) {
+        parent::set_line_width($width);
+        if ($this->page === 0 && $this->current_template_id !== null) {
             $this->_out(\sprintf('%.2F w', $width * $this->k));
         }
     }
-
     /**
      * @inheritdoc
      */
-    public function SetFont($family, $style = '', $size = 0): void
+    public function set_font($family, $style = '', $size = 0): void
     {
-        parent::SetFont($family, $style, $size);
-        if ($this->page === 0 && $this->currentTemplateId !== null) {
-            $this->_out(\sprintf('BT /F%d %.2F Tf ET', $this->CurrentFont['i'], $this->FontSizePt));
+        parent::set_font($family, $style, $size);
+        if ($this->page === 0 && $this->current_template_id !== null) {
+            $this->_out(\sprintf('BT /F%d %.2F Tf ET', $this->current_font['i'], $this->font_size_pt));
         }
     }
-
     /**
      * @inheritdoc
      */
-    public function SetFontSize($size): void
+    public function set_font_size($size): void
     {
-        parent::SetFontSize($size);
-        if ($this->page === 0 && $this->currentTemplateId !== null) {
-            $this->_out(sprintf('BT /F%d %.2F Tf ET', $this->CurrentFont['i'], $this->FontSizePt));
+        parent::set_font_size($size);
+        if ($this->page === 0 && $this->current_template_id !== null) {
+            $this->_out(sprintf('BT /F%d %.2F Tf ET', $this->current_font['i'], $this->font_size_pt));
         }
     }
-
     protected function _putimages()
     {
         parent::_putimages();
-
         foreach ($this->templates as $key => $template) {
             $this->_newobj();
             $this->templates[$key]['objectNumber'] = $this->n;
-
             $this->_put('<</Type /XObject /Subtype /Form /FormType 1');
-            $this->_put(\sprintf(
-                '/BBox[0 0 %.2F %.2F]',
-                $template['width'] * $this->k,
-                $template['height'] * $this->k
-            ));
-            $this->_put('/Resources 2 0 R'); // default resources dictionary of FPDF
-
+            $this->_put(\sprintf('/BBox[0 0 %.2F %.2F]', $template['width'] * $this->k, $template['height'] * $this->k));
+            $this->_put('/Resources 2 0 R');
+            // default resources dictionary of FPDF
             if ($this->compress) {
                 $buffer = \gzcompress($template['buffer']);
                 $this->_put('/Filter/FlateDecode');
             } else {
                 $buffer = $template['buffer'];
             }
-
             $this->_put('/Length ' . \strlen($buffer));
-
             if ($template['groupXObject']) {
                 $this->_put('/Group <</Type/Group/S/Transparency>>');
             }
-
             $this->_put('>>');
             $this->_putstream($buffer);
             $this->_put('endobj');
         }
     }
-
     /**
      * @inheritdoc
      */
@@ -457,17 +345,15 @@ trait FpdfTplTrait
         foreach ($this->templates as $template) {
             $this->_put('/' . $template['id'] . ' ' . $template['objectNumber'] . ' 0 R');
         }
-
         parent::_putxobjectdict();
     }
-
     /**
      * @inheritdoc
      */
     public function _out(string $s): void
     {
-        if ($this->currentTemplateId !== null) {
-            $this->templates[$this->currentTemplateId]['buffer'] .= $s . "\n";
+        if ($this->current_template_id !== null) {
+            $this->templates[$this->current_template_id]['buffer'] .= $s . "\n";
         } else {
             parent::_out($s);
         }

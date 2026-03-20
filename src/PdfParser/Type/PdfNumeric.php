@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,13 +8,12 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
-namespace setasign\Fpdi\PdfParser\Type;
+namespace setasign\Fpdi\Pdf_Parser\Type;
 
 /**
  * Class representing a numeric PDF object
  */
-class PdfNumeric extends PdfType
+class Pdf_Numeric extends Pdf_Type
 {
     /**
      * Helper method to create an instance.
@@ -26,10 +24,8 @@ class PdfNumeric extends PdfType
     {
         $v = new self();
         $v->value = $value + 0;
-
         return $v;
     }
-
     /**
      * Ensures that the passed value is a PdfNumeric instance.
      *
@@ -39,6 +35,6 @@ class PdfNumeric extends PdfType
      */
     public static function ensure($value)
     {
-        return PdfType::ensureType(self::class, $value, 'Numeric value expected.');
+        return Pdf_Type::ensure_type(self::class, $value, 'Numeric value expected.');
     }
 }

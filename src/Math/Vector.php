@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,7 +8,6 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
 namespace setasign\Fpdi\Math;
 
 /**
@@ -21,44 +19,38 @@ class Vector
      * @var float
      */
     protected $x;
-
     /**
      * @var float
      */
     protected $y;
-
     /**
      * @param int|float $x
      * @param int|float $y
      */
-    public function __construct($x = .0, $y = .0)
+    public function __construct($x = 0.0, $y = 0.0)
     {
-        $this->x = (float)$x;
-        $this->y = (float)$y;
+        $this->x = (float) $x;
+        $this->y = (float) $y;
     }
-
     /**
      * @return float
      */
-    public function getX()
+    public function get_x()
     {
         return $this->x;
     }
-
     /**
      * @return float
      */
-    public function getY()
+    public function get_y()
     {
         return $this->y;
     }
-
-    public function multiplyWithMatrix(Matrix $matrix): self
+    public function multiply_with_matrix(Matrix $matrix): self
     {
-        [$a, $b, $c, $d, $e, $f] = $matrix->getValues();
+        [$a, $b, $c, $d, $e, $f] = $matrix->get_values();
         $x = $a * $this->x + $c * $this->y + $e;
         $y = $b * $this->x + $d * $this->y + $f;
-
         return new self($x, $y);
     }
 }

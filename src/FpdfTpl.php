@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,7 +8,6 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
 namespace setasign\Fpdi;
 
 /**
@@ -17,7 +15,7 @@ namespace setasign\Fpdi;
  *
  * This class adds a templating feature to FPDF.
  */
-class FpdfTpl extends \FPDF
+class Fpdf_Tpl extends \FPDF
 {
-    use FpdfTplTrait;
+    use Fpdf_Tpl_Trait;
 }

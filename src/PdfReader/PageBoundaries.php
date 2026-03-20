@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types=1);
-
+declare (strict_types=1);
 /**
  * This file is part of FPDI
  *
@@ -9,13 +8,12 @@ declare(strict_types=1);
  * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
-
-namespace setasign\Fpdi\PdfReader;
+namespace setasign\Fpdi\Pdf_Reader;
 
 /**
  * An abstract class for page boundary constants and some helper methods
  */
-abstract class PageBoundaries
+abstract class Page_Boundaries
 {
     /**
      * MediaBox
@@ -26,7 +24,6 @@ abstract class PageBoundaries
      * @var string
      */
     public const MEDIA_BOX = 'MediaBox';
-
     /**
      * CropBox
      *
@@ -37,7 +34,6 @@ abstract class PageBoundaries
      * @var string
      */
     public const CROP_BOX = 'CropBox';
-
     /**
      * BleedBox
      *
@@ -48,7 +44,6 @@ abstract class PageBoundaries
      * @var string
      */
     public const BLEED_BOX = 'BleedBox';
-
     /**
      * TrimBox
      *
@@ -58,7 +53,6 @@ abstract class PageBoundaries
      * @var string
      */
     public const TRIM_BOX = 'TrimBox';
-
     /**
      * ArtBox
      *
@@ -69,27 +63,19 @@ abstract class PageBoundaries
      * @var string
      */
     public const ART_BOX = 'ArtBox';
-
     /**
      * All page boundaries
      *
      * @var array
      */
-    public static $all = [
-        self::MEDIA_BOX,
-        self::CROP_BOX,
-        self::BLEED_BOX,
-        self::TRIM_BOX,
-        self::ART_BOX,
-    ];
-
+    public static $all = [self::MEDIA_BOX, self::CROP_BOX, self::BLEED_BOX, self::TRIM_BOX, self::ART_BOX];
     /**
      * Checks if a name is a valid page boundary name.
      *
      * @param string $name The boundary name
      * @return boolean A boolean value whether the name is valid or not.
      */
-    public static function isValidName($name)
+    public static function is_valid_name($name)
     {
         return \in_array($name, self::$all, true);
     }
